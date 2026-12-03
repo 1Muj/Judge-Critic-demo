@@ -5,7 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-os.environ.setdefault('CHROMIUM_EXECUTABLE', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+if Path(CHROME).is_file():
+    os.environ.setdefault('CHROMIUM_EXECUTABLE', CHROME)
 
 from judge_engine import entry_check
 

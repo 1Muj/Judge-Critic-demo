@@ -15,12 +15,19 @@ from judge_engine.browser import local_site
 from judge_engine.models import JudgeServiceUnavailable
 
 
+def launch_options():
+    """Prefer a locally installed Chrome, otherwise use Playwright's own Chromium."""
+    executable = os.getenv('CHROMIUM_EXECUTABLE') or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    return {'executable_path': executable} if Path(executable).is_file() else {}
+
+
 class BrowserRegressionTests(unittest.TestCase):
     def test_existing_ui_favorites_card_remains_clickable_after_tab_switch(self):
         from playwright.sync_api import sync_playwright
-        source = Path(__file__).resolve().parents[2] / 'judge-demo-20261118/uiA/claude-opus-5.5.html'
-        chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-        with sync_playwright() as p, closing(p.chromium.launch(headless=True, executable_path=chrome)) as browser:
+        source = Path(__file__).resolve().parents[1] / 'dist/assets/M1_S1-D1_claude-opus-5.5.html'
+        if not source.is_file():
+            self.skipTest('缺少样例页面 dist/assets/M6_S1-D1_claude-opus-5.5.html')
+        with sync_playwright() as p, closing(p.chromium.launch(headless=True, **launch_options())) as browser:
             context = browser.new_context(viewport={'width': 1440, 'height': 900})
             context.route('https://**/*', lambda route: route.abort())
             page = context.new_page()
@@ -81,7 +88,7 @@ class BrowserRegressionTests(unittest.TestCase):
             (root / 'site/A').mkdir(parents=True)
             (root / 'site/A/index.html').write_text('<button>本地测试</button>')
             plan = Plan(app_summary='离线测试', tasks=[Task(id='T01', goal='第一项', expected=['观察按钮']), Task(id='T02', goal='第二项', expected=['观察按钮'])])
-            with local_site(root / 'site') as origin, closing(p.chromium.launch(headless=True, executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')) as browser, \
+            with local_site(root / 'site') as origin, closing(p.chromium.launch(headless=True, **launch_options())) as browser, \
                  patch.dict(os.environ, {'UI_JUDGE_HARNESS': '0'}):
                 for fail_verification in (False, True):
                     with self.subTest(fail_verification=fail_verification):
