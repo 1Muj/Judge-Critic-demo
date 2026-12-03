@@ -216,6 +216,19 @@ class Handler(SimpleHTTPRequestHandler):
         except Exception:self.reply(502,{'error':'模型适配器返回格式异常，检查 call_model()；未生成替代结果'})
 
 def load_model_config():
+    """Load model settings, but never keep the UI from starting.
+
+    A new checkout has no key yet; the page must still open so the reviewer can see
+    existing records and read where to put DASHSCOPE_API_KEY. Requests that really
+    need the model report the missing configuration themselves.
+    """
+    try:
+        _load_model_config()
+    except (WorkflowUnavailable, KeyError, OSError, ValueError) as exc:
+        print(f'模型配置未就绪，前端仍可打开（历史记录只读）：{exc}', flush=True)
+
+
+def _load_model_config():
     settings=agent_settings()
     if settings.get('workflow'):os.environ.setdefault('CRITIC_REVIEW_WORKFLOW',settings['workflow'])
     if settings.get('criticModelSource') == 'judge':
