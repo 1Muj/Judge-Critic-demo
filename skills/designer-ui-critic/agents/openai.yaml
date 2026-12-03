@@ -1,0 +1,4 @@
+interface:
+  display_name: "设计师视角 UI Critic"
+  short_description: "基于设计师访谈经验，结合当前界面证据评价优点、问题与改进方向"
+  default_prompt: "使用 $designer-ui-critic 从设计师角度评价这个 UI，先观察再检索，给出有依据的正向和负向评价。"

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大学选课</title>
+<style>
+:root{--ink:#202b36;--muted:#71808b;--line:#e5e9eb;--bg:#f5f7f6;--white:#fff;--teal:#137c70;--teal-light:#e8f4f1;--amber:#be7b27;--red:#b6564a;--shadow:0 12px 36px rgba(25,45,42,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 36px;gap:34px;position:sticky;top:0;z-index:5}
+.brand{font-size:17px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand-mark{width:28px;height:28px;background:var(--teal);border-radius:7px;color:white;display:grid;place-items:center;font-weight:700}
+.nav{display:flex;align-items:center;gap:27px;height:100%}
+.nav a{color:#687681;text-decoration:none;height:100%;display:flex;align-items:center;border-bottom:2px solid transparent}
+.nav a.active{color:var(--teal);font-weight:600;border-color:var(--teal)}
+.term{margin-left:auto;color:#65727a;font-size:13px}
+.avatar{width:32px;height:32px;background:#e8efed;color:var(--teal);border-radius:50%;display:grid;place-items:center;font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:27px 34px 48px}
+.page-title{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:21px}
+h1{font-size:23px;margin:0 0 4px;font-weight:700}
+.subtitle{color:var(--muted);font-size:13px}
+.stats{display:flex;gap:28px}
+.stat{border-left:1px solid var(--line);padding-left:20px;min-width:100px}
+.stat:first-child{border:0}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-value{font-size:19px;font-weight:650;margin-top:2px}
+.stat-value small{font-size:12px;color:var(--muted);font-weight:400}
+.workspace{display:grid;grid-template-columns:236px minmax(0,1fr);gap:25px;align-items:start}
+.filters{background:#fff;border:1px solid var(--line);border-radius:7px;padding:17px 17px 18px}
+.filter-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid var(--line);font-weight:650}
+.text-button{color:var(--teal);border:0;background:none;padding:3px;font-size:12px}
+.filter-section{padding:15px 0 12px;border-bottom:1px solid #edf0f0}
+.filter-section:last-child{border-bottom:0;padding-bottom:0}
+.section-label{font-size:12px;color:#697780;margin-bottom:9px;font-weight:600}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 8px}
+.check{display:flex;align-items:center;gap:7px;color:#45535c;font-size:13px;cursor:pointer;white-space:nowrap}
+.check input{appearance:none;margin:0;width:15px;height:15px;border:1px solid #c8d0d1;border-radius:3px;background:white;cursor:pointer;position:relative;flex:none}
+.check input:checked{background:var(--teal);border-color:var(--teal)}
+.check input:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.day-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.day-check{position:relative}
+.day-check input{position:absolute;opacity:0}
+.day-check span{height:29px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;color:#627078;font-size:12px;cursor:pointer}
+.day-check input:checked+span{background:var(--teal-light);color:var(--teal);border-color:#a5d2c9}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.time-check span{height:29px;font-size:11px}
+.content{min-width:0}
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.searchbox{height:39px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #dce2e2;border-radius:5px;padding:0 11px;flex:1;max-width:430px}
+.searchbox:focus-within{border-color:#82bdb2;box-shadow:0 0 0 2px rgba(19,124,112,.08)}
+.search-icon{color:#849197;font-size:16px}
+.searchbox input{border:0;outline:0;width:100%;color:var(--ink);background:transparent;font-size:13px}
+.searchbox input::placeholder{color:#9ba5a8}
+.clear-search{border:0;background:none;color:#929da0;padding:4px;display:none}
+.sort-wrap{margin-left:auto;display:flex;align-items:center;gap:8px;color:#78848a;font-size:12px}
+.sort-select{height:35px;border:1px solid #dce2e2;border-radius:5px;background:#fff;color:#39474f;padding:0 28px 0 10px;outline:0}
+.result-line{height:33px;display:flex;align-items:center;justify-content:space-between;color:#718087;font-size:12px}
+.result-line strong{color:#26343b;font-weight:650}
+.course-list{display:flex;flex-direction:column;gap:9px}
+.course{background:#fff;border:1px solid var(--line);border-radius:6px;padding:15px 17px;display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:16px;transition:border-color .15s}
+.course:hover{border-color:#bdcfcb}
+.course-main{min-width:0}
+.course-title-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.course-title{font-size:15px;font-weight:650;color:#253239;cursor:pointer}
+.course-title:hover{color:var(--teal)}
+.tag{font-size:11px;color:#53776f;background:#edf5f2;padding:2px 7px;border-radius:3px;line-height:1.5}
+.tag.required{color:#966d31;background:#f7f1e6}
+.tag.elective{color:#557b73;background:#edf5f2}
+.tag.general{color:#586f91;background:#edf2f8}
+.meta{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 18px;color:#728087;font-size:12px}
+.meta span{white-space:nowrap}
+.course-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
+.rating{color:#ba812d;font-weight:650;font-size:13px}
+.rating .star{font-size:14px;margin-right:3px}
+.seats{color:#758188;font-size:12px;margin-top:5px}
+.seats b{font-weight:600;color:#4b5a60}
+.add-btn{border:1px solid #b7d3cd;background:#fff;color:var(--teal);border-radius:4px;padding:6px 11px;font-size:12px;min-width:76px}
+.add-btn:hover,.add-btn.added{background:var(--teal-light)}
+.add-btn.added{color:#71807e;border-color:#dce5e2}
+mark{background:#fff0bf;color:#493d23;border-radius:2px;padding:0}
+.empty{background:#fff;border:1px solid var(--line);border-radius:6px;padding:55px 20px;text-align:center;color:#7b888d}
+.empty-symbol{font-size:25px;color:#a5b1b3;margin-bottom:8px}
+.pagination-note{text-align:center;color:#9aa4a7;font-size:12px;padding:18px 0}
+.overlay{position:fixed;inset:0;background:rgba(20,32,35,.35);z-index:10;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;z-index:12;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:20px 22px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer-head h2{font-size:18px;margin:0}
+.close-btn{border:0;background:none;font-size:22px;color:#77848a;line-height:1;padding:4px}
+.drawer-summary{padding:12px 22px;border-bottom:1px solid var(--line);color:#718087;font-size:12px}
+.drawer-list{padding:0 22px;overflow:auto;flex:1}
+.selected-item{padding:15px 0;border-bottom:1px solid #edf0f0;display:flex;justify-content:space-between;gap:12px}
+.selected-item strong{display:block;font-size:13px;margin-bottom:5px}
+.selected-item span{font-size:12px;color:#7b878c}
+.remove-btn{border:0;background:none;color:#a0a9ab;font-size:12px;align-self:center}
+.remove-btn:hover{color:var(--red)}
+.drawer-empty{color:#929da0;text-align:center;padding:50px 0}
+.detail{position:fixed;inset:0;z-index:15;display:none;align-items:center;justify-content:center;padding:22px}
+.detail.open{display:flex}
+.detail-backdrop{position:absolute;inset:0;background:rgba(20,32,35,.42)}
+.detail-panel{position:relative;background:#fff;width:min(760px,100%);max-height:min(88vh,850px);overflow:auto;border-radius:7px;box-shadow:var(--shadow)}
+.detail-header{padding:22px 25px 17px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.detail-title-line{display:flex;justify-content:space-between;gap:16px}
+.detail-header h2{font-size:19px;margin:0 0 8px}
+.detail-facts{display:flex;gap:15px;flex-wrap:wrap;color:#6d7a80;font-size:12px}
+.detail-content{padding:18px 25px 25px}
+.detail-section{padding:14px 0;border-bottom:1px solid #edf0f0}
+.detail-section:last-child{border:0}
+.detail-section h3{font-size:13px;margin:0 0 9px;color:#435158}
+.detail-section p{margin:0;color:#68767c;font-size:13px;line-height:1.8}
+.outline-list{margin:0;padding-left:19px;color:#68767c;font-size:13px;line-height:1.9}
+.rating-bars{display:grid;gap:7px;max-width:430px}
+.rating-row{display:grid;grid-template-columns:36px 1fr 38px;align-items:center;gap:9px;color:#7a8589;font-size:12px}
+.bar{height:7px;background:#edf0ef;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:#d6a550;border-radius:5px}
+.review{padding:10px 0;border-top:1px solid #f0f2f1}
+.review:first-of-type{border-top:0}
+.review-head{display:flex;justify-content:space-between;color:#748087;font-size:12px;margin-bottom:4px}
+.review-head b{color:#b9873c;font-weight:600}
+.review p{font-size:12px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:#253a39;color:white;padding:9px 15px;border-radius:4px;opacity:0;pointer-events:none;transition:.2s;z-index:30;font-size:13px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+ .topbar{padding:0 16px;gap:17px}.nav{gap:14px}.nav a:nth-child(2){display:none}.term{font-size:11px}
+ main{padding:20px 15px 35px}.page-title{display:block}.stats{margin-top:17px;gap:0;justify-content:space-between}.stat{padding-left:11px;min-width:0}.stat-value{font-size:17px}
+ .workspace{grid-template-columns:1fr;gap:14px}.filters{padding:13px}.filter-head{padding-bottom:9px}.filter-section{padding:10px 0}.check-grid{grid-template-columns:repeat(4,1fr)}
+ .toolbar{flex-wrap:wrap}.searchbox{max-width:none;flex-basis:100%}.sort-wrap{margin-left:0}.course{padding:13px;grid-template-columns:minmax(0,1fr) 84px;gap:8px}.meta{gap:5px 12px}.course-side{align-items:flex-end}
+}
+@media(max-width:420px){.nav{display:none}.term{margin-left:auto}.check-grid{grid-template-columns:repeat(3,1fr)}.course{grid-template-columns:minmax(0,1fr) 76px}.detail{padding:10px}.detail-header,.detail-content{padding-left:17px;padding-right:17px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">选</span>校园教务</div>
+  <nav class="nav"><a class="active" href="#" onclick="return false">课程选课</a><a href="#" onclick="return false">个人课表</a><a href="#" onclick="return false">成绩查询</a></nav>
+  <div class="term">2024-2025学年春季学期</div><div class="avatar" aria-label="学生">林</div>
+</header>
+<main>
+  <div class="page-title">
+    <div><h1>课程选课</h1><div class="subtitle">浏览课程并加入本学期选课清单</div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">当前学期</div><div class="stat-value" style="font-size:14px;margin-top:5px">2024-2025 春季</div></div>
+      <div class="stat"><div class="stat-label">已选学分</div><div class="stat-value" id="creditStat">6 <small>学分</small></div></div>
+      <div class="stat"><div class="stat-label">选课清单</div><div class="stat-value"><span id="countStat">0</span> <small>门课程</small></div></div>
+    </div>
+  </div>
+  <div class="workspace">
+    <aside class="filters">
+      <div class="filter-head"><span>筛选课程</span><button class="text-button" id="resetBtn">清空筛选</button></div>
+      <section class="filter-section"><div class="section-label">课程类型</div><div class="check-grid">
+        <label class="check"><input type="checkbox" name="type" value="必修"><span>必修</span></label>
+        <label class="check"><input type="checkbox" name="type" value="选修"><span>选修</span></label>
+        <label class="check"><input type="checkbox" name="type" value="通识"><span>通识</span></label>
+      </div></section>
+      <section class="filter-section"><div class="section-label">上课星期</div><div class="day-grid" id="dayFilters"></div></section>
+      <section class="filter-section"><div class="section-label">上课时段</div><div class="time-grid" id="timeFilters"></div></section>
+      <section class="filter-section"><div class="section-label">学分</div><div class="check-grid">
+        <label class="check"><input type="checkbox" name="credit" value="1"><span>1学分</span></label>
+        <label class="check"><input type="checkbox" name="credit" value="2"><span>2学分</span></label>
+        <label class="check"><input type="checkbox" name="credit" value="3"><span>3学分</span></label>
+        <label class="check"><input type="checkbox" name="credit" value="4"><span>4学分及以上</span></label>
+      </div></section>
+    </aside>
+    <section class="content">
+      <div class="toolbar">
+        <label class="searchbox"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜索课程名称或教师姓名，至少输入2个字" autocomplete="off"><button class="clear-search" id="clearSearch" title="清空搜索" aria-label="清空搜索">×</button></label>
+        <div class="sort-wrap">排序方式<select class="sort-select" id="sortSelect"><option value="recommended">推荐</option><option value="rating">评分最高</option><option value="seats">余量最多</option></select></div>
+        <button class="add-btn" id="openList" title="查看选课清单">清单 <span id="toolbarCount">0</span></button>
+      </div>
+      <div class="result-line"><span>课程列表</span><span>共 <strong id="resultCount">0</strong> 门课程</span></div>
+      <div class="course-list" id="courseList"></div>
+      <div class="pagination-note" id="paginationNote"></div>
+    </section>
+  </div>
+</main>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="选课清单">
+  <div class="drawer-head"><h2>选课清单</h2><button class="close-btn" id="closeDrawer" aria-label="关闭">×</button></div>
+  <div class="drawer-summary" id="drawerSummary">0 门课程 · 0 学分</div><div class="drawer-list" id="drawerList"></div>
+</aside>
+<div class="detail" id="detail">
+  <div class="detail-backdrop" id="detailBackdrop"></div>
+  <article class="detail-panel">
+    <header class="detail-header"><div class="detail-title-line"><div><h2 id="detailName"></h2><div class="detail-facts" id="detailFacts"></div></div><button class="close-btn" id="closeDetail" aria-label="关闭">×</button></div></header>
+    <div class="detail-content" id="detailContent"></div>
+  </article>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const seed=[
+["数据结构与算法","陈思远",3,"周一","上午","东区教学楼 A203","必修",4.8],
+["大学英语进阶","周琳",2,"周三","下午","外语楼 302","选修",4.7],
+["电影中的世界文化","许嘉宁",2,"周三","下午","人文楼 105","通识",4.9],
+["环境与可持续发展","赵明哲",2,"周三","下午","综合楼 204","通识",4.8],
+["中国古典文学导读","林若溪",2,"周三","下午","文科楼 311","通识",4.6],
+["心理学与日常生活","王一帆",2,"周三","下午","教学楼 2-108","通识",4.7],
+["现代艺术欣赏","沈清",2,"周三","下午","艺术中心 201","通识",4.8],
+["世界建筑史","顾文博",2,"周三","下午","综合楼 403","通识",4.5],
+["城市与社会","唐婧",2,"周三","下午","社会学院 216","通识",4.6],
+["音乐与人文","叶知秋",2,"周三","下午","艺术中心 107","通识",4.4],
+["人工智能导论","陆行之",3,"周二","上午","信息楼 401","选修",4.8],
+["微观经济学","高远",3,"周四","下午","经管楼 202","必修",4.5],
+["科学写作与表达","宋雨","2","周三","下午","文科楼 210","选修",4.6],
+["摄影基础","蒋宁",2,"周三","下午","艺术中心 305","选修",4.7],
+["营养与健康","吴晨",1,"周五","上午","医学楼 106","通识",4.3],
+["中国近现代史纲要","郑凯",3,"周一","下午","教学楼 1-302","必修",4.4],
+["机器学习基础","何睿",3,"周二","下午","信息楼 308","选修",4.9],
+["沟通心理学","周岚",2,"周三","下午","社会学院 103","通识",4.8],
+["演讲与逻辑","许安",2,"周三","晚上","文科楼 204","选修",4.5],
+["大学物理实验","方晨",1,"周五","下午","物理实验中心 2-1","必修",4.2],
+["民法学导论","韩雪",3,"周四","上午","法学院 101","选修",4.6],
+["茶文化与生活","陆婉",1,"周三","下午","人文楼 118","通识",4.7],
+["交互设计基础","余杭",3,"周二","晚上","设计楼 206","选修",4.8],
+["生态学概论","袁野",2,"周三","下午","生命科学楼 208","通识",4.5],
+["创业思维与实践","何嘉",2,"周三","下午","经管楼 109","选修",4.6]
+];
+const titles=["数字媒体概论","管理学原理","概率论与数理统计","社会学导论","经济学基础","计算机网络","品牌与传播","生命科学前沿","公共演讲","传统文化专题","数据可视化","国际关系概论","教育心理学","产品设计思维","影视语言赏析","逻辑与批判性思维","金融市场入门","现代诗歌阅读","食品科学与生活","体育与健康"];
+const teachers=["张若南","李文清","周启航","陈静宜","吴思齐","赵一鸣","孙嘉禾","林可欣","郑明宇","徐佳宁","杨亦辰","蒋书瑶"];
+const places=["教学楼 1-204","综合楼 308","东区教学楼 B105","文科楼 216","经管楼 405","信息楼 203","人文楼 110","图书馆报告厅"];
+const types=["必修","选修","通识"],days=["周一","周二","周三","周四","周五"],times=["上午","下午","晚上"];
+const courses=seed.map((x,i)=>makeCourse(x,i));
+for(let i=seed.length;i<150;i++){
+ let j=i-seed.length,title=titles[j%titles.length],day=days[(j*7+1)%5],time=times[(j*3+Math.floor(j/4))%3],type=types[(j*5+Math.floor(j/3))%3],credit=[1,2,2,3,3,4][j%6],rating=+(3.8+((j*13)%13)/10).toFixed(1);
+ courses.push(makeCourse([title,teachers[(j*7)%teachers.length],credit,day,time,places[(j*3)%places.length],type,rating],i));
+}
+function makeCourse(x,i){
+ const [name,teacher,credit,day,time,place,type,rating]=x;
+ const seats=8+((i*17+23)%46);
+ const id="c"+i;
+ const dist=rating>=4.8?[63,25,8,3,1]:rating>=4.6?[48,32,13,5,2]:rating>=4.3?[33,36,20,8,3]:[22,33,25,14,6];
+ return {id,name,teacher,credit:Number(credit),day,time,place,type,rating:Number(rating),seats,dist,
+  intro:`本课程围绕${name}的核心概念与实际应用展开，通过课堂讲授、案例讨论和实践活动，帮助学生建立系统认识并形成独立分析问题的能力。课程面向相关领域初学者，注重知识理解与日常生活、社会实践之间的联系。`,
+  outline:["课程导论与基础概念","主要理论与发展脉络","典型案例分析与课堂讨论","专题实践及成果交流","课程总结与综合应用"],
+  reviews:[
+   {user:"同学"+(i%17+1),score:5,text:"老师讲解清晰，课程内容安排很有条理，案例也很贴近实际，收获很多。"},
+   {user:"同学"+(i%23+18),score:4,text:"课堂氛围不错，内容充实。平时参与讨论能更好地理解课程重点。"}
+  ]
+ };
+}
+const selected=new Set(), daysBox=document.getElementById("dayFilters"),timesBox=document.getElementById("timeFilters");
+days.forEach(d=>daysBox.insertAdjacentHTML("beforeend",`<label class="day-check"><input type="checkbox" name="day" value="${d}"><span>${d.slice(1)}</span></label>`));
+times.forEach(t=>timesBox.insertAdjacentHTML("beforeend",`<label class="day-check time-check"><input type="checkbox" name="time" value="${t}"><span>${t}</span></label>`));
+const listEl=document.getElementById("courseList"), searchEl=document.getElementById("searchInput");
+function checked(name){return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function highlight(text,q){
+ let safe=escapeHtml(text); if(q.length<2)return safe;
+ const escaped=q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ return safe.replace(new RegExp(escaped,"gi"),m=>`<mark>${m}</mark>`);
+}
+function filteredCourses(){
+ const q=searchEl.value.trim(), type=checked("type"),day=checked("day"),time=checked("time"),credit=checked("credit");
+ let arr=courses.filter(c=>{
+  if(q.length>=2&&!c.name.toLowerCase().includes(q.toLowerCase())&&!c.teacher.toLowerCase().includes(q.toLowerCase()))return false;
+  if(type.length&&!type.includes(c.type))return false;
+  if(day.length&&!day.includes(c.day))return false;
+  if(time.length&&!time.includes(c.time))return false;
+  if(credit.length&&!credit.some(v=>v==="4"?c.credit>=4:c.credit===Number(v)))return false;
+  return true;
+ });
+ const mode=document.getElementById("sortSelect").value;
+ if(mode==="rating")arr.sort((a,b)=>b.rating-a.rating||b.seats-a.seats);
+ else if(mode==="seats")arr.sort((a,b)=>b.seats-a.seats||b.rating-a.rating);
+ else arr.sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
+ return arr;
+}
+function render(){
+ const arr=filteredCourses(),q=searchEl.value.trim();
+ document.getElementById("resultCount").textContent=arr.length;
+ document.getElementById("clearSearch").style.display=q?"block":"none";
+ if(!arr.length){listEl.innerHTML='<div class="empty"><div class="empty-symbol">⌕</div>没有找到符合条件的课程</div>';document.getElementById("paginationNote").textContent="";return}
+ listEl.innerHTML=arr.map(c=>`<article class="course">
+  <div class="course-main"><div class="course-title-row"><span class="course-title" data-detail="${c.id}">${highlight(c.name,q)}</span><span class="tag ${c.type==="必修"?"required":c.type==="选修"?"elective":"general"}">${c.type}</span></div>
+  <div class="meta"><span>${highlight(c.teacher,q)} 授课</span><span>${c.credit} 学分</span><span>${c.day} ${c.time}</span><span>${c.place}</span></div></div>
+  <div class="course-side"><div style="text-align:right"><div class="rating"><span class="star">★</span>${c.rating.toFixed(1)}</div><div class="seats">余量 <b>${c.seats}</b></div></div>
+  <button class="add-btn ${selected.has(c.id)?"added":""}" data-add="${c.id}">${selected.has(c.id)?"已加入":"加入清单"}</button></div></article>`).join("");
+ document.getElementById("paginationNote").textContent=arr.length===150?"":"显示全部 "+arr.length+" 门课程";
+}
+function renderList(){
+ const items=courses.filter(c=>selected.has(c.id));
+ document.getElementById("countStat").textContent=items.length;
+ document.getElementById("toolbarCount").textContent=items.length;
+ document.getElementById("creditStat").innerHTML=(6+items.reduce((n,c)=>n+c.credit,0))+' <small>学分</small>';
+ document.getElementById("drawerSummary").textContent=`${items.length} 门课程 · ${items.reduce((n,c)=>n+c.credit,0)} 学分`;
+ document.getElementById("drawerList").innerHTML=items.length?items.map(c=>`<div class="selected-item"><div><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(c.teacher)} · ${c.credit}学分 · ${c.day}${c.time}</span></div><button class="remove-btn" data-remove="${c.id}">移除</button></div>`).join(""):'<div class="drawer-empty">选课清单还是空的</div>';
+}
+function openDetail(id){
+ const c=courses.find(x=>x.id===id);if(!c)return;
+ document.getElementById("detailName").textContent=c.name;
+ document.getElementById("detailFacts").innerHTML=`<span>${escapeHtml(c.teacher)} 授课</span><span>${c.credit} 学分</span><span>${c.day} ${c.time}</span><span>${escapeHtml(c.place)}</span><span>余量 ${c.seats}</span><span>★ ${c.rating.toFixed(1)}</span><span class="tag ${c.type==="必修"?"required":c.type==="选修"?"elective":"general"}">${c.type}</span>`;
+ const labels=["5星","4星","3星","2星","1星"];
+ document.getElementById("detailContent").innerHTML=`<section class="detail-section"><h3>课程简介</h3><p>${escapeHtml(c.intro)}</p></section>
+ <section class="detail-section"><h3>教学大纲</h3><ol class="outline-list">${c.outline.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ol></section>
+ <section class="detail-section"><h3>考核方式</h3><p>平时表现与课堂参与 20% · 作业及专题实践 30% · 期末考核 50%</p></section>
+ <section class="detail-section"><h3>评分分布</h3><div class="rating-bars">${c.dist.map((n,i)=>`<div class="rating-row"><span>${labels[i]}</span><div class="bar"><i style="width:${n}%"></i></div><span>${n}%</span></div>`).join("")}</div></section>
+ <section class="detail-section"><h3>学生评价</h3>${c.reviews.map(r=>`<div class="review"><div class="review-head"><span>${escapeHtml(r.user)}</span><b>${"★".repeat(r.score)}</b></div><p>${escapeHtml(r.text)}</p></div>`).join("")}</section>`;
+ document.getElementById("detail").classList.add("open");
+}
+let toastTimer;
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1800)}
+listEl.addEventListener("click",e=>{
+ const detail=e.target.closest("[data-detail]"),add=e.target.closest("[data-add]");
+ if(detail)openDetail(detail.dataset.detail);
+ if(add){const id=add.dataset.add;if(selected.has(id))toast("该课程已在选课清单中");else{selected.add(id);render();renderList();toast("已加入选课清单")}}
+});
+document.getElementById("drawerList").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(b){selected.delete(b.dataset.remove);render();renderList()}});
+document.querySelectorAll(".filters input").forEach(el=>el.addEventListener("change",render));
+searchEl.addEventListener("input",render);
+document.getElementById("clearSearch").addEventListener("click",()=>{searchEl.value="";render();searchEl.focus()});
+document.getElementById("sortSelect").addEventListener("change",render);
+document.getElementById("resetBtn").addEventListener("click",()=>{document.querySelectorAll(".filters input").forEach(x=>x.checked=false);searchEl.value="";document.getElementById("sortSelect").value="recommended";render()});
+const drawer=document.getElementById("drawer"),overlay=document.getElementById("overlay");
+function closeDrawer(){drawer.classList.remove("open");overlay.classList.remove("open")}
+document.getElementById("openList").addEventListener("click",()=>{drawer.classList.add("open");overlay.classList.add("open")});
+document.getElementById("closeDrawer").addEventListener("click",closeDrawer);overlay.addEventListener("click",closeDrawer);
+document.getElementById("closeDetail").addEventListener("click",()=>document.getElementById("detail").classList.remove("open"));
+document.getElementById("detailBackdrop").addEventListener("click",()=>document.getElementById("detail").classList.remove("open"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();document.getElementById("detail").classList.remove("open")}});
+render();renderList();
+</script>
+</body>
+</html>

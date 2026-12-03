@@ -1,0 +1,18 @@
+{
+  "source_path": "/Users/la/Documents/设计师Critic提取_20261123/extractions.jsonl",
+  "source_sha256": "3d0e90d227512cb6f947d979772fa3048d4c628906eebcaa29ce8738c323d8bd",
+  "snapshot_date": "2026-11-23",
+  "record_count": 625,
+  "interviews": 26,
+  "excluded_from_original_review": [
+    "HWD-08-017"
+  ],
+  "limitations": [
+    "非独立编码者复核",
+    "未回听录音",
+    "9条局部转写待确认",
+    "26条已定位存档页面，不等于历史画面一致；其他主要为应用级候选"
+  ],
+  "source_schema": "context/obs/critic + critic_polarity",
+  "packaging": "不含legacy_extraction、过程记录或已撤回判断；来源引文完整保留"
+}

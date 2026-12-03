@@ -1,0 +1,7 @@
+{
+  "judgeAdapter": "judge_demo_adapter:judge",
+  "workflow": "judge-critic",
+  "judgeModel": "qwen3.8-max",
+  "criticModelSource": "judge",
+  "criticSkill": "designer-ui-critic-v2"
+}

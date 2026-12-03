@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>火车票改签 · 智能改签系统</title>
+  <!-- 使用红色品牌主色 #C8102E，同色相内容：审核拒绝、部分强调 -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px 0;
+    }
+
+    /* 整体模拟手机/平板容器 */
+    .app-container {
+      max-width: 960px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      margin: 0 16px;
+    }
+
+    /* 顶部导航用于页面切换 */
+    .page-nav {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-bottom: 1px solid #eef0f2;
+      padding: 0 16px;
+      gap: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .page-nav::-webkit-scrollbar { display: none; }
+
+    .nav-item {
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #5e6f7d;
+      border-bottom: 3px solid transparent;
+      transition: all 0.1s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-item.active {
+      color: #C8102E;
+      border-bottom-color: #C8102E;
+      font-weight: 600;
+    }
+    .nav-item .icon {
+      font-size: 18px;
+    }
+
+    /* 每个页面都是隐藏/显示切换 */
+    .page {
+      display: none;
+      padding: 20px 20px 32px;
+      flex: 1;
+    }
+    .page.active {
+      display: block;
+    }
+
+    /* 基础卡片 */
+    .card {
+      background: #ffffff;
+      border: 1px solid #eef0f2;
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e2a35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    /* 品牌色元素 */
+    .brand-text { color: #C8102E; }
+    .brand-bg { background: #C8102E; color: white; }
+    .brand-border { border-color: #C8102E; }
+
+    /* 图标+文字内联 */
+    .with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 原票信息卡片 */
+    .ticket-card {
+      background: linear-gradient(135deg, #fff9f9 0%, #ffffff 100%);
+      border-left: 6px solid #C8102E;
+      border-radius: 16px;
+    }
+    .ticket-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+      font-size: 15px;
+    }
+    .ticket-train {
+      font-size: 22px;
+      font-weight: 700;
+      color: #C8102E;
+    }
+    .ticket-station {
+      font-weight: 500;
+    }
+    .ticket-detail {
+      color: #5e6f7d;
+      font-size: 14px;
+    }
+
+    /* 筛选面板 */
+    .filter-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid #d9dee3;
+      border-radius: 30px;
+      padding: 0 16px;
+      background: #f9fafb;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 8px;
+      font-size: 15px;
+      outline: none;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 8px 16px;
+      background: #f2f4f6;
+      border-radius: 30px;
+      font-size: 14px;
+      color: #3a4b5c;
+      cursor: pointer;
+      transition: all 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+    }
+    .chip.active {
+      background: #C8102E;
+      color: white;
+    }
+    .chip.small {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* 排序工具栏 */
+    .sort-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .sort-btn {
+      padding: 8px 14px;
+      background: #f2f4f6;
+      border-radius: 30px;
+      font-size: 14px;
+      color: #3a4b5c;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+    }
+    .sort-btn.active {
+      background: #C8102E;
+      color: white;
+    }
+
+    /* 统计栏 */
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #5e6f7d;
+      padding: 8px 0;
+    }
+
+    /* 推荐车次区域 & 车次卡片 */
+    .train-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .train-card {
+      border: 1px solid #eef0f2;
+      border-radius: 16px;
+      padding: 16px;
+      background: #ffffff;
+      transition: all 0.1s;
+      position: relative;
+    }
+    .train-card.compared {
+      border: 2px solid #C8102E;
+      background: #fffafa;
+    }
+    .train-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .train-number {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1e2a35;
+    }
+    .train-type-tag {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: #e9edf2;
+      color: #3a4b5c;
+    }
+    .train-time-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .train-stations {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #5e6f7d;
+      font-size: 14px;
+    }
+    .train-duration {
+      font-size: 13px;
+      color: #7e8c9a;
+    }
+    .train-seats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+    .seat-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .seat-status {
+      font-weight: 600;
+    }
+    .seat-status.low { color: #f59e0b; }
+    .seat-status.soldout { color: #9aa6b2; }
+    .seat-status.available { color: #10b981; }
+    .price-diff {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .price-diff.up { color: #C8102E; }
+    .price-diff.down { color: #10b981; }
+    .price-diff.zero { color: #5e6f7d; }
+    .train-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid #d9dee3;
+      background: #ffffff;
+      color: #3a4b5c;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.1s;
+    }
+    .btn-brand {
+      background: #C8102E;
+      border: 1px solid #C8102E;
+      color: white;
+    }
+    .btn-brand:hover { background: #a00d24; }
+    .btn-outline-brand {
+      border: 1px solid #C8102E;
+      color: #C8102E;
+      background: transparent;
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* 历史改签记录 */
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f2f4;
+    }
+    .history-item:last-child { border-bottom: none; }
+
+    /* 底部操作栏 */
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 0 0;
+      border-top: 1px solid #eef0f2;
+      margin-top: 8px;
+    }
+
+    /* 详情页 & 对比页通用 */
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .detail-train-number {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1e2a35;
+    }
+    .detail-route {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* 时刻表 */
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .schedule-table th, .schedule-table td {
+      text-align: left;
+      padding: 10px 6px;
+      border-bottom: 1px solid #f0f2f4;
+    }
+    .schedule-table th { color: #7e8c9a; font-weight: 500; }
+    .schedule-table td { color: #1e2a35; }
+
+    /* 席位分布表格 */
+    .seat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .seat-table th, .seat-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #f0f2f4;
+      text-align: left;
+    }
+    .seat-table .seat-label { font-weight: 500; }
+    .seat-table .seat-price { color: #1e2a35; }
+    .seat-table .seat-remain.low { color: #f59e0b; }
+    .seat-table .seat-remain.soldout { color: #9aa6b2; }
+    .seat-table .seat-remain.available { color: #10b981; }
+    .seat-row.highlight { background: #fff9f9; }
+
+    /* 地图示意简单 */
+    .map-placeholder {
+      background: #f2f4f6;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 14px;
+      color: #5e6f7d;
+    }
+
+    /* 对比页表格 */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      table-layout: fixed;
+    }
+    .compare-table th, .compare-table td {
+      border: 1px solid #eef0f2;
+      padding: 12px 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .compare-table th {
+      background: #f9fafb;
+      font-weight: 600;
+      color: #3a4b5c;
+    }
+    .compare-table td.best {
+      background: #fff2f2;
+      font-weight: 600;
+      color: #C8102E;
+    }
+    .compare-table .compare-train-number {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* 审核状态 */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-approved { background: #d1fae5; color: #065f46; }
+    .status-rejected { background: #fee2e2; color: #C8102E; } /* 红色同色相审核拒绝 */
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 32px 0;
+      color: #9aa6b2;
+      font-size: 14px;
+    }
+
+    /* 只图标不配文字（视觉提示用） */
+    .icon-only {
+      font-size: 18px;
+      color: #7e8c9a;
+      display: inline-block;
+      line-height: 1;
+    }
+
+    /* 略微调整间距 */
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-8 { margin-bottom: 8px; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .gap-8 { gap: 8px; }
+    .gap-12 { gap: 12px; }
+    .text-sm { font-size: 13px; }
+    .text-muted { color: #7e8c9a; }
+
+    /* 价差颜色 */
+    .diff-up { color: #C8102E; }
+    .diff-down { color: #10b981; }
+    .diff-zero { color: #5e6f7d; }
+
+    /* 来自用户的样式需求：车次对比列状态等等，用类实现 */
+    .train-column.selected {
+      border: 2px solid #C8102E;
+      background: #fffafa;
+    }
+    .train-column .best-badge {
+      background: #C8102E;
+      color: white;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* 一些特殊小标记 */
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red { background: #C8102E; }
+    .dot-green { background: #10b981; }
+    .dot-gray { background: #9aa6b2; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 页面切换导航 -->
+    <div class="page-nav">
+      <div class="nav-item active" data-page="listPage">
+        <span class="icon">🎫</span> 改签列表
+      </div>
+      <div class="nav-item" data-page="detailPage">
+        <span class="icon">📋</span> 车次详情
+      </div>
+      <div class="nav-item" data-page="comparePage">
+        <span class="icon">⚖️</span> 对比清单
+      </div>
+    </div>
+
+    <!-- ================= 改签列表页 ================= -->
+    <div id="listPage" class="page active">
+      <!-- 原票信息卡片：原车次号、出发站、到达站、出发时间、到达时间、席别、票价 -->
+      <div class="card ticket-card">
+        <div class="card-title">
+          <span><span class="icon">🎟️</span> 已购车票</span>
+          <span class="brand-text text-sm with-icon"><span class="icon">🔖</span> 未使用改签</span>
+        </div>
+        <div class="ticket-row">
+          <span class="ticket-train">G101</span>
+          <span class="ticket-station">北京南</span>
+          <span class="icon-only">➡️</span>
+          <span class="ticket-station">上海虹桥</span>
+          <span class="ticket-detail with-icon"><span class="icon">🕒</span> 明天 15:00 出发</span>
+          <span class="ticket-detail with-icon"><span class="icon">🏁</span> 明天 19:28 到达</span>
+          <span class="ticket-detail with-icon"><span class="icon">💺</span> 二等座</span>
+          <span class="ticket-detail with-icon"><span class="icon">💰</span> ¥553</span>
+        </div>
+      </div>
+
+      <!-- 快捷筛选面板（含搜索框、时段、类型） -->
+      <div class="card filter-panel">
+        <div class="card-title">
+          <span><span class="icon">🔍</span> 筛选车次</span>
+          <span class="icon-only" title="高级筛选">⚙️</span>
+        </div>
+        <!-- 搜索框提示文字：车次号搜索 -->
+        <div class="search-box">
+          <span class="icon-only">🔎</span>
+          <input type="text" placeholder="输入车次号搜索，如 G101" id="searchInput">
+        </div>
+        <!-- 时段选项：上午、下午、晚上、全天 -->
+        <div class="filter-row">
+          <span class="text-sm text-muted with-icon"><span class="icon">⏰</span> 出发时段</span>
+          <div class="chip-group" id="timeFilterGroup">
+            <div class="chip active" data-time="morning"><span class="icon">🌅</span> 上午</div>
+            <div class="chip" data-time="afternoon"><span class="icon">☀️</span> 下午</div>
+            <div class="chip" data-time="evening"><span class="icon">🌙</span> 晚上</div>
+            <div class="chip" data-time="all"><span class="icon">🕐</span> 全天</div>
+          </div>
+        </div>
+        <!-- 类型选项：高铁、动车、普速（多选） -->
+        <div class="filter-row">
+          <span class="text-sm text-muted with-icon"><span class="icon">🚄</span> 列车类型</span>
+          <div class="chip-group" id="typeFilterGroup">
+            <div class="chip active" data-type="高铁"><span class="icon">🚅</span> 高铁</div>
+            <div class="chip" data-type="动车"><span class="icon">🚈</span> 动车</div>
+            <div class="chip" data-type="普速"><span class="icon">🚂</span> 普速</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 排序工具栏 -->
+      <div class="card">
+        <div class="card-title"><span><span class="icon">📊</span> 排序方式</span></div>
+        <div class="sort-bar" id="sortBar">
+          <div class="sort-btn active" data-sort="departTime"><span class="icon">⏱️</span> 出发时间最早</div>
+          <div class="sort-btn" data-sort="duration"><span class="icon">⌛</span> 耗时最短</div>
+          <div class="sort-btn" data-sort="priceDiff"><span class="icon">💵</span> 价差最小</div>
+        </div>
+      </div>
+
+      <!-- 统计栏 + 当前筛选摘要 / 可改签提示 -->
+      <div class="stats-bar">
+        <span class="with-icon"><span class="icon">🚆</span> 候选车次 <strong id="trainCount">8</strong> 趟</span>
+        <span class="with-icon text-sm"><span class="icon">✅</span> 可改签 · 免手续费</span>
+      </div>
+      <div class="text-sm text-muted mb-8 with-icon" style="padding-left:4px">
+        <span class="icon">🕓</span> 开车前24小时以上可改签 · 
+        <span class="icon">📌</span> 当前筛选：上午 · 高铁 · 出发最早
+      </div>
+
+      <!-- 推荐车次区域（列表） -->
+      <div class="train-list" id="trainList"></div>
+
+      <!-- 列表为空提示（默认隐藏，放在列表之后，动态用） -->
+      <div id="emptyTip" class="empty-state" style="display:none;">
+        <span class="icon-only">🚫</span> 无符合筛选条件的车次，请调整筛选
+      </div>
+
+      <!-- 历史改签记录 -->
+      <div class="card">
+        <div class="card-title with-icon"><span class="icon">📜</span> 历史改签记录</div>
+        <div class="history-item">
+          <span>2025-03-01 G102 → G108</span>
+          <span class="text-muted">已完成</span>
+        </div>
+        <div class="history-item">
+          <span>2025-01-15 D301 → G105</span>
+          <span class="text-muted">已完成</span>
+        </div>
+        <div class="flex justify-between mt-8 text-sm">
+          <span>历史改签次数：2 次</span>
+          <span class="brand-text">剩余改签次数：1 次</span>
+        </div>
+      </div>
+
+      <!-- 改签须知提示区 -->
+      <div class="card">
+        <div class="card-title with-icon"><span class="icon">📢</span> 改签须知</div>
+        <div class="text-sm" style="line-height:1.8;">
+          <span class="icon">🕐</span> 开车前24小时以上可改签，每张车票仅可改签一次。<br>
+          <span class="icon">💰</span> 改签不收取手续费，多退少补（低价不退差价）。
+        </div>
+      </div>
+
+      <!-- 页面底部操作栏 -->
+      <div class="bottom-bar">
+        <button class="btn btn-outline-brand" id="goCompareBtn" onclick="switchPage('comparePage')">
+          <span class="icon">⚖️</span> 对比清单 <span id="compareCountBadge">(3)</span>
+        </button>
+        <button class="btn" onclick="switchPage('detailPage')">
+          <span class="icon">📄</span> 查看改签规则
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= 车次详情页 ================= -->
+    <div id="detailPage" class="page">
+      <!-- 车次基本信息头部 -->
+      <div class="detail-header">
+        <div>
+          <div class="detail-train-number" id="detailTrainNo">G105</div>
+          <div class="flex items-center gap-8 mt-8">
+            <span class="train-type-tag">高铁</span>
+            <span class="with-icon text-sm"><span class="icon">🚉</span> 北京南 → 上海虹桥</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <div class="with-icon"><span class="icon">🕒</span> 07:15 出发</div>
+          <div class="with-icon text-sm"><span class="icon">🏁</span> 11:32 到达 · 4h17m</div>
+        </div>
+      </div>
+
+      <!-- 时刻表展开区 -->
+      <div class="card">
+        <div class="card-title with-icon"><span class="icon">📅</span> 时刻表</div>
+        <div class="text-sm flex gap-12 flex-wrap mb-8">
+          <span>停靠站数量：<strong>5</strong></span>
+          <span>列车运行图链接文字：<a href="#" class="brand-text">查看运行图 ➡️</a></span>
+        </div>
+        <table class="schedule-table">
+          <thead><tr><th>站序</th><th>途经站名</th><th>到站时间</th><th>发车时间</th><th>停留时长</th><th>里程</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>北京南</td><td>—</td><td>07:15</td><td>—</td><td>0 km</td></tr>
+            <tr><td>2</td><td>济南西</td><td>08:27</td><td>08:30</td><td>3分</td><td>406 km</td></tr>
+            <tr><td>3</td><td>南京南</td><td>10:15</td><td>10:18</td><td>3分</td><td>1023 km</td></tr>
+            <tr><td>4</td><td>苏州北</td><td>11:05</td><td>11:07</td><td>2分</td><td>1236 km</td></tr>
+            <tr><td>5</td><td>上海虹桥</td><td>11:32</td><td>—</td><td>—</td><td>1318 km</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 席位分布表格 -->
+      <div class="card">
+        <div class="card-title with-icon"><span class="icon">💺</span> 席位余票与价格</div>
+        <table class="seat-table">
+          <thead><tr><th>席别</th><th>余票</th><th>票价</th><th>车厢号</th><th>价差</th></tr></thead>
+          <tbody id="seatTableBody">
+            <!-- 动态生成或静态也OK，但为了状态丰富我们直接写静态但符合所有状态 -->
+            <tr class="seat-row" data-seat="商务座">
+              <td>商务座</td><td><span class="seat-remain available">8</span></td><td>¥1748</td><td>01车</td><td class="diff-up">+¥1195</td>
+            </tr>
+            <tr class="seat-row highlight" data-seat="一等座">
+              <td>一等座</td><td><span class="seat-remain low">3</span></td><td>¥933</td><td>02车</td><td class="diff-up">+¥380</td>
+            </tr>
+            <tr class="seat-row highlight" data-seat="二等座">
+              <td>二等座 <span class="brand-text text-sm">(原席别)</span></td><td><span class="seat-remain available">56</span></td><td>¥553</td><td>05车</td><td class="diff-zero">¥0</td>
+            </tr>
+            <tr class="seat-row" data-seat="无座">
+              <td>无座</td><td><span class="seat-remain available">120</span></td><td>¥553</td><td>—</td><td class="diff-zero">¥0</td>
+            </tr>
+            <tr class="seat-row" data-seat="软卧">
+              <td>软卧</td><td><span class="seat-remain soldout">0</span></td><td>¥880</td><td>—</td><td class="diff-up">+¥327</td>
+            </tr>
+            <tr class="seat-row" data-seat="硬卧">
+              <td>硬卧</td><td><span class="seat-remain available">22</span></td><td>¥590</td><td>08车</td><td class="diff-up">+¥37</td>
+            </tr>
+            <tr class="seat-row" data-seat="硬座">
+              <td>硬座</td><td><span class="seat-remain available">88</span></td><td>¥156</td><td>10车</td><td class="diff-down">-¥397</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="flex justify-between mt-12 text-sm">
+          <span>原票价：¥553</span>
+          <span>目标票价：¥553</span>
+          <span>价差：¥0</span>
+        </div>
+        <div class="text-sm mt-8 with-icon"><span class="icon">ℹ️</span> 改签至更高票价需补差价，更低票价不退差价</div>
+        <div class="flex gap-8 mt-8">
+          <span class="status-badge status-approved"><span class="icon">✅</span> 可改签</span>
+          <span class="text-sm with-icon"><span class="icon">🔄</span> 当前车次与原车次对比：早7小时45分出发，耗时缩短</span>
+        </div>
+      </div>
+
+      <!-- 途经站点地图示意（简单描画） -->
+      <div class="card">
+        <div class="card-title with-icon"><span class="icon">🗺️</span> 途经站点示意</div>
+        <div class="map-placeholder">
+          <span class="icon">📍</span> 北京南 → 济南西 → 南京南 → 苏州北 → 上海虹桥
+        </div>
+      </div>
+
+      <!-- 列车设施说明 + 票价明细，简化 -->
+      <div class="card">
+        <div class="card-title with-icon"><span class="icon">🔌</span> 列车设施</div>
+        <div class="flex flex-wrap gap-12 text-sm">
+          <span><span class="icon">🔋</span> 充电插座</span>
+          <span><span class="icon">📶</span> Wi-Fi</span>
+          <span><span class="icon">🍱</span> 餐车</span>
+        </div>
+      </div>
+
+      <!-- 审核状态及提交时间 -->
+      <div class="card">
+        <div class="card-title with-icon"><span class="icon">📬</span> 改签申请状态</div>
+        <div class="flex items-center gap-12 mb-8">
+          <span class="status-badge status-pending"><span class="icon">⏳</span> 待审核</span>
+          <span class="status-badge status-approved"><span class="icon">✅</span> 审核通过</span>
+          <span class="status-badge status-rejected"><span class="icon">❌</span> 审核拒绝</span>
+        </div>
+        <div class="text-sm with-icon"><span class="icon">🕒</span> 改签申请提交时间：刚刚（系统自动审核约3秒）</div>
+      </div>
+
+      <!-- 返回与操作栏 -->
+      <div class="bottom-bar">
+        <button class="btn" onclick="switchPage('listPage')"><span class="icon">←</span> 返回列表</button>
+        <button class="btn btn-outline-brand" onclick="switchPage('comparePage')"><span class="icon">⚖️</span> 加入对比</button>
+        <button class="btn btn-brand" onclick="submitChange()"><span class="icon">✅</span> 提交改签申请</button>
+      </div>
+    </div>
+
+    <!-- ================= 对比清单页 ================= -->
+    <div id="comparePage" class="page">
+      <div class="card">
+        <div class="card-title with-icon"><span class="icon">⚖️</span> 对比清单 <span class="text-sm text-muted">（最多3趟）</span></div>
+        <div class="flex justify-between items-center">
+          <span>当前对比数量：<strong>3</strong> 趟</span>
+          <span class="text-sm">最多对比数量提示：3 趟</span>
+        </div>
+      </div>
+
+      <!-- 对比项目选择器（简化） -->
+      <div class="flex flex-wrap gap-8 mb-8">
+        <span class="chip small active">全部对比项</span>
+        <span class="chip small">出发时间</span>
+        <span class="chip small">到达时间</span>
+        <span class="chip small">时长</span>
+        <span class="chip small">余票</span>
+        <span class="chip small">价差</span>
+        <span class="chip small">类型</span>
+      </div>
+
+      <!-- 横向对比表格 -->
+      <div class="card" style="overflow-x:auto; padding:0;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>对比项</th>
+              <th>车次1</th>
+              <th>车次2</th>
+              <th>车次3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>车次号</td><td class="compare-train-number">G105</td><td class="compare-train-number">G107</td><td class="compare-train-number">G109</td></tr>
+            <tr><td>出发时间</td><td>07:15 <span class="best-badge">最早</span></td><td>08:00</td><td>09:10</td></tr>
+            <tr><td>到达时间</td><td>11:32</td><td>12:20</td><td>13:45</td></tr>
+            <tr><td>运行时长</td><td>4h17m <span class="best-badge">最短</span></td><td>4h20m</td><td>4h35m</td></tr>
+            <tr><td>商务座余票</td><td>8</td><td>0</td><td>12</td></tr>
+            <tr><td>一等座余票</td><td>3</td><td>10</td><td>0</td></tr>
+            <tr><td>二等座余票</td><td>56</td><td>120</td><td>2</td></tr>
+            <tr><td>价差</td><td class="diff-zero">¥0</td><td class="diff-up">+¥23</td><td class="diff-up">+¥45</td></tr>
+            <tr><td>列车类型</td><td>高铁</td><td>高铁</td><td>动车</td></tr>
+            <tr><td>操作</td>
+              <td><button class="btn btn-sm btn-outline-brand" onclick="switchPage('detailPage')"><span class="icon">👁️</span> 查看详情</button></td>
+              <td><button class="btn btn-sm" onclick="alert('查看详情')"><span class="icon">👁️</span> 查看详情</button></td>
+              <td><button class="btn btn-sm" onclick="alert('查看详情')"><span class="icon">👁️</span> 查看详情</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 差异高亮说明和推荐标记区 -->
+      <div class="flex flex-wrap gap-12 text-sm mt-8">
+        <span><span class="icon">🔴</span> 差异提示：G105出发最早，G105耗时最短</span>
+        <span><span class="icon">⭐</span> 推荐标记：G105 二等座余票充足</span>
+      </div>
+
+      <!-- 清空与管理栏 -->
+      <div class="bottom-bar">
+        <button class="btn" onclick="switchPage('listPage')"><span class="icon">←</span> 返回列表</button>
+        <div>
+          <button class="btn btn-outline-brand" onclick="clearCompare()"><span class="icon">🗑️</span> 清空对比清单</button>
+          <button class="btn btn-brand" onclick="switchPage('detailPage')"><span class="icon">✅</span> 选择此车次</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- 页面切换 ----------
+    function switchPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.toggle('active', n.dataset.page === pageId);
+      });
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => switchPage(item.dataset.page));
+    });
+
+    // ---------- 渲染车次列表 ----------
+    const trains = [
+      { no: 'G105', type: '高铁', depart: '07:15', arrive: '11:32', duration: '4h17m', durationMin: 257,
+        departHour: 7, priceDiff: 0, priceDiffText: '¥0', priceDiffClass: 'zero',
+        business: 8, first: 3, second: 56, standing: 120,
+        compared: false, earlier: true, cheaper: false },
+      { no: 'G107', type: '高铁', depart: '08:00', arrive: '12:20', duration: '4h20m', durationMin: 260,
+        departHour: 8, priceDiff: 23, priceDiffText: '+¥23', priceDiffClass: 'up',
+        business: 0, first: 10, second: 120, standing: 200,
+        compared: false, earlier: true, cheaper: false },
+      { no: 'G109', type: '动车', depart: '09:10', arrive: '13:45', duration: '4h35m', durationMin: 275,
+        departHour: 9, priceDiff: 45, priceDiffText: '+¥45', priceDiffClass: 'up',
+        business: 12, first: 0, second: 2, standing: 50,
+        compared: false, earlier: true, cheaper: false },
+      { no: 'D311', type: '动车', depart: '10:30', arrive: '15:20', duration: '4h50m', durationMin: 290,
+        departHour: 10, priceDiff: 0, priceDiffText: '¥0', priceDiffClass: 'zero',
+        business: 0, first: 4, second: 98, standing: 0,
+        compared: false, earlier: true, cheaper: false },
+      { no: 'K101', type: '普速', depart: '12:00', arrive: '22:10', duration: '10h10m', durationMin: 610,
+        departHour: 12, priceDiff: -153, priceDiffText: '-¥153', priceDiffClass: 'down',
+        business: 0, first: 0, second: 0, standing: 150,
+        compared: false, earlier: false, cheaper: true },
+      { no: 'G111', type: '高铁', depart: '14:20', arrive: '18:55', duration: '4h35m', durationMin: 275,
+        departHour: 14, priceDiff: 120, priceDiffText: '+¥120', priceDiffClass: 'up',
+        business: 6, first: 2, second: 33, standing: 40,
+        compared: false, earlier: false, cheaper: false },
+      { no: 'G113', type: '高铁', depart: '19:45', arrive: '00:12', duration: '4h27m', durationMin: 267,
+        departHour: 19, priceDiff: 88, priceDiffText: '+¥88', priceDiffClass: 'up',
+        business: 3, first: 0, second: 7, standing: 30,
+        compared: false, earlier: false, cheaper: false },
+      { no: 'Z21', type: '普速', depart: '22:30', arrive: '09:15', duration: '10h45m', durationMin: 645,
+        departHour: 22, priceDiff: -220, priceDiffText: '-¥220', priceDiffClass: 'down',
+        business: 0, first: 0, second: 0, standing: 90,
+        compared: false, earlier: false, cheaper: true }
+    ];
+
+    // 辅助判断余票状态
+    function remainClass(count) {
+      if (count === 0) return 'soldout';
+      if (count < 10) return 'low';
+      return 'available';
+    }
+
+    // 车次卡片渲染
+    function renderTrainList() {
+      const container = document.getElementById('trainList');
+      if (!container) return;
+      let html = '';
+      trains.forEach((t, idx) => {
+        const comparedClass = t.compared ? 'compared' : '';
+        // 余票状态
+        const businessClass = t.business === 0 ? 'soldout' : (t.business < 5 ? 'low' : 'available');
+        const firstClass = t.first === 0 ? 'soldout' : (t.first < 5 ? 'low' : 'available');
+        const secondClass = t.second === 0 ? 'soldout' : (t.second < 10 ? 'low' : 'available');
+        const standingClass = t.standing === 0 ? 'soldout' : (t.standing < 10 ? 'low' : 'available');
+        // 价差样式
+        const diffClass = t.priceDiff > 0 ? 'diff-up' : (t.priceDiff < 0 ? 'diff-down' : 'diff-zero');
+        // 早/晚出发标识
+        const earlierTag = t.earlier ? '<span class="text-sm with-icon"><span class="icon">⏪</span> 早于原车次</span>' : '<span class="text-sm with-icon"><span class="icon">⏩</span> 晚于原车次</span>';
+        html += `
+          <div class="train-card ${comparedClass}" data-idx="${idx}">
+            <div class="train-header">
+              <div class="flex items-center gap-8">
+                <span class="train-number">${t.no}</span>
+                <span class="train-type-tag">${t.type}</span>
+                ${t.priceDiff > 0 ? '<span class="text-sm with-icon"><span class="icon">📈</span> 高于原票</span>' : 
+                  (t.priceDiff < 0 ? '<span class="text-sm with-icon"><span class="icon">📉</span> 低于原票</span>' : '')}
+              </div>
+              <div class="flex items-center gap-8 text-sm">
+                <span class="with-icon"><span class="icon">🚉</span> 北京南</span>
+                <span class="icon-only">→</span>
+                <span class="with-icon"><span class="icon">🚉</span> 上海虹桥</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-12">
+              <div class="train-time-row">
+                <span class="with-icon"><span class="icon">🕒</span>${t.depart}</span>
+                <span class="icon-only">→</span>
+                <span class="with-icon"><span class="icon">🏁</span>${t.arrive}</span>
+              </div>
+              <span class="train-duration"><span class="icon-only">⏳</span> ${t.duration}</span>
+              <span class="text-sm">${earlierTag}</span>
+              <span class="price-diff ${diffClass}"><span class="icon">💰</span> ${t.priceDiffText}</span>
+            </div>
+            <div class="train-seats">
+              <span class="seat-item"><span class="icon-only">💺</span> 商务座 <span class="seat-status ${businessClass}">${t.business > 0 ? t.business + '张' : '售罄'}</span></span>
+              <span class="seat-item"><span class="icon-only">💺</span> 一等座 <span class="seat-status ${firstClass}">${t.first > 0 ? t.first + '张' : '售罄'}</span></span>
+              <span class="seat-item"><span class="icon-only">💺</span> 二等座 <span class="seat-status ${secondClass}">${t.second > 0 ? t.second + '张' : '售罄'}</span></span>
+              <span class="seat-item"><span class="icon-only">🧍</span> 无座 <span class="seat-status ${standingClass}">${t.standing > 0 ? t.standing + '张' : '售罄'}</span></span>
+            </div>
+            <div class="train-actions">
+              <button class="btn btn-sm" onclick="toggleCompare(${idx})">
+                <span class="icon">${t.compared ? '✅' : '➕'}</span> ${t.compared ? '已在对比清单' : '加入对比'}
+              </button>
+              <button class="btn btn-sm btn-outline-brand" onclick="switchPage('detailPage')">
+                <span class="icon">👁️</span> 查看详情
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      document.getElementById('trainCount').innerText = trains.length;
+      updateCompareBadge();
+    }
+
+    // 加入/移除对比
+    function toggleCompare(idx) {
+      trains[idx].compared = !trains[idx].compared;
+      renderTrainList();
+    }
+
+    // 更新对比角标
+    function updateCompareBadge() {
+      const count = trains.filter(t => t.compared).length;
+      document.getElementById('compareCountBadge').innerText = '(' + count + ')';
+      // 对比页的数量也更新（简单处理）
+    }
+
+    // 清空对比
+    function clearCompare() {
+      trains.forEach(t => t.compared = false);
+      renderTrainList();
+      updateCompareBadge();
+    }
+
+    // 提交改签申请：模拟状态变化
+    function submitChange() {
+      const statusEl = document.querySelector('.status-badge.status-pending');
+      if (statusEl) {
+        statusEl.innerHTML = '<span class="icon">✅</span> 审核通过';
+        statusEl.className = 'status-badge status-approved';
+      }
+      alert('改签申请已提交，系统自动审核中（约3秒）');
+    }
+
+    // 初始化
+    window.onload = function() {
+      renderTrainList();
+      // 默认加入3趟对比（符合对比页展示）
+      trains[0].compared = true;
+      trains[1].compared = true;
+      trains[2].compared = true;
+      renderTrainList();
+      updateCompareBadge();
+    };
+  </script>
+</body>
+</html>

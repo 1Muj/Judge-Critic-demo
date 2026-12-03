@@ -1,0 +1,82 @@
+[
+  {
+    "id": "S1",
+    "name": "内容功能需求",
+    "fullName": "内容与需求一致性",
+    "category": "非交互",
+    "description": "需求中的信息、功能是否齐全、没有缺失、冗余或不必要的增补，且符合功能逻辑？",
+    "rubricVersion": "20261116-l2-user-detailed-v1"
+  },
+  {
+    "id": "S2",
+    "name": "元素语义",
+    "fullName": "元素语义准确性",
+    "category": "非交互",
+    "description": "元素（文字、数值、图片、图标等）所表达的语义（对象、功能或含义）是否准确？",
+    "rubricVersion": "20261116-l2-user-detailed-v1"
+  },
+  {
+    "id": "S3",
+    "name": "元素样式",
+    "fullName": "元素样式适宜性",
+    "category": "非交互",
+    "description": "元素样式（如字体、颜色、形状、尺寸、圆角、边框等）是否适宜？",
+    "rubricVersion": "20261116-l2-user-detailed-v1"
+  },
+  {
+    "id": "S4",
+    "name": "页面布局",
+    "fullName": "信息层级与布局组织",
+    "category": "非交互",
+    "description": "页面中多个元素的对齐、间距、分组、顺序和信息层级是否合理，布局关系在不同屏幕尺寸下是否保持合理？",
+    "rubricVersion": "20261116-l2-user-detailed-v1"
+  },
+  {
+    "id": "S5",
+    "name": "配色风格",
+    "fullName": "配色表现与风格契合",
+    "category": "非交互",
+    "description": "页面的配色/风格是否符合产品、品牌或使用场景的调性？",
+    "rubricVersion": "20261116-l2-user-detailed-v1"
+  },
+  {
+    "id": "D1",
+    "name": "操作前线索",
+    "fullName": "交互线索与状态清晰性",
+    "category": "交互",
+    "description": "用户操作前，操作入口、当前状态是否容易辨认？",
+    "rubricVersion": "20261116-l2-user-detailed-v1"
+  },
+  {
+    "id": "D2",
+    "name": "操作中执行",
+    "fullName": "操作设计与执行有效性",
+    "category": "交互",
+    "description": "当前页面内，操作方式、条件和步骤是否合理，操作能否正确完成对应功能？",
+    "rubricVersion": "20261116-l2-user-detailed-v1"
+  },
+  {
+    "id": "D3",
+    "name": "操作后反馈",
+    "fullName": "操作结果反馈明确性",
+    "category": "交互",
+    "description": "用户操作后，系统是否通过弹窗、文字提示、状态变色等方式，清楚、准确地反馈操作是否被接收、处理情况及结果？",
+    "rubricVersion": "20261116-l2-user-detailed-v1"
+  },
+  {
+    "id": "D4",
+    "name": "跨页面接续",
+    "fullName": "跨页面任务完成性",
+    "category": "交互",
+    "description": "用户完成跨页面任务时，信息、选择、进度或结果能否在页面之间正确接续，使任务顺利完成？",
+    "rubricVersion": "20261116-l2-user-detailed-v1"
+  },
+  {
+    "id": "D5",
+    "name": "动画效果",
+    "fullName": "动效表现适宜性",
+    "category": "交互",
+    "description": "动画的时长、方向、幅度、节奏或过渡方式是否适宜？",
+    "rubricVersion": "20261116-l2-user-detailed-v1"
+  }
+]

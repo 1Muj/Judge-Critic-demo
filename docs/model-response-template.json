@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "critic-review/1.0",
+  "scores": [
+    {
+      "dimensionId": "S1",
+      "score": null,
+      "rationale": "待模型依据本次证据评估；缺少依据时说明具体缺失项。",
+      "highlight": "",
+      "evidenceIds": []
+    },
+    {
+      "dimensionId": "S2",
+      "score": null,
+      "rationale": "待模型依据本次证据评估；缺少依据时说明具体缺失项。",
+      "highlight": "",
+      "evidenceIds": []
+    },
+    {
+      "dimensionId": "S3",
+      "score": null,
+      "rationale": "待模型依据本次证据评估；缺少依据时说明具体缺失项。",
+      "highlight": "",
+      "evidenceIds": []
+    },
+    {
+      "dimensionId": "S4",
+      "score": null,
+      "rationale": "待模型依据本次证据评估；缺少依据时说明具体缺失项。",
+      "highlight": "",
+      "evidenceIds": []
+    },
+    {
+      "dimensionId": "S5",
+      "score": null,
+      "rationale": "待模型依据本次证据评估；缺少依据时说明具体缺失项。",
+      "highlight": "",
+      "evidenceIds": []
+    },
+    {
+      "dimensionId": "D1",
+      "score": null,
+      "rationale": "待模型依据本次证据评估；缺少依据时说明具体缺失项。",
+      "highlight": "",
+      "evidenceIds": []
+    },
+    {
+      "dimensionId": "D2",
+      "score": null,
+      "rationale": "待模型依据本次证据评估；缺少依据时说明具体缺失项。",
+      "highlight": "",
+      "evidenceIds": []
+    },
+    {
+      "dimensionId": "D3",
+      "score": null,
+      "rationale": "待模型依据本次证据评估；缺少依据时说明具体缺失项。",
+      "highlight": "",
+      "evidenceIds": []
+    },
+    {
+      "dimensionId": "D4",
+      "score": null,
+      "rationale": "待模型依据本次证据评估；缺少依据时说明具体缺失项。",
+      "highlight": "",
+      "evidenceIds": []
+    },
+    {
+      "dimensionId": "D5",
+      "score": null,
+      "rationale": "待模型依据本次证据评估；缺少依据时说明具体缺失项。",
+      "highlight": "",
+      "evidenceIds": []
+    }
+  ],
+  "issues": []
+}

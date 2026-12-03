@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>诗词闯关 · 古诗词背诵小游戏</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --paper:#f6f1e4;--paper-2:#efe7d3;--card:#fffdf6;--line:#e4d9c0;
+  --ink:#2e2a25;--ink-2:#6f665a;--ink-3:#9a8f7d;
+  --red:#b03a26;--red-2:#8e2a1a;--gold:#c0964f;--green:#3e7a4f;--green-bg:#e9f1e7;
+  --kai:"Kaiti SC","STKaiti","KaiTi","TW-Kai","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+html,body{height:100%;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:#26211c;color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,textarea{font-family:inherit}
+.app{position:relative;height:100vh;height:100dvh;max-width:480px;margin:0 auto;background:var(--paper);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.55)}
+.app::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(120,100,60,.07) 1px,transparent 1px);background-size:22px 22px;z-index:0}
+/* topbar */
+.topbar{flex:none;display:flex;align-items:center;gap:10px;padding:14px 16px 10px;position:relative;z-index:2}
+.back-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .12s}
+.back-btn:active{transform:scale(.92)}
+.topbar-title{font-family:var(--kai);font-size:19px;letter-spacing:3px}
+/* screens */
+.screens{flex:1;overflow-y:auto;overscroll-behavior:contain;position:relative;z-index:1;-webkit-overflow-scrolling:touch}
+.screen{display:none;padding:4px 18px 30px}
+.screen.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* tabbar */
+.tabbar{flex:none;display:flex;background:rgba(255,253,246,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 10px calc(8px + env(safe-area-inset-bottom));position:relative;z-index:5}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:var(--ink-3);font-size:11px;border-radius:10px;transition:color .2s}
+.tab svg{width:22px;height:22px}
+.tab.active{color:var(--red)}
+/* hero */
+.hero{position:relative;text-align:center;padding:36px 0 6px;overflow:hidden}
+.hero-ink{position:absolute;top:-34px;right:-26px;font-family:var(--kai);font-size:170px;color:rgba(46,42,37,.05);transform:rotate(8deg);pointer-events:none}
+.hero-petal{position:absolute;top:0;width:8px;height:8px;border-radius:70% 70% 70% 0;background:rgba(176,58,38,.32);animation:heroFall 8s linear infinite;pointer-events:none}
+.hero-petal:nth-of-type(1){left:12%;animation-delay:0s;animation-duration:8s}
+.hero-petal:nth-of-type(2){left:30%;animation-delay:2.2s;animation-duration:9.5s;background:rgba(192,150,79,.4)}
+.hero-petal:nth-of-type(3){left:55%;animation-delay:4s;animation-duration:7.5s}
+.hero-petal:nth-of-type(4){left:72%;animation-delay:1.2s;animation-duration:10s;background:rgba(192,150,79,.4)}
+.hero-petal:nth-of-type(5){left:88%;animation-delay:5.6s;animation-duration:8.6s}
+@keyframes heroFall{0%{transform:translateY(-12px) rotate(0);opacity:0}12%{opacity:.75}100%{transform:translateY(240px) translateX(18px) rotate(300deg);opacity:0}}
+.seal{width:58px;height:58px;margin:0 auto 14px;background:linear-gradient(135deg,#c24a32,#9c2f1c);color:#fdf3e3;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--kai);font-size:30px;transform:rotate(-4deg);box-shadow:0 4px 12px rgba(176,58,38,.35),inset 0 0 0 2px rgba(253,243,227,.5)}
+.hero-title{font-family:var(--kai);font-size:36px;letter-spacing:10px;margin-left:10px}
+.hero-sub{margin-top:10px;font-size:13px;color:var(--ink-2);font-family:var(--kai);letter-spacing:1px}
+.divider{display:flex;align-items:center;gap:10px;margin:22px 0;color:var(--gold);font-size:10px}
+.divider::before{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+/* stats */
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.hstat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center}
+.hstat b{display:block;font-family:var(--kai);font-size:22px;color:var(--red)}
+.hstat b small{font-size:13px;color:var(--ink-3)}
+.hstat span{font-size:11px;color:var(--ink-3)}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:14px;font-size:16px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#c24a32,#a03420);color:#fdf6ea;box-shadow:0 6px 16px rgba(176,58,38,.3);font-family:var(--kai);letter-spacing:5px;font-size:17px}
+.btn-ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.sec-title{font-family:var(--kai);font-size:17px;margin:22px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-title::before{content:"";width:4px;height:16px;background:var(--red);border-radius:2px}
+.daily{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px 16px;overflow:hidden;box-shadow:0 4px 14px rgba(80,65,35,.07)}
+.daily-tag{position:absolute;top:0;right:0;background:var(--red);color:#fdf3e3;font-size:11px;padding:5px 12px;border-radius:0 0 0 12px;font-family:var(--kai);letter-spacing:2px}
+.daily-title{font-family:var(--kai);font-size:19px}
+.daily-author{font-size:12px;color:var(--ink-2);margin:4px 0 12px}
+.daily-lines{font-family:var(--kai);font-size:17px;line-height:2.1;text-align:center}
+.daily-btn{margin-top:14px;padding:11px;font-size:14px}
+.foot-note{text-align:center;font-size:11px;color:var(--ink-3);margin-top:16px;line-height:1.8}
+/* levels */
+.seg{display:flex;background:var(--paper-2);border-radius:12px;padding:4px;margin:6px 0 12px}
+.seg button{flex:1;padding:9px;border-radius:9px;font-size:14px;color:var(--ink-2)}
+.seg button.active{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(60,50,30,.14);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--ink-2);transition:all .2s}
+.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.level-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.level-card{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px 18px;box-shadow:0 2px 8px rgba(80,65,35,.06);overflow:hidden;animation:fadeUp .4s backwards;transition:transform .12s}
+.level-card:active{transform:scale(.97)}
+.level-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--red),var(--gold))}
+.lc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.lc-badge{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--paper-2);color:var(--ink-2);white-space:nowrap}
+.lc-status{font-size:11px;color:var(--ink-3);white-space:nowrap}
+.lc-status.pass{color:var(--green)}
+.lc-title{font-family:var(--kai);font-size:20px;margin-bottom:3px}
+.lc-author{font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.lc-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3)}
+.lc-stars{color:var(--gold);letter-spacing:2px;font-size:13px}
+.empty{text-align:center;padding:50px 20px;color:var(--ink-3);font-size:14px;line-height:2}
+.empty .e-ic{font-size:44px;font-family:var(--kai);opacity:.35;display:block;margin-bottom:8px}
+/* sheet */
+.sheet-mask{position:fixed;inset:0;background:rgba(30,25,20,.45);opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.sheet-mask.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:480px;background:var(--card);border-radius:20px 20px 0 0;padding:12px 18px calc(18px + env(safe-area-inset-bottom));transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:21;max-height:84%;overflow-y:auto}
+.sheet.show{transform:translate(-50%,0)}
+.sheet-grab{width:40px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 14px}
+.sheet-title{font-family:var(--kai);font-size:22px;text-align:center}
+.sheet-sub{text-align:center;font-size:12px;color:var(--ink-2);margin:6px 0 16px}
+.pv-wrap{margin-bottom:14px;background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+.pv-wrap summary{font-size:13px;color:var(--ink-2);cursor:pointer;list-style:none}
+.pv-wrap summary::before{content:"📖 "}
+.pv{font-family:var(--kai);text-align:center;line-height:2.1;margin-top:8px;font-size:16px}
+.mode-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 14px;margin-bottom:12px;transition:transform .12s}
+.mode-card:active{transform:scale(.97)}
+.mc-ic{flex:none;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#c24a32,#9c2f1c);color:#fdf3e3;font-family:var(--kai);font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(253,243,227,.4)}
+.mc-ic.gold{background:linear-gradient(135deg,#c9a35c,#a87f3d)}
+.mc-tx{flex:1}
+.mc-tx b{font-size:16px;font-family:var(--kai);letter-spacing:1px}
+.mc-tx i{display:block;font-style:normal;font-size:12px;color:var(--ink-2);margin-top:3px}
+.mc-go{color:var(--ink-3);font-size:22px}
+.sheet-cancel{width:100%;padding:13px;border-radius:12px;background:var(--paper-2);color:var(--ink-2);font-size:15px;margin-top:2px}
+/* game */
+.game-head{margin:4px 0 14px}
+.gh-top{display:flex;align-items:center;gap:8px}
+.mode-tag{flex:none;font-size:11px;background:var(--ink);color:var(--paper);padding:3px 9px;border-radius:6px;font-family:var(--kai);letter-spacing:1px}
+.mode-tag.alt{background:var(--gold)}
+.gh-title{font-family:var(--kai);font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh-prog{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pbar{height:6px;background:var(--paper-2);border-radius:99px;overflow:hidden;margin-top:10px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px;transition:width .3s}
+.poem-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 16px;box-shadow:0 4px 14px rgba(80,65,35,.08);position:relative}
+.poem-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(192,150,79,.35);border-radius:11px;pointer-events:none}
+.pline{font-family:var(--kai);font-size:21px;line-height:2.1;text-align:center}
+.pline.is-blank{color:var(--red)}
+.blank-ph{letter-spacing:1px}
+.q-tip{font-size:13px;color:var(--ink-2);margin:16px 2px 10px}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;font-family:var(--kai);font-size:18px;text-align:left;color:var(--ink);transition:all .15s}
+.opt i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--paper-2);color:var(--ink-2);font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center;font-family:var(--sans)}
+.opt.right{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.opt.right i{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:#f9e9e5;color:var(--red);animation:shake .3s}
+.opt.dim{opacity:.5}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hint-row{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px;font-size:12px;color:var(--ink-2);gap:8px}
+.hint-btn{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;font-size:12px;flex:none}
+.hint-btn:disabled{opacity:.5}
+.hint-box{display:none;background:var(--paper-2);border-radius:10px;padding:10px 12px;font-family:var(--kai);font-size:15px;color:var(--ink-2);margin-bottom:10px;line-height:1.9}
+.hint-box.show{display:block}
+.recite-input{width:100%;min-height:230px;border:1px solid var(--line);border-radius:14px;background-color:var(--card);padding:12px 14px;font-family:var(--kai);font-size:20px;line-height:2;resize:none;color:var(--ink);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2em - 1px),#eadfc6 calc(2em - 1px),#eadfc6 2em);background-attachment:local}
+.recite-input:focus{outline:2px solid rgba(192,150,79,.5)}
+/* result */
+.result-top{text-align:center;padding:16px 0 4px}
+.stamp{width:92px;height:92px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:var(--kai);font-size:34px;letter-spacing:4px;text-indent:4px;transform:rotate(-6deg);margin:4px auto 14px;animation:stampIn .45s cubic-bezier(.2,1.6,.4,1) backwards}
+.stamp.pass{background:linear-gradient(135deg,#c24a32,#9c2f1c);color:#fdf3e3;box-shadow:0 6px 16px rgba(176,58,38,.35),inset 0 0 0 3px rgba(253,243,227,.5)}
+.stamp.fail{background:var(--paper-2);color:var(--ink-3);box-shadow:inset 0 0 0 3px rgba(154,143,125,.4)}
+@keyframes stampIn{from{transform:rotate(-6deg) scale(1.8);opacity:0}}
+.stars{display:flex;justify-content:center;gap:8px;font-size:32px;color:#ddd2b8;margin-bottom:8px}
+.stars .on{color:var(--gold);text-shadow:0 2px 6px rgba(192,150,79,.4);animation:pop .5s backwards}
+.stars .on:nth-child(2){animation-delay:.15s}
+.stars .on:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(0) rotate(-40deg);opacity:0}}
+.res-acc{font-family:var(--kai);font-size:44px}
+.res-acc small{font-size:18px;color:var(--ink-3)}
+.res-msg{font-size:13px;color:var(--ink-2);margin-top:4px}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px}
+.res-stats .hstat b{font-size:18px}
+.review-card{margin-top:4px}
+.review-line{font-family:var(--kai);font-size:21px;line-height:2.1;text-align:center}
+.ch-ok{color:var(--green)}
+.ch-miss{color:var(--red);background:rgba(176,58,38,.09);border-radius:4px}
+.res-btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+/* records */
+.rec-summary{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-top:6px}
+.ring-wrap{position:relative;width:96px;height:96px;flex:none}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-txt b{font-size:19px;font-family:var(--kai);color:var(--red)}
+.ring-txt span{font-size:10px;color:var(--ink-3)}
+.rec-nums{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.rec-nums b{display:block;font-size:20px;font-family:var(--kai)}
+.rec-nums span{font-size:11px;color:var(--ink-3)}
+.rec-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;animation:fadeUp .35s backwards}
+.rec-main b{font-family:var(--kai);font-size:16px}
+.rec-meta{display:block;font-size:11px;color:var(--ink-3);margin-top:4px}
+.mode-mini{display:inline-block;font-size:10px;padding:2px 6px;border-radius:5px;background:var(--paper-2);color:var(--ink-2);margin-right:6px}
+.rec-right{text-align:right;flex:none}
+.rec-acc{font-family:var(--kai);font-size:17px}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.badge.pass{background:var(--green-bg);color:var(--green)}
+.badge.fail{background:#f3e6e2;color:var(--red)}
+.rec-stars{color:var(--gold);font-size:11px;letter-spacing:1px;margin-top:4px}
+/* fx & toast */
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.petal{position:absolute;top:-14px;width:10px;height:10px;border-radius:70% 70% 70% 0;opacity:.85;animation-name:fall;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes fall{to{transform:translateY(110vh) translateX(-30px) rotate(340deg);opacity:.15}}
+.toast{position:fixed;top:16%;left:50%;transform:translate(-50%,-8px);background:rgba(46,42,37,.93);color:#f6f1e4;padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:82%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:600px){
+  .app{max-width:560px}
+  .sheet{max-width:560px}
+  .level-grid{grid-template-columns:1fr 1fr}
+  .hero-title{font-size:40px}
+  .screen{padding-left:24px;padding-right:24px}
+}
+@media (min-width:900px){
+  .app{max-width:720px}
+  .sheet{max-width:720px}
+  .level-grid{grid-template-columns:repeat(3,1fr)}
+  .home-stats{gap:14px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar" id="topbar" style="display:none">
+    <button class="back-btn" id="backBtn" aria-label="返回">‹</button>
+    <div class="topbar-title" id="topbarTitle">诗词闯关</div>
+  </header>
+  <main class="screens" id="screens">
+    <section class="screen active" id="screen-home"></section>
+    <section class="screen" id="screen-levels"></section>
+    <section class="screen" id="screen-game"></section>
+    <section class="screen" id="screen-result"></section>
+    <section class="screen" id="screen-records"></section>
+  </main>
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>首页</span>
+    </button>
+    <button class="tab" data-tab="levels">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 4.5h12l-2.5 3.7L17 12H5"/></svg>
+      <span>闯关</span>
+    </button>
+    <button class="tab" data-tab="records">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5"/></svg>
+      <span>记录</span>
+    </button>
+  </nav>
+  <div class="fx" id="fx"></div>
+</div>
+<div class="sheet-mask" id="sheetMask"></div>
+<div class="sheet" id="modeSheet" role="dialog"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+
+/* ============ 数据 ============ */
+const POEMS=[
+ {id:'jingyesi',title:'静夜思',author:'李白',dynasty:'唐',themes:['思乡'],lines:['床前明月光','疑是地上霜','举头望明月','低头思故乡']},
+ {id:'chunxiao',title:'春晓',author:'孟浩然',dynasty:'唐',themes:['山水'],lines:['春眠不觉晓','处处闻啼鸟','夜来风雨声','花落知多少']},
+ {id:'guanquelou',title:'登鹳雀楼',author:'王之涣',dynasty:'唐',themes:['励志'],lines:['白日依山尽','黄河入海流','欲穷千里目','更上一层楼']},
+ {id:'xiangsi',title:'相思',author:'王维',dynasty:'唐',themes:['思乡'],lines:['红豆生南国','春来发几枝','愿君多采撷','此物最相思']},
+ {id:'pubu',title:'望庐山瀑布',author:'李白',dynasty:'唐',themes:['山水'],lines:['日照香炉生紫烟','遥看瀑布挂前川','飞流直下三千尺','疑是银河落九天']},
+ {id:'jueju',title:'绝句',author:'杜甫',dynasty:'唐',themes:['山水'],lines:['两个黄鹂鸣翠柳','一行白鹭上青天','窗含西岭千秋雪','门泊东吴万里船']},
+ {id:'shanxing',title:'山行',author:'杜牧',dynasty:'唐',themes:['山水'],lines:['远上寒山石径斜','白云生处有人家','停车坐爱枫林晚','霜叶红于二月花']},
+ {id:'yongliu',title:'咏柳',author:'贺知章',dynasty:'唐',themes:['咏物'],lines:['碧玉妆成一树高','万条垂下绿丝绦','不知细叶谁裁出','二月春风似剪刀']},
+ {id:'jiuyue',title:'九月九日忆山东兄弟',author:'王维',dynasty:'唐',themes:['思乡'],lines:['独在异乡为异客','每逢佳节倍思亲','遥知兄弟登高处','遍插茱萸少一人']},
+ {id:'quanxue',title:'劝学',author:'颜真卿',dynasty:'唐',themes:['励志'],lines:['三更灯火五更鸡','正是男儿读书时','黑发不知勤学早','白首方悔读书迟']},
+ {id:'tixilinbi',title:'题西林壁',author:'苏轼',dynasty:'宋',themes:['山水'],lines:['横看成岭侧成峰','远近高低各不同','不识庐山真面目','只缘身在此山中']},
+ {id:'meihua',title:'梅花',author:'王安石',dynasty:'宋',themes:['咏物'],lines:['墙角数枝梅','凌寒独自开','遥知不是雪','为有暗香来']},
+ {id:'xiaochi',title:'小池',author:'杨万里',dynasty:'宋',themes:['山水'],lines:['泉眼无声惜细流','树阴照水爱晴柔','小荷才露尖尖角','早有蜻蜓立上头']},
+ {id:'shier',title:'示儿',author:'陆游',dynasty:'宋',themes:['爱国'],lines:['死去元知万事空','但悲不见九州同','王师北定中原日','家祭无忘告乃翁']},
+ {id:'guanshu',title:'观书有感',author:'朱熹',dynasty:'宋',themes:['励志'],lines:['半亩方塘一鉴开','天光云影共徘徊','问渠那得清如许','为有源头活水来']},
+ {id:'xiari',title:'夏日绝句',author:'李清照',dynasty:'宋',themes:['爱国'],lines:['生当作人杰','死亦为鬼雄','至今思项羽','不肯过江东']},
+ {id:'suojian',title:'所见',author:'袁枚',dynasty:'清',themes:['山水'],lines:['牧童骑黄牛','歌声振林樾','意欲捕鸣蝉','忽然闭口立']},
+ {id:'cunju',title:'村居',author:'高鼎',dynasty:'清',themes:['山水'],lines:['草长莺飞二月天','拂堤杨柳醉春烟','儿童散学归来早','忙趁东风放纸鸢']},
+ {id:'shihuiyin',title:'石灰吟',author:'于谦',dynasty:'明',themes:['咏物'],lines:['千锤万凿出深山','烈火焚烧若等闲','粉骨碎身浑不怕','要留清白在人间']},
+ {id:'chile',title:'敕勒歌',author:'北朝民歌',dynasty:'南北朝',themes:['山水'],lines:['敕勒川','阴山下','天似穹庐','笼盖四野','天苍苍','野茫茫','风吹草低见牛羊']}
+];
+const DYN_CHIPS=[{key:'all',label:'全部'},{key:'唐',label:'唐代'},{key:'宋',label:'宋代'},{key:'其他',label:'其他朝代'}];
+const THEME_CHIPS=[{key:'all',label:'全部'},{key:'山水',label:'山水田园'},{key:'思乡',label:'思乡怀人'},{key:'咏物',label:'咏物言志'},{key:'爱国',label:'爱国情怀'},{key:'励志',label:'劝学励志'}];
+
+/* ============ 存储 ============ */
+const store={
+  get(k,d){try{const v=localStorage.getItem('gsc_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('gsc_'+k,JSON.stringify(v))}catch(e){}}
+};
+let stats=store.get('stats',{attempts:0,passed:0,accSum:0,stars:0});
+let levels=store.get('levels',{});
+let records=store.get('records',[]);
+
+/* ============ 工具 ============ */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a}
+function punct(p,i){return i===p.lines.length-1?'。':(i%2===0?'，':'。')}
+function fmtLines(p){return p.lines.map((l,i)=>l+punct(p,i))}
+function starStr(s){return '★'.repeat(s)+'☆'.repeat(3-s)}
+function fmtDur(t){return t<60?t+'秒':Math.floor(t/60)+'分'+(t%60?t%60+'秒':'')}
+function fmtTime(ts){const d=new Date(ts),p=n=>String(n).padStart(2,'0');return (d.getMonth()+1)+'月'+d.getDate()+'日 '+p(d.getHours())+':'+p(d.getMinutes())}
+function norm(s){return (s.match(/[\u4e00-\u9fa5]/g)||[]).join('')}
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
+function lcsDiff(a,b){
+  const m=a.length,n=b.length;
+  const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const matchedB=new Array(n).fill(false);let i=0,j=0;
+  while(i<m&&j<n){if(a[i]===b[j]){matchedB[j]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+  return {lcs:dp[0][0],matchedB};
+}
+function buildReciteReview(poem,matchedB){
+  let idx=0;
+  return poem.lines.map(line=>{
+    const spans=[...line].map(()=>{const ok=matchedB[idx++];return `<span class="${ok?'ch-ok':'ch-miss'}">${line[[...line].length-([...line].length-([...line].length))]||''}</span>`}).join('');
+    return spans;
+  });
+}
+/* 上面函数重写为正确版本 */
+function buildReciteReview(poem,matchedB){
+  let idx=0;
+  return poem.lines.map(line=>{
+    const spans=[...line].map(ch=>{const ok=matchedB[idx++];return `<span class="${ok?'ch-ok':'ch-miss'}">${ch}</span>`}).join('');
+    return `<div class="review-line">${spans}</div>`;
+  }).join('');
+}
+function genQuestions(poem){
+  const pool=[];
+  POEMS.forEach(p=>{if(p.id!==poem.id)p.lines.forEach(l=>{if(!poem.lines.includes(l))pool.push(l)})});
+  return poem.lines.map((line,idx)=>{
+    const distract=shuffle([...pool]).slice(0,3);
+    return {lineIdx:idx,answer:line,options:shuffle([line,...distract])};
+  });
+}
+function spawnPetals(){
+  const fx=$('#fx');
+  for(let i=0;i<14;i++){
+    const p=document.createElement('i');
+    p.className='petal';
+    p.style.left=(Math.random()*96)+'%';
+    p.style.animationDuration=(2.6+Math.random()*2.4)+'s';
+    p.style.animationDelay=(Math.random()*0.9)+'s';
+    p.style.background=Math.random()<.5?'#b03a26':'#c0964f';
+    fx.appendChild(p);
+    setTimeout(()=>p.remove(),6500);
+  }
+}
+
+/* ============ 导航 ============ */
+let stack=['home'];
+let game=null,lastList=POEMS.slice(),lvTab='dynasty',lvFilter='all',sheetPoemId=null;
+function applyScreen(){
+  const cur=stack[stack.length-1];
+  $$('.screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+cur));
+  const isTab=['home','levels','records'].includes(cur);
+  $('#backBtn').style.visibility=isTab?'hidden':'visible';
+  $('#topbar').style.display=cur==='home'?'none':'flex';
+  $('#tabbar').style.display=(cur==='game'||cur==='result')?'none':'flex';
+  $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===stack[0]));
+  const titles={levels:'选择关卡',game:game?`《${game.poem.title}》`:'闯关挑战',result:'闯关结果',records:'闯关记录'};
+  $('#topbarTitle').textContent=titles[cur]||'诗词闯关';
+  if(cur==='levels')renderLevels();
+  if(cur==='records')renderRecords();
+  if(cur==='home')renderHome();
+  $('#screens').scrollTop=0;
+}
+function goTab(name){stack=[name];applyScreen()}
+function goBack(){if(stack.length>1){stack.pop();applyScreen()}}
+
+/* ============ 首页 ============ */
+function renderHome(){
+  const passedCount=Object.values(levels).filter(l=>l.passed).length;
+  const acc=stats.attempts?Math.round(stats.accSum/stats.attempts*100):null;
+  const daily=POEMS[Math.floor(Date.now()/86400000)%POEMS.length];
+  $('#screen-home').innerHTML=`
+  <div class="hero">
+    <div class="hero-ink">詩</div>
+    <i class="hero-petal"></i><i class="hero-petal"></i><i class="hero-petal"></i><i class="hero-petal"></i><i class="hero-petal"></i>
+    <div class="seal">诗</div>
+    <h1 class="hero-title">诗词闯关</h1>
+    <p class="hero-sub">熟读唐诗三百首 · 不会作诗也会吟</p>
+  </div>
+  <div class="divider">◆</div>
+  <div class="home-stats">
+    <div class="hstat"><b>${acc===null?'--':acc+'%'}</b><span>总正确率</span></div>
+    <div class="hstat"><b>${passedCount}<small>/${POEMS.length}</small></b><span>已通关</span></div>
+    <div class="hstat"><b>${stats.attempts}</b><span>总挑战</span></div>
+  </div>
+  <button class="btn btn-primary" id="startBtn">开始闯关</button>
+  <div class="sec-title">今日一诗</div>
+  <div class="daily">
+    <span class="daily-tag">今日推荐</span>
+    <div class="daily-title">《${daily.title}》</div>
+    <div class="daily-author">${daily.dynasty} · ${daily.author}</div>
+    <div class="daily-lines">${fmtLines(daily).join('<br>')}</div>
+    <button class="btn btn-ghost daily-btn" data-id="${daily.id}">挑战此诗 ›</button>
+  </div>
+  <p class="foot-note">填空过关需答对 3/4 以上 · 默写过关需正确率 ≥ 90%</p>`;
+  $('#startBtn').onclick=()=>goTab('levels');
+  $('#screen-home .daily-btn').onclick=e=>openSheet(e.currentTarget.dataset.id);
+}
+
+/* ============ 选关 ============ */
+function renderLevels(){
+  const chips=lvTab==='dynasty'?DYN_CHIPS:THEME_CHIPS;
+  const list=POEMS.filter(p=>{
+    if(lvFilter==='all')return true;
+    if(lvTab==='dynasty')return lvFilter==='其他'?!['唐','宋'].includes(p.dynasty):p.dynasty===lvFilter;
+    return p.themes.includes(lvFilter);
+  });
+  lastList=list;
+  $('#screen-levels').innerHTML=`
+   <div class="seg">
+     <button class="${lvTab==='dynasty'?'active':''}" data-t="dynasty">按朝代</button>
+     <button class="${lvTab==='theme'?'active':''}" data-t="theme">按主题</button>
+   </div>
+   <div class="chips">${chips.map(c=>`<button class="chip ${lvFilter===c.key?'active':''}" data-k="${c.key}">${c.label}</button>`).join('')}</div>
+   <div class="level-grid">
+     ${list.map((p,i)=>{const lv=levels[p.id];return `
+       <button class="level-card" data-id="${p.id}" style="animation-delay:${Math.min(i*40,400)}ms">
+         <div class="lc-top"><span class="lc-badge">${p.dynasty} · ${p.author}</span><span class="lc-status ${lv&&lv.passed?'pass':''}">${lv&&lv.passed?'✓ 已通关':'未挑战'}</span></div>
+         <div class="lc-title">${p.title}</div>
+         <div class="lc-author">${p.lines.length} 句 · ${p.lines.join('').length} 字</div>
+         <div class="lc-bottom"><span class="lc-stars">${starStr(lv?lv.stars:0)}</span><span>${lv&&lv.plays?'最佳 '+Math.round(lv.best*100)+'%':'—'}</span></div>
+       </button>`}).join('')}
+   </div>
+   ${list.length?'':'<div class="empty"><span class="e-ic">空</span>该分类暂无关卡</div>'}`;
+  $$('#screen-levels .seg button').forEach(b=>b.onclick=()=>{lvTab=b.dataset.t;lvFilter='all';renderLevels()});
+  $$('#screen-levels .chip').forEach(b=>b.onclick=()=>{lvFilter=b.dataset.k;renderLevels()});
+  $$('#screen-levels .level-card').forEach(b=>b.onclick=()=>openSheet(b.dataset.id));
+}
+
+/* ============ 模式选择 ============ */
+function openSheet(id){
+  sheetPoemId=id;
+  const p=POEMS.find(x=>x.id===id),lv=levels[id];
+  $('#modeSheet').innerHTML=`
+    <div class="sheet-grab"></div>
+    <div class="sheet-title">《${p.title}》</div>
+    <div class="sheet-sub">${p.dynasty} · ${p.author} · ${p.lines.length}句${p.lines.join('').length}字 ${lv&&lv.passed?'<span class="badge pass">已通关</span>':''}</div>
+    <details class="pv-wrap"><summary>先温习一遍原诗</summary><div class="pv">${fmtLines(p).join('<br>')}</div></details>
+    <button class="mode-card" data-m="fill">
+      <span class="mc-ic">填</span>
+      <span class="mc-tx"><b>填空闯关</b><i>根据上下文，选出缺失的诗句</i></span>
+      <span class="mc-go">›</span>
+    </button>
+    <button class="mode-card" data-m="recite">
+      <span class="mc-ic gold">默</span>
+      <span class="mc-tx"><b>整首默写</b><i>默写全诗，正确率 ≥ 90% 过关</i></span>
+      <span class="mc-go">›</span>
+    </button>
+    <button class="sheet-cancel" id="sheetCancel">取消</button>`;
+  $('#sheetMask').classList.add('show');
+  $('#modeSheet').classList.add('show');
+  $$('#modeSheet .mode-card').forEach(b=>b.onclick=()=>{closeSheet();startGame(sheetPoemId,b.dataset.m)});
+  $('#sheetCancel').onclick=closeSheet;
+}
+function closeSheet(){$('#sheetMask').classList.remove('show');$('#modeSheet').classList.remove('show')}
+
+/* ============ 游戏 ============ */
+function startGame(id,mode){
+  const poem=POEMS.find(p=>p.id===id);
+  game={poem,mode,start:Date.now(),hintUsed:false,locked:false};
+  if(mode==='fill'){game.questions=genQuestions(poem);game.idx=0;game.correct=0}
+  const top=stack[stack.length-1];
+  if(top==='game'||top==='result')stack[stack.length-1]='game';else stack.push('game');
+  renderGame();applyScreen();
+}
+function renderGame(){
+  const p=game.poem,el=$('#screen-game');
+  if(game.mode==='fill'){
+    const q=game.questions[game.idx],total=game.questions.length;
+    el.innerHTML=`
+    <div class="game-head">
+      <div class="gh-top"><span class="mode-tag">填空</span><span class="gh-title">${p.dynasty} · ${p.author}</span><span class="gh-prog">第 ${game.idx+1}/${total} 题</span></div>
+      <div class="pbar"><i style="width:${game.idx/total*100}%"></i></div>
+    </div>
+    <div class="poem-card">
+      ${p.lines.map((l,i)=>i===q.lineIdx
+        ?`<div class="pline is-blank"><span class="blank-ph">${'＿'.repeat(l.length)}</span>${punct(p,i)}</div>`
+        :`<div class="pline">${l}${punct(p,i)}</div>`).join('')}
+    </div>
+    <p class="q-tip">请选出文中缺失的一句诗</p>
+    <div class="options">
+      ${q.options.map((o,i)=>`<button class="opt" data-v="${o}"><i>${'ABCD'[i]}</i><span>${o}</span></button>`).join('')}
+    </div>`;
+    $$('#screen-game .opt').forEach(b=>b.onclick=()=>answer(b));
+  }else{
+    const chars=p.lines.join('').length;
+    el.innerHTML=`
+    <div class="game-head">
+      <div class="gh-top"><span class="mode-tag alt">默写</span><span class="gh-title">${p.dynasty} · ${p.author}</span></div>
+      <div class="pbar"><i style="width:100%"></i></div>
+    </div>
+    <div class="hint-row"><span>全诗共 ${p.lines.length} 句 ${chars} 字，标点不限</span><button class="hint-btn" id="hintBtn">首字提示</button></div>
+    <div class="hint-box" id="hintBox">${p.lines.map(l=>l[0]+' ……').join('　')}</div>
+    <textarea class="recite-input" id="reciteInput" placeholder="在此默写全诗……"></textarea>
+    <button class="btn btn-primary" id="submitRecite" style="margin-top:14px">提交默写</button>
+    <p class="foot-note">按字核对，正确率 ≥ 90% 即为过关；使用提示最高得 2 星</p>`;
+    $('#hintBtn').onclick=()=>{game.hintUsed=true;$('#hintBox').classList.add('show');const hb=$('#hintBtn');hb.disabled=true;hb.textContent='已提示'};
+    $('#submitRecite').onclick=submitRecite;
+  }
+}
+function answer(btn){
+  if(game.locked)return;game.locked=true;
+  const q=game.questions[game.idx];
+  const ok=btn.dataset.v===q.answer;
+  if(ok)game.correct++;
+  try{if(navigator.vibrate)navigator.vibrate(ok?15:[30,40,30])}catch(e){}
+  $$('#screen-game .opt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.v===q.answer)b.classList.add('right');
+    else if(b!==btn)b.classList.add('dim');
+  });
+  if(!ok)btn.classList.add('wrong');
+  setTimeout(()=>{
+    game.idx++;game.locked=false;
+    if(game.idx>=game.questions.length)finishGame();else renderGame();
+  },ok?650:1300);
+}
+function submitRecite(){
+  const user=norm($('#reciteInput').value);
+  if(user.length<4){toast('请至少写出几句诗再提交');return}
+  const target=game.poem.lines.join('');
+  const {lcs,matchedB}=lcsDiff(user,target);
+  const acc=lcs/target.length;
+  game.recite={user,target,matchedB,acc,lcs,passed:acc>=0.9};
+  finishGame();
+}
+function finishGame(){
+  const p=game.poem;
+  let acc,passed;
+  if(game.mode==='fill'){acc=game.correct/game.questions.length;passed=acc>=0.75}
+  else{acc=game.recite.acc;passed=game.recite.passed}
+  let stars=passed?(acc>=0.99?3:acc>=0.85?2:1):0;
+  if(game.mode==='recite'&&game.hintUsed)stars=Math.min(stars,2);
+  const timeSec=Math.max(1,Math.round((Date.now()-game.start)/1000));
+  stats.attempts++;stats.accSum+=acc;stats.stars+=stars;if(passed)stats.passed++;
+  const lv=levels[p.id]||{plays:0,best:0,stars:0,passed:false};
+  lv.plays++;lv.best=Math.max(lv.best,acc);lv.stars=Math.max(lv.stars,stars);lv.passed=lv.passed||passed;
+  levels[p.id]=lv;
+  records.unshift({id:p.id,title:p.title,mode:game.mode,acc,passed,stars,time:timeSec,ts:Date.now()});
+  records=records.slice(0,60);
+  store.set('stats',stats);store.set('levels',levels);store.set('records',records);
+  stack[stack.length-1]='result';
+  renderResult({acc,passed,stars,timeSec});
+  applyScreen();
+}
+function nextPoem(id){const i=lastList.findIndex(p=>p.id===id);return i>=0&&i<lastList.length-1?lastList[i+1]:null}
+function renderResult(r){
+  const p=game.poem,accPct=Math.round(r.acc*100);
+  const msg=r.passed?(r.stars===3?'完美通关，出口成章！':'恭喜过关，继续加油！'):'差一点点，温故而知新';
+  const next=nextPoem(p.id);
+  let review='';
+  if(game.mode==='fill'){
+    review=`<div class="review-card poem-card">${fmtLines(p).map(l=>`<div class="pline">${l}</div>`).join('')}</div>`;
+  }else{
+    review=`<div class="review-card poem-card">${buildReciteReview(p,game.recite.matchedB)}</div>
+    <p class="foot-note">绿色为写对的字 · 红色为遗漏或写错的字</p>`;
+  }
+  $('#screen-result').innerHTML=`
+   <div class="result-top">
+     <div class="stamp ${r.passed?'pass':'fail'}">${r.passed?'过关':'再试'}</div>
+     <div class="stars">${[1,2,3].map(i=>`<span class="${i<=r.stars?'on':''}">★</span>`).join('')}</div>
+     <div class="res-acc">${accPct}<small>%</small></div>
+     <div class="res-msg">${msg}</div>
+   </div>
+   <div class="res-stats">
+     <div class="hstat"><b>${game.mode==='fill'?game.correct+'/'+game.questions.length:game.recite.lcs+'/'+game.recite.target.length}</b><span>${game.mode==='fill'?'答对题数':'写对字数'}</span></div>
+     <div class="hstat"><b>${fmtDur(r.timeSec)}</b><span>用时</span></div>
+     <div class="hstat"><b>${game.mode==='fill'?'填空':'默写'}</b><span>闯关模式</span></div>
+   </div>
+   <div class="sec-title">温故 · 《${p.title}》 ${p.author}</div>
+   ${review}
+   <div class="res-btns">
+     ${next?`<button class="btn btn-primary" id="nextBtn">下一关《${next.title}》</button>`:''}
+     <button class="btn ${next?'btn-ghost':'btn-primary'}" id="retryBtn">再闯一次</button>
+     <button class="btn btn-ghost" id="backLevelsBtn">返回选关</button>
+   </div>`;
+  $('#retryBtn').onclick=()=>startGame(p.id,game.mode);
+  $('#backLevelsBtn').onclick=()=>goTab('levels');
+  const nb=$('#nextBtn');if(nb)nb.onclick=()=>openSheet(next.id);
+  if(r.passed)spawnPetals();
+}
+
+/* ============ 记录 ============ */
+function renderRecords(){
+  const acc=stats.attempts?stats.accSum/stats.attempts:0;
+  const C=2*Math.PI*52;
+  const passedLv=Object.values(levels).filter(l=>l.passed).length;
+  $('#screen-records').innerHTML=`
+   <div class="rec-summary">
+     <div class="ring-wrap">
+       <svg width="96" height="96" viewBox="0 0 120 120">
+         <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c0964f"/><stop offset="1" stop-color="#b03a26"/></linearGradient></defs>
+         <circle cx="60" cy="60" r="52" fill="none" stroke="#ece3cd" stroke-width="10"/>
+         <circle cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-acc)).toFixed(1)}"/>
+       </svg>
+       <div class="ring-txt"><b>${stats.attempts?Math.round(acc*100)+'%':'--'}</b><span>正确率</span></div>
+     </div>
+     <div class="rec-nums">
+       <div><b>${stats.attempts}</b><span>挑战次数</span></div>
+       <div><b>${passedLv}</b><span>通关关卡</span></div>
+       <div><b>${stats.stars}</b><span>累计星星</span></div>
+     </div>
+   </div>
+   <div class="sec-title">通关记录</div>
+   ${records.length?records.map((r,i)=>`
+     <div class="rec-item" style="animation-delay:${Math.min(i*30,300)}ms">
+       <div class="rec-main"><b>《${r.title}》</b><span class="rec-meta"><span class="mode-mini">${r.mode==='fill'?'填空':'默写'}</span>${fmtTime(r.ts)} · 用时${fmtDur(r.time)}</span></div>
+       <div class="rec-right"><span class="rec-acc">${Math.round(r.acc*100)}%</span><span class="badge ${r.passed?'pass':'fail'}">${r.passed?'过关':'未过'}</span><div class="rec-stars">${starStr(r.stars)}</div></div>
+     </div>`).join('')
+   :'<div class="empty"><span class="e-ic">卷</span>还没有闯关记录<br>去挑战第一首诗吧</div>'}
+   ${records.length||stats.attempts?'<button class="btn btn-ghost" id="clearBtn" style="margin-top:10px">清空全部数据</button>':''}`;
+  const cb=$('#clearBtn');
+  if(cb)cb.onclick=()=>{
+    if(confirm('确定要清空全部闯关数据吗？此操作不可恢复。')){
+      stats={attempts:0,passed:0,accSum:0,stars:0};levels={};records=[];
+      store.set('stats',stats);store.set('levels',levels);store.set('records',records);
+      renderRecords();toast('已清空数据');
+    }
+  };
+}
+
+/* ============ 初始化 ============ */
+$$('.tab').forEach(t=>t.onclick=()=>goTab(t.dataset.tab));
+$('#backBtn').onclick=goBack;
+$('#sheetMask').onclick=closeSheet;
+renderHome();
+applyScreen();
+</script>
+</body>
+</html>

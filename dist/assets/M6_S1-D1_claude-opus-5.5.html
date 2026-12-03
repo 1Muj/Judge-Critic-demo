@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商退换货</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .filters {
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .filter-row {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .filter-label {
+            font-weight: 500;
+            margin-right: 10px;
+            min-width: 80px;
+        }
+        input[type="text"] {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 300px;
+        }
+        button {
+            padding: 8px 16px;
+            background: #1890ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #40a9ff;
+        }
+        button.secondary {
+            background: #fff;
+            color: #666;
+            border: 1px solid #ddd;
+        }
+        button.secondary:hover {
+            background: #fafafa;
+        }
+        .checkbox-group {
+            display: flex;
+            gap: 15px;
+        }
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .radio-group input[type="radio"] {
+            margin-right: 5px;
+        }
+        .order-count {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .order-card {
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 15px;
+            cursor: pointer;
+            transition: box-shadow 0.3s;
+        }
+        .order-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .order-number {
+            font-weight: 500;
+        }
+        .order-status {
+            color: #52c41a;
+        }
+        .order-status.completed {
+            color: #999;
+        }
+        .order-status.refunding {
+            color: #ff4d4f;
+        }
+        .order-time {
+            color: #999;
+            font-size: 14px;
+        }
+        .product-list {
+            margin: 10px 0;
+        }
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        .product-name {
+            flex: 1;
+        }
+        .product-name .highlight {
+            background: #fff566;
+            font-weight: 500;
+        }
+        .product-spec {
+            color: #999;
+            margin-left: 10px;
+        }
+        .product-quantity {
+            margin: 0 15px;
+        }
+        .product-price {
+            font-weight: 500;
+        }
+        .order-total {
+            text-align: right;
+            font-size: 16px;
+            font-weight: 500;
+            color: #ff4d4f;
+            margin-top: 10px;
+        }
+        .detail-page {
+            display: none;
+        }
+        .detail-page.active {
+            display: block;
+        }
+        .back-btn {
+            margin-bottom: 20px;
+        }
+        .detail-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 4px;
+        }
+        .detail-section h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .detail-row {
+            display: flex;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        .detail-label {
+            width: 120px;
+            color: #666;
+        }
+        .detail-value {
+            flex: 1;
+            color: #333;
+        }
+        .refund-info {
+            background: #e6f7ff;
+            border: 1px solid #91d5ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .refund-info.not-supported {
+            background: #fff2e8;
+            border: 1px solid #ffbb96;
+        }
+        .refund-types {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        .refund-type-tag {
+            padding: 4px 12px;
+            background: #1890ff;
+            color: white;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .time-remaining {
+            color: #ff4d4f;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        .list-page {
+            display: block;
+        }
+        .list-page.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="list-page" id="listPage">
+            <h1>已购订单</h1>
+            
+            <div class="filters">
+                <div class="filter-row">
+                    <span class="filter-label">订单号搜索:</span>
+                    <input type="text" id="orderNumberSearch" placeholder="请输入订单号(至少2个字)">
+                    <button onclick="search()">搜索</button>
+                </div>
+                
+                <div class="filter-row">
+                    <span class="filter-label">商品名搜索:</span>
+                    <input type="text" id="productNameSearch" placeholder="请输入商品名(至少2个字)">
+                    <button onclick="search()">搜索</button>
+                    <button class="secondary" onclick="clearSearch()">清空搜索</button>
+                </div>
+                
+                <div class="filter-row">
+                    <span class="filter-label">订单状态:</span>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="已签收" onchange="applyFilters()"> 已签收</label>
+                        <label><input type="checkbox" value="已完成" onchange="applyFilters()"> 已完成</label>
+                        <label><input type="checkbox" value="售后中" onchange="applyFilters()"> 售后中</label>
+                    </div>
+                </div>
+                
+                <div class="filter-row">
+                    <span class="filter-label">下单时间:</span>
+                    <div class="radio-group">
+                        <label><input type="radio" name="timeFilter" value="7" onchange="applyFilters()"> 近7天</label>
+                        <label><input type="radio" name="timeFilter" value="30" onchange="applyFilters()"> 近30天</label>
+                        <label><input type="radio" name="timeFilter" value="90" onchange="applyFilters()"> 近90天</label>
+                        <label><input type="radio" name="timeFilter" value="all" checked onchange="applyFilters()"> 全部</label>
+                    </div>
+                </div>
+                
+                <div class="filter-row">
+                    <span class="filter-label">排序方式:</span>
+                    <div class="radio-group">
+                        <label><input type="radio" name="sortBy" value="orderTime" checked onchange="applyFilters()"> 下单时间</label>
+                        <label><input type="radio" name="sortBy" value="deliveryTime" onchange="applyFilters()"> 签收时间</label>
+                    </div>
+                </div>
+                
+                <div class="filter-row">
+                    <button class="secondary" onclick="clearAllFilters()">一键清空全部筛选条件</button>
+                </div>
+            </div>
+            
+            <div class="order-count" id="orderCount"></div>
+            
+            <div class="order-list" id="orderList"></div>
+        </div>
+        
+        <div class="detail-page" id="detailPage">
+            <button class="back-btn" onclick="backToList()">← 返回订单列表</button>
+            <h1>订单详情</h1>
+            <div id="orderDetail"></div>
+        </div>
+    </div>
+
+    <script>
+        const now = new Date();
+        const threeDaysAgo = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000);
+        
+        const orders = [
+            {
+                orderNumber: "202401158652",
+                orderTime: threeDaysAgo,
+                deliveryTime: threeDaysAgo,
+                status: "已签收",
+                products: [
+                    { name: "碎花连衣裙", spec: "M码/蓝色", quantity: 1, price: 299, isCustom: false, isIntimate: false }
+                ],
+                total: 299,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "微信支付",
+                logistics: { company: "顺丰快递", trackingNumber: "SF1234567890", deliveryTime: threeDaysAgo }
+            },
+            {
+                orderNumber: "202401120001",
+                orderTime: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 4 * 24 * 60 * 60 * 1000),
+                status: "已签收",
+                products: [
+                    { name: "休闲T恤", spec: "L码/白色", quantity: 2, price: 89, isCustom: false, isIntimate: false }
+                ],
+                total: 178,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "支付宝",
+                logistics: { company: "中通快递", trackingNumber: "ZT9876543210", deliveryTime: new Date(now.getTime() - 4 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202401100002",
+                orderTime: new Date(now.getTime() - 10 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 8 * 24 * 60 * 60 * 1000),
+                status: "已签收",
+                products: [
+                    { name: "运动鞋", spec: "42码/黑色", quantity: 1, price: 599, isCustom: false, isIntimate: false }
+                ],
+                total: 599,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "微信支付",
+                logistics: { company: "顺丰快递", trackingNumber: "SF2345678901", deliveryTime: new Date(now.getTime() - 8 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202401050003",
+                orderTime: new Date(now.getTime() - 15 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 13 * 24 * 60 * 60 * 1000),
+                status: "已完成",
+                products: [
+                    { name: "牛仔裤", spec: "30码/深蓝", quantity: 1, price: 199, isCustom: false, isIntimate: false }
+                ],
+                total: 199,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "支付宝",
+                logistics: { company: "韵达快递", trackingNumber: "YD3456789012", deliveryTime: new Date(now.getTime() - 13 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202312280004",
+                orderTime: new Date(now.getTime() - 20 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 18 * 24 * 60 * 60 * 1000),
+                status: "已完成",
+                products: [
+                    { name: "羊毛衫", spec: "M码/灰色", quantity: 1, price: 399, isCustom: false, isIntimate: false }
+                ],
+                total: 399,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "微信支付",
+                logistics: { company: "圆通快递", trackingNumber: "YT4567890123", deliveryTime: new Date(now.getTime() - 18 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202312250005",
+                orderTime: new Date(now.getTime() - 25 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 23 * 24 * 60 * 60 * 1000),
+                status: "售后中",
+                products: [
+                    { name: "卫衣", spec: "L码/黑色", quantity: 1, price: 259, isCustom: false, isIntimate: false }
+                ],
+                total: 259,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "支付宝",
+                logistics: { company: "中通快递", trackingNumber: "ZT5678901234", deliveryTime: new Date(now.getTime() - 23 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202312200006",
+                orderTime: new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 28 * 24 * 60 * 60 * 1000),
+                status: "已签收",
+                products: [
+                    { name: "围巾", spec: "均码/红色", quantity: 1, price: 129, isCustom: false, isIntimate: false }
+                ],
+                total: 129,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "微信支付",
+                logistics: { company: "顺丰快递", trackingNumber: "SF6789012345", deliveryTime: new Date(now.getTime() - 28 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202312150007",
+                orderTime: new Date(now.getTime() - 35 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 33 * 24 * 60 * 60 * 1000),
+                status: "已完成",
+                products: [
+                    { name: "手套", spec: "均码/黑色", quantity: 1, price: 59, isCustom: false, isIntimate: false }
+                ],
+                total: 59,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "支付宝",
+                logistics: { company: "韵达快递", trackingNumber: "YD7890123456", deliveryTime: new Date(now.getTime() - 33 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202312100008",
+                orderTime: new Date(now.getTime() - 40 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 38 * 24 * 60 * 60 * 1000),
+                status: "已签收",
+                products: [
+                    { name: "毛衣", spec: "M码/白色", quantity: 1, price: 329, isCustom: false, isIntimate: false }
+                ],
+                total: 329,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "微信支付",
+                logistics: { company: "圆通快递", trackingNumber: "YT8901234567", deliveryTime: new Date(now.getTime() - 38 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202312050009",
+                orderTime: new Date(now.getTime() - 45 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 43 * 24 * 60 * 60 * 1000),
+                status: "已完成",
+                products: [
+                    { name: "羽绒服", spec: "L码/深蓝", quantity: 1, price: 899, isCustom: false, isIntimate: false }
+                ],
+                total: 899,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "支付宝",
+                logistics: { company: "顺丰快递", trackingNumber: "SF9012345678", deliveryTime: new Date(now.getTime() - 43 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202312010010",
+                orderTime: new Date(now.getTime() - 50 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 48 * 24 * 60 * 60 * 1000),
+                status: "已签收",
+                products: [
+                    { name: "棉服", spec: "XL码/黑色", quantity: 1, price: 699, isCustom: false, isIntimate: false }
+                ],
+                total: 699,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "微信支付",
+                logistics: { company: "中通快递", trackingNumber: "ZT0123456789", deliveryTime: new Date(now.getTime() - 48 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202311250011",
+                orderTime: new Date(now.getTime() - 55 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 53 * 24 * 60 * 60 * 1000),
+                status: "已完成",
+                products: [
+                    { name: "衬衫", spec: "M码/白色", quantity: 2, price: 159, isCustom: false, isIntimate: false }
+                ],
+                total: 318,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "支付宝",
+                logistics: { company: "韵达快递", trackingNumber: "YD1234567890", deliveryTime: new Date(now.getTime() - 53 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202311200012",
+                orderTime: new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 58 * 24 * 60 * 60 * 1000),
+                status: "售后中",
+                products: [
+                    { name: "裤子", spec: "31码/黑色", quantity: 1, price: 229, isCustom: false, isIntimate: false }
+                ],
+                total: 229,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "微信支付",
+                logistics: { company: "圆通快递", trackingNumber: "YT2345678901", deliveryTime: new Date(now.getTime() - 58 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202311150013",
+                orderTime: new Date(now.getTime() - 65 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 63 * 24 * 60 * 60 * 1000),
+                status: "已签收",
+                products: [
+                    { name: "夹克", spec: "L码/军绿", quantity: 1, price: 499, isCustom: false, isIntimate: false }
+                ],
+                total: 499,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "支付宝",
+                logistics: { company: "顺丰快递", trackingNumber: "SF3456789012", deliveryTime: new Date(now.getTime() - 63 * 24 * 60 * 60 * 1000) }
+            },
+            {
+                orderNumber: "202311100014",
+                orderTime: new Date(now.getTime() - 70 * 24 * 60 * 60 * 1000),
+                deliveryTime: new Date(now.getTime() - 68 * 24 * 60 * 60 * 1000),
+                status: "已签收",
+                products: [
+                    { name: "毛衣", spec: "M码/灰色", quantity: 1, price: 289, isCustom: false, isIntimate: false }
+                ],
+                total: 289,
+                address: "北京市朝阳区xxx街道xxx小区1号楼101",
+                paymentMethod: "微信支付",
+                logistics: { company: "中通快递", trackingNumber: "ZT4567890123", deliveryTime: new Date(now.getTime() - 68 * 24 * 60 * 60 * 1000) }
+            }
+        ];
+
+        let currentOrder = null;
+
+        function highlightText(text, searchTerm) {
+            if (!searchTerm || searchTerm.length < 2) return text;
+            const regex = new RegExp(`(${searchTerm.split('').join('|')})`, 'gi');
+            return text.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        function formatDate(date) {
+            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+        }
+
+        function getFilteredOrders() {
+            let filtered = [...orders];
+            
+            const orderNumberSearch = document.getElementById('orderNumberSearch').value;
+            const productNameSearch = document.getElementById('productNameSearch').value;
+            
+            if (orderNumberSearch && orderNumberSearch.length >= 2) {
+                filtered = filtered.filter(order => order.orderNumber.includes(orderNumberSearch));
+            }
+            
+            if (productNameSearch && productNameSearch.length >= 2) {
+                filtered = filtered.filter(order => 
+                    order.products.some(product => product.name.includes(productNameSearch))
+                );
+            }
+            
+            const statusCheckboxes = document.querySelectorAll('.checkbox-group input[type="checkbox"]:checked');
+            const selectedStatuses = Array.from(statusCheckboxes).map(cb => cb.value);
+            if (selectedStatuses.length > 0) {
+                filtered = filtered.filter(order => selectedStatuses.includes(order.status));
+            }
+            
+            const timeFilter = document.querySelector('input[name="timeFilter"]:checked').value;
+            if (timeFilter !== 'all') {
+                const daysAgo = parseInt(timeFilter);
+                const cutoffDate = new Date(now.getTime() - daysAgo * 24 * 60 * 60 * 1000);
+                filtered = filtered.filter(order => order.orderTime >= cutoffDate);
+            }
+            
+            const sortBy = document.querySelector('input[name="sortBy"]:checked').value;
+            if (sortBy === 'orderTime') {
+                filtered.sort((a, b) => b.orderTime - a.orderTime);
+            } else {
+                filtered.sort((a, b) => {
+                    if (!a.deliveryTime) return 1;
+                    if (!b.deliveryTime) return -1;
+                    return b.deliveryTime - a.deliveryTime;
+                });
+            }
+            
+            return filtered;
+        }
+
+        function renderOrders() {
+            const filtered = getFilteredOrders();
+            const orderList = document.getElementById('orderList');
+            const orderCount = document.getElementById('orderCount');
+            const productNameSearch = document.getElementById('productNameSearch').value;
+            
+            orderCount.textContent = `当前筛选条件下共有 ${filtered.length} 个订单`;
+            
+            orderList.innerHTML = filtered.map(order => `
+                <div class="order-card" onclick="viewOrderDetail('${order.orderNumber}')">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-number">订单号: ${order.orderNumber}</div>
+                            <div class="order-time">${formatDate(order.orderTime)}</div>
+                        </div>
+                        <div class="order-status ${order.status === '已完成' ? 'completed' : order.status === '售后中' ? 'refunding' : ''}">${order.status}</div>
+                    </div>
+                    <div class="product-list">
+                        ${order.products.map(product => `
+                            <div class="product-item">
+                                <div class="product-name">
+                                    ${highlightText(product.name, productNameSearch)}
+                                    <span class="product-spec">${product.spec}</span>
+                                </div>
+                                <div class="product-quantity">x${product.quantity}</div>
+                                <div class="product-price">¥${product.price}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-total">订单金额: ¥${order.total}</div>
+                </div>
+            `).join('');
+        }
+
+        function calculateRefundTimeRemaining(deliveryTime) {
+            const deadline = new Date(deliveryTime.getTime() + 7 * 24 * 60 * 60 * 1000);
+            const remaining = deadline - now;
+            
+            if (remaining <= 0) return '已过期';
+            
+            const days = Math.floor(remaining / (24 * 60 * 60 * 1000));
+            const hours = Math.floor((remaining % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+            
+            return `${days}天${hours}小时`;
+        }
+
+        function canRefund(product, deliveryTime) {
+            if (product.isCustom || product.isIntimate) return false;
+            const deadline = new Date(deliveryTime.getTime() + 7 * 24 * 60 * 60 * 1000);
+            return now < deadline;
+        }
+
+        function viewOrderDetail(orderNumber) {
+            currentOrder = orders.find(o => o.orderNumber === orderNumber);
+            if (!currentOrder) return;
+            
+            const detailDiv = document.getElementById('orderDetail');
+            
+            detailDiv.innerHTML = `
+                <div class="detail-section">
+                    <h3>基本信息</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">订单号:</div>
+                        <div class="detail-value">${currentOrder.orderNumber}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">下单时间:</div>
+                        <div class="detail-value">${formatDate(currentOrder.orderTime)}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">订单状态:</div>
+                        <div class="detail-value">${currentOrder.status}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">收货地址:</div>
+                        <div class="detail-value">${currentOrder.address}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">支付方式:</div>
+                        <div class="detail-value">${currentOrder.paymentMethod}</div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>物流信息</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">快递公司:</div>
+                        <div class="detail-value">${currentOrder.logistics.company}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">运单号:</div>
+                        <div class="detail-value">${currentOrder.logistics.trackingNumber}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">签收时间:</div>
+                        <div class="detail-value">${formatDate(currentOrder.logistics.deliveryTime)}</div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>商品清单</h3>
+                    ${currentOrder.products.map(product => {
+                        const canRefundProduct = canRefund(product, currentOrder.deliveryTime);
+                        const timeRemaining = calculateRefundTimeRemaining(currentOrder.deliveryTime);
+                        
+                        return `
+                            <div class="product-item">
+                                <div class="product-name">
+                                    ${product.name}
+                                    <span class="product-spec">${product.spec}</span>
+                                </div>
+                                <div class="product-quantity">x${product.quantity}</div>
+                                <div class="product-price">¥${product.price}</div>
+                            </div>
+                            <div class="refund-info ${!canRefundProduct ? 'not-supported' : ''}">
+                                <div><strong>退换货信息:</strong></div>
+                                ${!canRefundProduct ? `
+                                    <div style="margin-top: 5px;">
+                                        ${product.isCustom ? '此商品为定制商品，不支持退换货' : ''}
+                                        ${product.isIntimate ? '此商品为贴身衣物，不支持退换货' : ''}
+                                        ${!product.isCustom && !product.isIntimate && timeRemaining === '已过期' ? '退换货申请已过期（签收后7天内有效）' : ''}
+                                    </div>
+                                ` : `
+                                    <div style="margin-top: 5px;">支持退换货</div>
+                                    <div class="refund-types">
+                                        <span class="refund-type-tag">仅退款</span>
+                                        <span class="refund-type-tag">退货退款</span>
+                                        <span class="refund-type-tag">换货</span>
+                                    </div>
+                                    <div class="time-remaining">剩余申请时效: ${timeRemaining}</div>
+                                    <div style="margin-top: 5px; font-size: 12px; color: #666;">
+                                        退换货规则: 商品签收后7天内可申请退换货，需保持商品完好，不影响二次销售。
+                                    </div>
+                                `}
+                            </div>
+                        `;
+                    }).join('')}
+                    <div class="order-total" style="margin-top: 15px;">订单金额: ¥${currentOrder.total}</div>
+                </div>
+            `;
+            
+            document.getElementById('listPage').classList.add('hidden');
+            document.getElementById('detailPage').classList.add('active');
+        }
+
+        function backToList() {
+            document.getElementById('listPage').classList.remove('hidden');
+            document.getElementById('detailPage').classList.remove('active');
+        }
+
+        function search() {
+            applyFilters();
+        }
+
+        function clearSearch() {
+            document.getElementById('orderNumberSearch').value = '';
+            document.getElementById('productNameSearch').value = '';
+            applyFilters();
+        }
+
+        function clearAllFilters() {
+            document.getElementById('orderNumberSearch').value = '';
+            document.getElementById('productNameSearch').value = '';
+            document.querySelectorAll('.checkbox-group input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.querySelector('input[name="timeFilter"][value="all"]').checked = true;
+            document.querySelector('input[name="sortBy"][value="orderTime"]').checked = true;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            renderOrders();
+        }
+
+        renderOrders();
+    </script>
+</body>
+</html>

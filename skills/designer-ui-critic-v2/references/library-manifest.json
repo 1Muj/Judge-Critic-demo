@@ -1,0 +1,25 @@
+{
+  "version": "2.3.0",
+  "date": "2026-11-26",
+  "experience_count": 209,
+  "referenced_source_count": 488,
+  "original_source_count": 625,
+  "retained_not_packaged": 137,
+  "l2_counts": {
+    "N-L2-2": 22,
+    "N-L2-3": 14,
+    "N-L2-5": 16,
+    "N-L2-1": 34,
+    "I-L2-1": 22,
+    "N-L2-4": 48,
+    "I-L2-3": 5,
+    "I-L2-2": 34,
+    "I-L2-4": 2,
+    "I-L2-5": 4,
+    "U": 8
+  },
+  "source_library_sha256": "8643025d0abdccbc09e092b6c0034570d02469a9793c0f4cb4a10469befb4c16",
+  "taxonomy_version": "20261019-l2-v2.7-screen-in-layout",
+  "source_fields": "保留原评、原话、核验备注；本机绝对文件路径改为文档名，不依赖原作者目录。",
+  "validation_status": "2.0.0 已进行7个UI的探索性A/B试用；2.3.0 增加对独立critic和经验新增判断的统一筛选，再决定去留并合并。本次仅做结构与同步检查，尚未重新运行A/B。"
+}

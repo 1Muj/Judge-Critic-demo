@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>附近外卖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding-bottom: 60px;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .header {
+            background: #fff;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .location {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .search-box button {
+            padding: 10px 15px;
+            background: #ff6b6b;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .search-box button:hover {
+            background: #ff5252;
+        }
+        
+        .filters {
+            margin-top: 10px;
+        }
+        
+        .filter-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .filter-label {
+            font-size: 14px;
+            color: #666;
+            margin-right: 10px;
+            min-width: 60px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 1;
+        }
+        
+        .filter-btn {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        
+        .filter-btn.active {
+            background: #ff6b6b;
+            color: #fff;
+            border-color: #ff6b6b;
+        }
+        
+        .clear-filters {
+            padding: 6px 12px;
+            background: #fff;
+            color: #666;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .result-info {
+            padding: 15px;
+            background: #fff;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .restaurant-list {
+            padding: 10px;
+        }
+        
+        .restaurant-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .restaurant-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .restaurant-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .restaurant-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 4px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+        
+        .restaurant-info {
+            flex: 1;
+        }
+        
+        .restaurant-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .restaurant-name .highlight {
+            color: #ff6b6b;
+            background: #fff3cd;
+        }
+        
+        .restaurant-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .restaurant-meta span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .rating {
+            color: #ff9800;
+        }
+        
+        .restaurant-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .favorite-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .favorite-btn.favorited {
+            color: #ff6b6b;
+        }
+        
+        .favorite-btn:not(.favorited) {
+            color: #ddd;
+        }
+        
+        .favorite-btn.loading {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            display: flex;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .nav-item {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+            border: none;
+            background: none;
+        }
+        
+        .nav-item.active {
+            color: #ff6b6b;
+        }
+        
+        .detail-page {
+            background: #fff;
+            min-height: 100vh;
+        }
+        
+        .detail-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        
+        .detail-restaurant-header {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .detail-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+        
+        .detail-info {
+            flex: 1;
+        }
+        
+        .detail-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .detail-meta {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .menu-section {
+            padding: 15px;
+        }
+        
+        .menu-category {
+            margin-bottom: 20px;
+        }
+        
+        .category-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ff6b6b;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .menu-item-name {
+            font-size: 14px;
+        }
+        
+        .menu-item-price {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        
+        .rating-distribution {
+            padding: 15px;
+            border-top: 8px solid #f5f5f5;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .rating-label {
+            width: 60px;
+        }
+        
+        .rating-progress {
+            flex: 1;
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            margin: 0 10px;
+            overflow: hidden;
+        }
+        
+        .rating-fill {
+            height: 100%;
+            background: #ff9800;
+            border-radius: 4px;
+        }
+        
+        .rating-count {
+            width: 50px;
+            text-align: right;
+            color: #666;
+        }
+        
+        .announcement {
+            padding: 15px;
+            border-top: 8px solid #f5f5f5;
+        }
+        
+        .announcement-content {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="home-page" class="page active">
+        <div class="header">
+            <div class="location">📍 中关村软件园</div>
+            
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="搜索餐馆">
+                <button id="clear-search-btn">清空</button>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-row">
+                    <div class="filter-label">排序</div>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-sort="comprehensive">综合</button>
+                        <button class="filter-btn" data-sort="distance">距离最近</button>
+                        <button class="filter-btn" data-sort="rating">评分最高</button>
+                    </div>
+                </div>
+                
+                <div class="filter-row">
+                    <div class="filter-label">菜系</div>
+                    <div class="filter-options">
+                        <button class="filter-btn" data-cuisine="川菜">川菜</button>
+                        <button class="filter-btn" data-cuisine="粤菜">粤菜</button>
+                        <button class="filter-btn" data-cuisine="湘菜">湘菜</button>
+                        <button class="filter-btn" data-cuisine="日料">日料</button>
+                        <button class="filter-btn" data-cuisine="西餐">西餐</button>
+                        <button class="filter-btn" data-cuisine="快餐">快餐</button>
+                    </div>
+                </div>
+                
+                <div class="filter-row">
+                    <div class="filter-label">配送距离</div>
+                    <div class="filter-options">
+                        <button class="filter-btn" data-distance="1">1km</button>
+                        <button class="filter-btn" data-distance="3">3km</button>
+                        <button class="filter-btn" data-distance="5">5km</button>
+                        <button class="filter-btn" data-distance="unlimited">不限</button>
+                    </div>
+                    <button class="clear-filters" id="clear-all-btn">清空全部</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="result-info" id="result-info">共 50 家餐馆</div>
+        
+        <div class="restaurant-list" id="restaurant-list"></div>
+    </div>
+    
+    <!-- 收藏页 -->
+    <div id="favorites-page" class="page">
+        <div class="header">
+            <h2>我的收藏</h2>
+        </div>
+        
+        <div class="result-info" id="favorites-info">共 2 家餐馆</div>
+        
+        <div class="restaurant-list" id="favorites-list"></div>
+    </div>
+    
+    <!-- 详情页 -->
+    <div id="detail-page" class="page detail-page">
+        <div class="detail-header">
+            <button class="back-btn" id="back-btn">←</button>
+            <div class="detail-restaurant-header" id="detail-header"></div>
+        </div>
+        
+        <div class="menu-section" id="menu-section"></div>
+        
+        <div class="rating-distribution">
+            <div class="section-title">评分分布</div>
+            <div id="rating-dist"></div>
+        </div>
+        
+        <div class="announcement">
+            <div class="section-title">商家公告</div>
+            <div class="announcement-content" id="announcement-content"></div>
+        </div>
+    </div>
+    
+    <!-- 底部导航 -->
+    <div class="bottom-nav">
+        <button class="nav-item active" data-page="home-page">首页</button>
+        <button class="nav-item" data-page="favorites-page">收藏</button>
+    </div>
+
+    <script>
+        // 数据初始化
+        const restaurants = [
+            // 川菜馆 (8家)
+            {id: 1, name: "蜀香园川菜馆", image: "", rating: 4.8, sales: 1250, distance: 0.8, deliveryFee: 5, deliveryTime: 30, cuisine: "川菜", announcement: "本店使用优质食材，川味正宗", ratingDist: {5: 800, 4: 300, 3: 100, 2: 30, 1: 20}},
+            {id: 2, name: "川香麻辣烫", image: "", rating: 4.5, sales: 980, distance: 1.2, deliveryFee: 4, deliveryTime: 25, cuisine: "川菜", announcement: "新店开业，满30减10", ratingDist: {5: 600, 4: 250, 3: 80, 2: 30, 1: 20}},
+            {id: 3, name: "重庆小面", image: "", rating: 4.7, sales: 1580, distance: 0.5, deliveryFee: 3, deliveryTime: 20, cuisine: "川菜", announcement: "正宗重庆小面，麻辣鲜香", ratingDist: {5: 1000, 4: 400, 3: 120, 2: 40, 1: 20}},
+            {id: 4, name: "巴蜀风味", image: "", rating: 4.6, sales: 760, distance: 2.1, deliveryFee: 6, deliveryTime: 35, cuisine: "川菜", announcement: "经典川菜，地道口味", ratingDist: {5: 500, 4: 180, 3: 50, 2: 20, 1: 10}},
+            {id: 5, name: "麻辣诱惑", image: "", rating: 4.4, sales: 890, distance: 1.8, deliveryFee: 5, deliveryTime: 30, cuisine: "川菜", announcement: "火锅外卖专家", ratingDist: {5: 550, 4: 220, 3: 80, 2: 30, 1: 10}},
+            {id: 6, name: "川味传奇", image: "", rating: 4.9, sales: 2100, distance: 1.5, deliveryFee: 6, deliveryTime: 32, cuisine: "川菜", announcement: "连锁品牌，品质保证", ratingDist: {5: 1600, 4: 350, 3: 100, 2: 30, 1: 20}},
+            {id: 7, name: "红辣椒川菜", image: "", rating: 4.3, sales: 650, distance: 2.5, deliveryFee: 7, deliveryTime: 38, cuisine: "川菜", announcement: "家常川菜，实惠美味", ratingDist: {5: 400, 4: 160, 3: 60, 2: 20, 1: 10}},
+            {id: 8, name: "川渝人家", image: "", rating: 4.7, sales: 1320, distance: 1.0, deliveryFee: 5, deliveryTime: 28, cuisine: "川菜", announcement: "川渝特色菜品", ratingDist: {5: 850, 4: 320, 3: 100, 2: 35, 1: 15}},
+            
+            // 粤菜馆 (8家)
+            {id: 9, name: "粤味轩", image: "", rating: 4.6, sales: 920, distance: 1.3, deliveryFee: 6, deliveryTime: 32, cuisine: "粤菜", announcement: "粤式早茶，新鲜出炉", ratingDist: {5: 600, 4: 220, 3: 70, 2: 20, 1: 10}},
+            {id: 10, name: "广式烧腊", image: "", rating: 4.5, sales: 1100, distance: 0.9, deliveryFee: 4, deliveryTime: 26, cuisine: "粤菜", announcement: "烧鹅叉烧，每日限量", ratingDist: {5: 700, 4: 280, 3: 80, 2: 30, 1: 10}},
+            {id: 11, name: "港式茶餐厅", image: "", rating: 4.4, sales: 850, distance: 1.6, deliveryFee: 5, deliveryTime: 30, cuisine: "粤菜", announcement: "正宗港式风味", ratingDist: {5: 520, 4: 220, 3: 70, 2: 30, 1: 10}},
+            {id: 12, name: "老广记", image: "", rating: 4.8, sales: 1450, distance: 2.0, deliveryFee: 6, deliveryTime: 35, cuisine: "粤菜", announcement: "传承老味道", ratingDist: {5: 950, 4: 350, 3: 100, 2: 35, 1: 15}},
+            {id: 13, name: "粤菜坊", image: "", rating: 4.3, sales: 680, distance: 2.8, deliveryFee: 7, deliveryTime: 40, cuisine: "粤菜", announcement: "精致粤菜外卖", ratingDist: {5: 420, 4: 170, 3: 60, 2: 20, 1: 10}},
+            {id: 14, name: "广东煲仔饭", image: "", rating: 4.7, sales: 1280, distance: 1.1, deliveryFee: 5, deliveryTime: 28, cuisine: "粤菜", announcement: "招牌煲仔饭", ratingDist: {5: 820, 4: 320, 3: 90, 2: 35, 1: 15}},
+            {id: 15, name: "南粤食府", image: "", rating: 4.6, sales: 990, distance: 1.7, deliveryFee: 6, deliveryTime: 33, cuisine: "粤菜", announcement: "岭南美食专家", ratingDist: {5: 630, 4: 240, 3: 80, 2: 30, 1: 10}},
+            {id: 16, name: "点心皇", image: "", rating: 4.5, sales: 1050, distance: 1.4, deliveryFee: 5, deliveryTime: 29, cuisine: "粤菜", announcement: "手工点心每日新鲜", ratingDist: {5: 660, 4: 270, 3: 80, 2: 30, 1: 10}},
+            
+            // 湘菜馆 (7家)
+            {id: 17, name: "湘味小厨", image: "", rating: 4.7, sales: 1150, distance: 0.7, deliveryFee: 4, deliveryTime: 24, cuisine: "湘菜", announcement: "湘菜特色，辣而不燥", ratingDist: {5: 750, 4: 280, 3: 80, 2: 30, 1: 10}},
+            {id: 18, name: "湖南农家菜", image: "", rating: 4.4, sales: 780, distance: 2.3, deliveryFee: 6, deliveryTime: 36, cuisine: "湘菜", announcement: "农家土菜，原汁原味", ratingDist: {5: 480, 4: 200, 3: 70, 2: 20, 1: 10}},
+            {id: 19, name: "湘西部落", image: "", rating: 4.6, sales: 960, distance: 1.5, deliveryFee: 5, deliveryTime: 30, cuisine: "湘菜", announcement: "湘西风味特色菜", ratingDist: {5: 610, 4: 240, 3: 75, 2: 25, 1: 10}},
+            {id: 20, name: "辣尚瘾", image: "", rating: 4.5, sales: 1020, distance: 1.2, deliveryFee: 5, deliveryTime: 28, cuisine: "湘菜", announcement: "吃辣上瘾，回味无穷", ratingDist: {5: 640, 4: 260, 3: 80, 2: 30, 1: 10}},
+            {id: 21, name: "湘菜馆", image: "", rating: 4.3, sales: 720, distance: 2.6, deliveryFee: 7, deliveryTime: 38, cuisine: "湘菜", announcement: "经典湘菜大排档", ratingDist: {5: 440, 4: 180, 3: 65, 2: 25, 1: 10}},
+            {id: 22, name: "毛家饭店", image: "", rating: 4.8, sales: 1380, distance: 1.9, deliveryFee: 6, deliveryTime: 34, cuisine: "湘菜", announcement: "毛氏红烧肉经典再现", ratingDist: {5: 900, 4: 340, 3: 95, 2: 30, 1: 15}},
+            {id: 23, name: "湘当有味", image: "", rating: 4.6, sales: 890, distance: 1.6, deliveryFee: 5, deliveryTime: 31, cuisine: "湘菜", announcement: "湘菜新风尚", ratingDist: {5: 560, 4: 220, 3: 75, 2: 25, 1: 10}},
+            
+            // 日料 (7家)
+            {id: 24, name: "寿司之家", image: "", rating: 4.7, sales: 1250, distance: 1.4, deliveryFee: 8, deliveryTime: 35, cuisine: "日料", announcement: "新鲜刺身每日空运", ratingDist: {5: 800, 4: 310, 3: 95, 2: 30, 1: 15}},
+            {id: 25, name: "樱花日本料理", image: "", rating: 4.8, sales: 1420, distance: 2.1, deliveryFee: 9, deliveryTime: 38, cuisine: "日料", announcement: "正宗日式料理", ratingDist: {5: 930, 4: 350, 3: 100, 2: 30, 1: 10}},
+            {id: 26, name: "味千拉面", image: "", rating: 4.5, sales: 1180, distance: 0.8, deliveryFee: 6, deliveryTime: 25, cuisine: "日料", announcement: "连锁品牌，品质保证", ratingDist: {5: 730, 4: 310, 3: 95, 2: 35, 1: 10}},
+            {id: 27, name: "鳗鱼饭专家", image: "", rating: 4.6, sales: 950, distance: 1.8, deliveryFee: 7, deliveryTime: 33, cuisine: "日料", announcement: "招牌鳗鱼饭", ratingDist: {5: 600, 4: 240, 3: 75, 2: 25, 1: 10}},
+            {id: 28, name: "东京食堂", image: "", rating: 4.4, sales: 820, distance: 2.4, deliveryFee: 8, deliveryTime: 37, cuisine: "日料", announcement: "日式定食套餐", ratingDist: {5: 500, 4: 210, 3: 75, 2: 25, 1: 10}},
+            {id: 29, name: "回转寿司", image: "", rating: 4.3, sales: 760, distance: 2.7, deliveryFee: 9, deliveryTime: 40, cuisine: "日料", announcement: "寿司外卖专门店", ratingDist: {5: 460, 4: 190, 3: 75, 2: 25, 1: 10}},
+            {id: 30, name: "和风料理", image: "", rating: 4.7, sales: 1090, distance: 1.3, deliveryFee: 7, deliveryTime: 30, cuisine: "日料", announcement: "日式美食新体验", ratingDist: {5: 700, 4: 280, 3: 75, 2: 25, 1: 10}},
+            
+            // 西餐 (7家)
+            {id: 31, name: "意大利餐厅", image: "", rating: 4.6, sales: 980, distance: 1.9, deliveryFee: 10, deliveryTime: 36, cuisine: "西餐", announcement: "正宗意式披萨和意面", ratingDist: {5: 620, 4: 250, 3: 75, 2: 25, 1: 10}},
+            {id: 32, name: "牛排先生", image: "", rating: 4.7, sales: 1150, distance: 2.2, deliveryFee: 12, deliveryTime: 40, cuisine: "西餐", announcement: "精选牛排，火候完美", ratingDist: {5: 740, 4: 290, 3: 85, 2: 25, 1: 10}},
+            {id: 33, name: "法式烘焙坊", image: "", rating: 4.5, sales: 890, distance: 1.5, deliveryFee: 8, deliveryTime: 32, cuisine: "西餐", announcement: "手工面包新鲜出炉", ratingDist: {5: 560, 4: 230, 3: 70, 2: 20, 1: 10}},
+            {id: 34, name: "西餐厅", image: "", rating: 4.4, sales: 750, distance: 2.5, deliveryFee: 11, deliveryTime: 38, cuisine: "西餐", announcement: "西式简餐快速送达", ratingDist: {5: 470, 4: 190, 3: 60, 2: 20, 1: 10}},
+            {id: 35, name: "汉堡王国", image: "", rating: 4.3, sales: 1320, distance: 0.9, deliveryFee: 6, deliveryTime: 26, cuisine: "西餐", announcement: "汉堡薯条经典组合", ratingDist: {5: 800, 4: 360, 3: 110, 2: 35, 1: 15}},
+            {id: 36, name: "披萨工坊", image: "", rating: 4.6, sales: 1080, distance: 1.6, deliveryFee: 8, deliveryTime: 33, cuisine: "西餐", announcement: "现烤披萨30分钟送达", ratingDist: {5: 680, 4: 280, 3: 80, 2: 30, 1: 10}},
+            {id: 37, name: "美式餐吧", image: "", rating: 4.5, sales: 920, distance: 2.0, deliveryFee: 9, deliveryTime: 35, cuisine: "西餐", announcement: "美式风味大餐", ratingDist: {5: 580, 4: 240, 3: 70, 2: 20, 1: 10}},
+            
+            // 快餐 (13家)
+            {id: 38, name: "麦当劳", image: "", rating: 4.5, sales: 2850, distance: 0.6, deliveryFee: 3, deliveryTime: 22, cuisine: "快餐", announcement: "麦当劳24小时营业", ratingDist: {5: 1700, 4: 800, 3: 240, 2: 75, 1: 35}},
+            {id: 39, name: "肯德基", image: "", rating: 4.5, sales: 2720, distance: 0.7, deliveryFee: 3, deliveryTime: 23, cuisine: "快餐", announcement: "原味鸡，吮指回味", ratingDist: {5: 1630, 4: 760, 3: 230, 2: 70, 1: 30}},
+            {id: 40, name: "德克士", image: "", rating: 4.3, sales: 1580, distance: 1.1, deliveryFee: 4, deliveryTime: 27, cuisine: "快餐", announcement: "炸鸡汉堡特惠套餐", ratingDist: {5: 950, 4: 430, 3: 140, 2: 45, 1: 15}},
+            {id: 41, name: "沙县小吃", image: "", rating: 4.4, sales: 1920, distance: 0.5, deliveryFee: 2, deliveryTime: 20, cuisine: "快餐", announcement: "经济实惠，快速美味", ratingDist: {5: 1150, 4: 530, 3: 165, 2: 55, 1: 20}},
+            {id: 42, name: "黄焖鸡米饭", image: "", rating: 4.2, sales: 1350, distance: 1.0, deliveryFee: 3, deliveryTime: 25, cuisine: "快餐", announcement: "营养美味，分量十足", ratingDist: {5: 800, 4: 380, 3: 120, 2: 35, 1: 15}},
+            {id: 43, name: "兰州拉面", image: "", rating: 4.4, sales: 1680, distance: 0.8, deliveryFee: 3, deliveryTime: 24, cuisine: "快餐", announcement: "正宗兰州牛肉面", ratingDist: {5: 1000, 4: 470, 3: 145, 2: 50, 1: 15}},
+            {id: 44, name: "吉野家", image: "", rating: 4.3, sales: 1420, distance: 1.3, deliveryFee: 4, deliveryTime: 28, cuisine: "快餐", announcement: "日式快餐品牌", ratingDist: {5: 850, 4: 400, 3: 120, 2: 40, 1: 10}},
+            {id: 45, name: "真功夫", image: "", rating: 4.4, sales: 1550, distance: 1.2, deliveryFee: 4, deliveryTime: 27, cuisine: "快餐", announcement: "蒸的更健康", ratingDist: {5: 930, 4: 430, 3: 135, 2: 40, 1: 15}},
+            {id: 46, name: "永和大王", image: "", rating: 4.2, sales: 1280, distance: 1.5, deliveryFee: 4, deliveryTime: 29, cuisine: "快餐", announcement: "豆浆油条套餐", ratingDist: {5: 760, 4: 360, 3: 115, 2: 35, 1: 10}},
+            {id: 47, name: "米线先生", image: "", rating: 4.3, sales: 1180, distance: 1.4, deliveryFee: 4, deliveryTime: 28, cuisine: "快餐", announcement: "云南过桥米线", ratingDist: {5: 710, 4: 330, 3: 100, 2: 30, 1: 10}},
+            {id: 48, name: "煎饼果子", image: "", rating: 4.1, sales: 950, distance: 0.9, deliveryFee: 2, deliveryTime: 23, cuisine: "快餐", announcement: "天津煎饼果子", ratingDist: {5: 560, 4: 270, 3: 85, 2: 25, 1: 10}},
+            {id: 49, name: "盖浇饭", image: "", rating: 4.2, sales: 1080, distance: 1.1, deliveryFee: 3, deliveryTime: 26, cuisine: "快餐", announcement: "各式盖浇饭", ratingDist: {5: 640, 4: 310, 3: 90, 2: 30, 1: 10}},
+            {id: 50, name: "快餐便当", image: "", rating: 4.0, sales: 820, distance: 1.6, deliveryFee: 4, deliveryTime: 30, cuisine: "快餐", announcement: "便当套餐实惠装", ratingDist: {5: 480, 4: 230, 3: 75, 2: 25, 1: 10}}
+        ];
+        
+        // 生成菜单数据
+        const menuTemplates = {
+            "川菜": [
+                {category: "招牌菜", items: [
+                    {name: "麻婆豆腐", price: 28},
+                    {name: "水煮鱼", price: 58},
+                    {name: "宫保鸡丁", price: 38},
+                    {name: "回锅肉", price: 42}
+                ]},
+                {category: "凉菜", items: [
+                    {name: "夫妻肺片", price: 32},
+                    {name: "口水鸡", price: 35},
+                    {name: "蒜泥白肉", price: 30}
+                ]},
+                {category: "主食", items: [
+                    {name: "米饭", price: 3},
+                    {name: "担担面", price: 18},
+                    {name: "红油抄手", price: 20}
+                ]}
+            ],
+            "粤菜": [
+                {category: "招牌菜", items: [
+                    {name: "白切鸡", price: 48},
+                    {name: "烧鹅", price: 68},
+                    {name: "虾饺", price: 28},
+                    {name: "叉烧", price: 45}
+                ]},
+                {category: "点心", items: [
+                    {name: "流沙包", price: 18},
+                    {name: "肠粉", price: 15},
+                    {name: "凤爪", price: 16}
+                ]},
+                {category: "汤品", items: [
+                    {name: "老火靓汤", price: 25},
+                    {name: "煲仔饭", price: 28}
+                ]}
+            ],
+            "湘菜": [
+                {category: "招牌菜", items: [
+                    {name: "剁椒鱼头", price: 68},
+                    {name: "毛氏红烧肉", price: 48},
+                    {name: "小炒肉", price: 38},
+                    {name: "辣椒炒肉", price: 35}
+                ]},
+                {category: "特色菜", items: [
+                    {name: "湘西外婆菜", price: 22},
+                    {name: "农家小炒", price: 32},
+                    {name: "酸豆角炒肉末", price: 28}
+                ]},
+                {category: "主食", items: [
+                    {name: "米饭", price: 3},
+                    {name: "米粉", price: 15}
+                ]}
+            ],
+            "日料": [
+                {category: "寿司", items: [
+                    {name: "三文鱼寿司", price: 38},
+                    {name: "金枪鱼寿司", price: 45},
+                    {name: "鳗鱼寿司", price: 42},
+                    {name: "寿司拼盘", price: 88}
+                ]},
+                {category: "拉面", items: [
+                    {name: "豚骨拉面", price: 38},
+                    {name: "味增拉面", price: 35},
+                    {name: "海鲜拉面", price: 48}
+                ]},
+                {category: "定食", items: [
+                    {name: "鳗鱼饭", price: 58},
+                    {name: "天妇罗定食", price: 55},
+                    {name: "照烧鸡腿饭", price: 35}
+                ]}
+            ],
+            "西餐": [
+                {category: "主菜", items: [
+                    {name: "菲力牛排", price: 128},
+                    {name: "西冷牛排", price: 98},
+                    {name: "意大利面", price: 45},
+                    {name: "烤鸡腿", price: 38}
+                ]},
+                {category: "披萨", items: [
+                    {name: "玛格丽特披萨", price: 48},
+                    {name: "夏威夷披萨", price: 58},
+                    {name: "海鲜披萨", price: 68}
+                ]},
+                {category: "汤品", items: [
+                    {name: "蘑菇汤", price: 18},
+                    {name: "番茄汤", price: 15}
+                ]}
+            ],
+            "快餐": [
+                {category: "套餐", items: [
+                    {name: "汉堡套餐", price: 35},
+                    {name: "炸鸡套餐", price: 32},
+                    {name: "盖浇饭", price: 22},
+                    {name: "米线", price: 18}
+                ]},
+                {category: "小食", items: [
+                    {name: "薯条", price: 10},
+                    {name: "鸡翅", price: 15},
+                    {name: "鸡块", price: 18}
+                ]},
+                {category: "饮料", items: [
+                    {name: "可乐", price: 8},
+                    {name: "雪碧", price: 8},
+                    {name: "橙汁", price: 10}
+                ]}
+            ]
+        };
+        
+        // 为每个餐馆添加菜单
+        restaurants.forEach(r => {
+            r.menu = menuTemplates[r.cuisine] || menuTemplates["快餐"];
+        });
+        
+        // 状态管理
+        let state = {
+            currentPage: 'home-page',
+            searchQuery: '',
+            selectedSort: 'comprehensive',
+            selectedCuisines: [],
+            selectedDistance: 'unlimited',
+            favorites: [9, 10], // 初始收藏的餐馆ID (粤菜)
+            favoriteLoading: {},
+            currentDetailId: null
+        };
+        
+        // 页面切换
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            document.querySelector(`[data-page="${pageId}"]`)?.classList.add('active');
+            
+            state.currentPage = pageId;
+            
+            if (pageId === 'home-page') {
+                renderRestaurants();
+            } else if (pageId === 'favorites-page') {
+                renderFavorites();
+            }
+        }
+        
+        // 搜索高亮
+        function highlightText(text, query) {
+            if (!query || query.length < 2) return text;
+            const regex = new RegExp(`(${query})`, 'gi');
+            return text.replace(regex, '<span class="highlight">$1</span>');
+        }
+        
+        // 筛选和排序餐馆
+        function getFilteredRestaurants() {
+            let filtered = [...restaurants];
+            
+            // 搜索
+            if (state.searchQuery && state.searchQuery.length >= 2) {
+                filtered = filtered.filter(r => r.name.includes(state.searchQuery));
+            }
+            
+            // 菜系筛选
+            if (state.selectedCuisines.length > 0) {
+                filtered = filtered.filter(r => state.selectedCuisines.includes(r.cuisine));
+            }
+            
+            // 距离筛选
+            if (state.selectedDistance !== 'unlimited') {
+                const maxDistance = parseFloat(state.selectedDistance);
+                filtered = filtered.filter(r => r.distance <= maxDistance);
+            }
+            
+            // 排序
+            if (state.selectedSort === 'distance') {
+                filtered.sort((a, b) => a.distance - b.distance);
+            } else if (state.selectedSort === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            } else {
+                // 综合排序 (评分 * 销量)
+                filtered.sort((a, b) => (b.rating * b.sales) - (a.rating * a.sales));
+            }
+            
+            return filtered;
+        }
+        
+        // 渲染餐馆列表
+        function renderRestaurants() {
+            const filtered = getFilteredRestaurants();
+            const listEl = document.getElementById('restaurant-list');
+            const infoEl = document.getElementById('result-info');
+            
+            infoEl.textContent = `共 ${filtered.length} 家餐馆`;
+            
+            listEl.innerHTML = filtered.map(r => `
+                <div class="restaurant-card" onclick="showDetail(${r.id})">
+                    <button class="favorite-btn ${state.favorites.includes(r.id) ? 'favorited' : ''} ${state.favoriteLoading[r.id] ? 'loading' : ''}" 
+                            onclick="event.stopPropagation(); toggleFavorite(${r.id})">
+                        ${state.favorites.includes(r.id) ? '❤' : '♡'}
+                    </button>
+                    <div class="restaurant-header">
+                        <div class="restaurant-image"></div>
+                        <div class="restaurant-info">
+                            <div class="restaurant-name">${highlightText(r.name, state.searchQuery)}</div>
+                            <div class="restaurant-meta">
+                                <span class="rating">⭐ ${r.rating}</span>
+                                <span>月售${r.sales}</span>
+                                <span>${r.distance}km</span>
+                            </div>
+                            <div class="restaurant-meta">
+                                <span>配送费¥${r.deliveryFee}</span>
+                                <span>${r.deliveryTime}分钟</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="restaurant-tags">
+                        <span>${r.cuisine}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // 渲染收藏列表
+        function renderFavorites() {
+            const favoriteRestaurants = restaurants.filter(r => state.favorites.includes(r.id));
+            const listEl = document.getElementById('favorites-list');
+            const infoEl = document.getElementById('favorites-info');
+            
+            infoEl.textContent = `共 ${favoriteRestaurants.length} 家餐馆`;
+            
+            if (favoriteRestaurants.length === 0) {
+                listEl.innerHTML = '<div style="text-align: center; padding: 50px; color: #999;">暂无收藏</div>';
+                return;
+            }
+            
+            listEl.innerHTML = favoriteRestaurants.map(r => `
+                <div class="restaurant-card" onclick="showDetail(${r.id})">
+                    <button class="favorite-btn favorited ${state.favoriteLoading[r.id] ? 'loading' : ''}" 
+                            onclick="event.stopPropagation(); removeFavorite(${r.id})">
+                        ❤
+                    </button>
+                    <div class="restaurant-header">
+                        <div class="restaurant-image"></div>
+                        <div class="restaurant-info">
+                            <div class="restaurant-name">${r.name}</div>
+                            <div class="restaurant-meta">
+                                <span class="rating">⭐ ${r.rating}</span>
+                                <span>月售${r.sales}</span>
+                                <span>${r.distance}km</span>
+                            </div>
+                            <div class="restaurant-meta">
+                                <span>配送费¥${r.deliveryFee}</span>
+                                <span>${r.deliveryTime}分钟</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="restaurant-tags">
+                        <span>${r.cuisine}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // 收藏/取消收藏
+        function toggleFavorite(id) {
+            if (state.favoriteLoading[id]) return;
+            
+            if (state.favorites.includes(id)) {
+                // 已收藏，不能重复收藏
+                return;
+            }
+            
+            state.favoriteLoading[id] = true;
+            renderRestaurants();
+            
+            setTimeout(() => {
+                state.favorites.push(id);
+                state.favoriteLoading[id] = false;
+                renderRestaurants();
+            }, 3000);
+        }
+        
+        // 从收藏列表移除
+        function removeFavorite(id) {
+            if (state.favoriteLoading[id]) return;
+            
+            state.favoriteLoading[id] = true;
+            renderFavorites();
+            
+            setTimeout(() => {
+                state.favorites = state.favorites.filter(fid => fid !== id);
+                state.favoriteLoading[id] = false;
+                renderFavorites();
+            }, 3000);
+        }
+        
+        // 显示详情
+        function showDetail(id) {
+            state.currentDetailId = id;
+            const restaurant = restaurants.find(r => r.id === id);
+            
+            // 渲染头部
+            document.getElementById('detail-header').innerHTML = `
+                <div class="detail-image"></div>
+                <div class="detail-info">
+                    <div class="detail-name">${restaurant.name}</div>
+                    <div class="detail-meta">
+                        ⭐ ${restaurant.rating} | 月售${restaurant.sales}<br>
+                        ${restaurant.distance}km | 配送费¥${restaurant.deliveryFee} | ${restaurant.deliveryTime}分钟<br>
+                        ${restaurant.cuisine}
+                    </div>
+                </div>
+            `;
+            
+            // 渲染菜单
+            document.getElementById('menu-section').innerHTML = restaurant.menu.map(cat => `
+                <div class="menu-category">
+                    <div class="category-title">${cat.category}</div>
+                    ${cat.items.map(item => `
+                        <div class="menu-item">
+                            <span class="menu-item-name">${item.name}</span>
+                            <span class="menu-item-price">¥${item.price}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+            
+            // 渲染评分分布
+            const total = Object.values(restaurant.ratingDist).reduce((a, b) => a + b, 0);
+            document.getElementById('rating-dist').innerHTML = [5, 4, 3, 2, 1].map(star => {
+                const count = restaurant.ratingDist[star];
+                const percent = (count / total * 100).toFixed(1);
+                return `
+                    <div class="rating-bar">
+                        <span class="rating-label">${star}星</span>
+                        <div class="rating-progress">
+                            <div class="rating-fill" style="width: ${percent}%"></div>
+                        </div>
+                        <span class="rating-count">${count}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            // 渲染公告
+            document.getElementById('announcement-content').textContent = restaurant.announcement;
+            
+            switchPage('detail-page');
+        }
+        
+        // 事件监听
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            renderRestaurants();
+        });
+        
+        document.getElementById('clear-search-btn').addEventListener('click', () => {
+            state.searchQuery = '';
+            document.getElementById('search-input').value = '';
+            renderRestaurants();
+        });
+        
+        document.querySelectorAll('[data-sort]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-sort]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.selectedSort = btn.dataset.sort;
+                renderRestaurants();
+            });
+        });
+        
+        document.querySelectorAll('[data-cuisine]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cuisine = btn.dataset.cuisine;
+                if (state.selectedCuisines.includes(cuisine)) {
+                    state.selectedCuisines = state.selectedCuisines.filter(c => c !== cuisine);
+                    btn.classList.remove('active');
+                } else {
+                    state.selectedCuisines.push(cuisine);
+                    btn.classList.add('active');
+                }
+                renderRestaurants();
+            });
+        });
+        
+        document.querySelectorAll('[data-distance]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-distance]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.selectedDistance = btn.dataset.distance;
+                renderRestaurants();
+            });
+        });
+        
+        document.getElementById('clear-all-btn').addEventListener('click', () => {
+            state.searchQuery = '';
+            state.selectedCuisines = [];
+            state.selectedDistance = 'unlimited';
+            document.getElementById('search-input').value = '';
+            document.querySelectorAll('[data-cuisine]').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('[data-distance]').forEach(b => b.classList.remove('active'));
+            renderRestaurants();
+        });
+        
+        document.querySelectorAll('.nav-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchPage(btn.dataset.page);
+            });
+        });
+        
+        document.getElementById('back-btn').addEventListener('click', () => {
+            switchPage('home-page');
+        });
+        
+        // 初始渲染
+        renderRestaurants();
+    </script>
+</body>
+</html>

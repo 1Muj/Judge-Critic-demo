@@ -1,0 +1,671 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - link "c. critic v0.1" [ref=e3] [cursor=pointer]:
+      - /url: ./
+      - generic [ref=e4]: c.
+      - text: critic
+      - generic [ref=e5]: v0.1
+    - generic [ref=e6]: UI REVIEW WORKSPACE
+    - generic [ref=e7]:
+      - text: ▦
+      - generic [ref=e8]: 评审工作台
+    - button "◎ 操作说明 ↗" [ref=e9] [cursor=pointer]:
+      - text: ◎
+      - generic [ref=e10]: 操作说明
+      - text: ↗
+    - generic [ref=e11]:
+      - text: 演示用例
+      - generic [ref=e12]: "06"
+    - button "◈ 生活选物商店 构造案例 · 规则演示 ↗" [ref=e13] [cursor=pointer]:
+      - generic [ref=e14]: ◈
+      - generic [ref=e15]:
+        - text: 生活选物商店
+        - generic [ref=e16]: 构造案例 · 规则演示
+      - generic [ref=e17]: ↗
+    - button "▤ 错题本工具 项目已有 HTML 样例 ↗" [ref=e18] [cursor=pointer]:
+      - generic [ref=e19]: ▤
+      - generic [ref=e20]:
+        - text: 错题本工具
+        - generic [ref=e21]: 项目已有 HTML 样例
+      - generic [ref=e22]: ↗
+    - button "▧ 暖语 · AI 倾诉伴侣 341 · GLM 5.2 Thinking ↗" [ref=e23] [cursor=pointer]:
+      - generic [ref=e24]: ▧
+      - generic [ref=e25]:
+        - text: 暖语 · AI 倾诉伴侣
+        - generic [ref=e26]: 341 · GLM 5.2 Thinking
+      - generic [ref=e27]: ↗
+    - button "▧ 知语 · AI 倾诉伴侣 338 · GPT 5.6 Sol ↗" [ref=e28] [cursor=pointer]:
+      - generic [ref=e29]: ▧
+      - generic [ref=e30]:
+        - text: 知语 · AI 倾诉伴侣
+        - generic [ref=e31]: 338 · GPT 5.6 Sol
+      - generic [ref=e32]: ↗
+    - button "▧ 诗词闯关 328 · Kimi K3 ↗" [ref=e33] [cursor=pointer]:
+      - generic [ref=e34]: ▧
+      - generic [ref=e35]:
+        - text: 诗词闯关
+        - generic [ref=e36]: 328 · Kimi K3
+      - generic [ref=e37]: ↗
+    - button "▧ 诗韵闯关 327 · GLM 5.2 Thinking ↗" [ref=e38] [cursor=pointer]:
+      - generic [ref=e39]: ▧
+      - generic [ref=e40]:
+        - text: 诗韵闯关
+        - generic [ref=e41]: 327 · GLM 5.2 Thinking
+      - generic [ref=e42]: ↗
+    - generic [ref=e43]:
+      - text: 规则检查 · 本地处理
+      - generic [ref=e45]: 模型评审与真实操作需本地服务也可回看已完成的真实试跑
+  - main [ref=e46]:
+    - generic [ref=e47]:
+      - generic [ref=e48]: 工作空间 / UI 评审工作台
+      - button "操作说明 ↗" [ref=e49] [cursor=pointer]
+    - generic [ref=e50]:
+      - generic [ref=e51]:
+        - generic [ref=e52]: CRITIC WORKSPACE
+        - heading "UI 评审工作台." [level=1] [ref=e53]
+        - paragraph [ref=e54]: 从页面到具体问题，查看证据、定位并复核。
+      - navigation "评审步骤" [ref=e55]:
+        - link "01 选择 UI" [ref=e56] [cursor=pointer]:
+          - /url: "#inputSection"
+          - generic [ref=e57]: "01"
+          - text: 选择 UI
+        - link "02 开始评审" [ref=e58] [cursor=pointer]:
+          - /url: "#reviewSection"
+          - generic [ref=e59]: "02"
+          - text: 开始评审
+        - link "03 复核结果" [ref=e60] [cursor=pointer]:
+          - /url: "#resultsSection"
+          - generic [ref=e61]: "03"
+          - text: 复核结果
+    - generic [ref=e62]:
+      - region "01 选择 UI" [ref=e63]:
+        - generic [ref=e64]:
+          - heading "01 选择 UI" [level=2] [ref=e65]:
+            - generic [ref=e66]: "01"
+            - text: 选择 UI
+          - generic [ref=e67]: 使用左侧案例，或上传自己的文件
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - button "▧ HTML 页面" [ref=e70] [cursor=pointer]
+            - button "▣ 截图标注" [ref=e71] [cursor=pointer]
+          - button "↑ 上传 HTML" [ref=e72] [cursor=pointer]
+        - generic [ref=e73]:
+          - generic [aria-hidden] [ref=e74]: ▧
+          - generic [ref=e75]:
+            - strong [ref=e76]: 生活选物商店
+            - generic [ref=e77]: 构造案例 · 用于演示规则命中
+          - generic [ref=e78]: 当前评审对象
+      - region "02 开始评审" [ref=e79]:
+        - generic [ref=e80]:
+          - heading "02 开始评审" [level=2] [ref=e81]:
+            - generic [ref=e82]: "02"
+            - text: 开始评审
+          - generic [ref=e83]: 模型生成初稿，人工核对证据与结论
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - button "▶ 开始真实评审" [ref=e86] [cursor=pointer]
+            - button "仅依据评审" [ref=e87] [cursor=pointer]
+            - button "运行规则检查 ↗" [ref=e88] [cursor=pointer]
+          - generic [ref=e89]: gpt-6.1-sol · 本地真实交互服务已连接
+        - paragraph [ref=e90]: 真实评审会打开独立浏览器，由模型看截图并操作；评分和问题均需复核。
+        - button "回看错题本真实试跑 ↗" [ref=e92] [cursor=pointer]
+        - group [ref=e93]:
+          - generic "本次交互目标" [ref=e94] [cursor=pointer]
+        - group [ref=e96]:
+          - generic "补充评审依据：需求、操作记录与截图" [ref=e97] [cursor=pointer]
+        - group [ref=e98]:
+          - generic "更多设置与导入" [ref=e99] [cursor=pointer]
+    - region "03 查看与复核结果" [ref=e100]:
+      - generic [ref=e101]:
+        - generic [ref=e102]:
+          - heading "03 查看与复核结果" [level=2] [ref=e103]:
+            - generic [ref=e104]: "03"
+            - text: 查看与复核结果
+          - paragraph [ref=e105]: 选中问题查看对应位置；复核后导出完整记录。
+        - group [ref=e106]:
+          - generic "↓ 导出结果" [ref=e107] [cursor=pointer]
+      - region "结果概览" [ref=e108]:
+        - generic [ref=e109]:
+          - generic [ref=e110]: 待复核问题
+          - strong [ref=e111]: "7"
+          - generic [ref=e112]: 当前筛选 7 条 · 已标记处理 0 条 · 全部 7 条
+        - generic [ref=e113]:
+          - generic [ref=e114]: 严重问题
+          - strong [ref=e115]: "5"
+          - generic [ref=e116]: 阻碍完成任务 · 当前筛选
+        - generic [ref=e117]:
+          - generic [ref=e118]: 本地检查方式
+          - strong [ref=e119]: DOM 规则检查
+          - generic [ref=e120]: 不代表模型已完成评审
+      - generic [ref=e121]:
+        - generic [ref=e122]:
+          - generic [ref=e123]:
+            - heading "L2 十维评分" [level=2] [ref=e124]
+            - paragraph [ref=e125]: 模型初稿：gpt-6.1-sol · 已评分 10/10 · 人工调整 0 次
+          - button "全部问题" [ref=e126] [cursor=pointer]
+        - paragraph [ref=e127]: 点击维度查看评分理由，并筛选下方问题；再次点击收起。
+        - generic [ref=e128]:
+          - generic [ref=e129]:
+            - heading "非交互" [level=3] [ref=e130]
+            - generic [ref=e131]:
+              - button "D1 内容功能需求 3 分 问题 2" [ref=e132] [cursor=pointer]:
+                - strong [ref=e133]: D1 内容功能需求
+                - generic [ref=e134]:
+                  - generic [ref=e135]: 3 分
+                  - generic [ref=e136]: 问题 2
+              - button "D2 元素语义 4 分 问题 0" [ref=e137] [cursor=pointer]:
+                - strong [ref=e138]: D2 元素语义
+                - generic [ref=e139]:
+                  - generic [ref=e140]: 4 分
+                  - generic [ref=e141]: 问题 0
+              - button "D3 元素样式 4 分 问题 0" [ref=e142] [cursor=pointer]:
+                - strong [ref=e143]: D3 元素样式
+                - generic [ref=e144]:
+                  - generic [ref=e145]: 4 分
+                  - generic [ref=e146]: 问题 0
+              - button "D4 页面布局 4 分 问题 0" [ref=e147] [cursor=pointer]:
+                - strong [ref=e148]: D4 页面布局
+                - generic [ref=e149]:
+                  - generic [ref=e150]: 4 分
+                  - generic [ref=e151]: 问题 0
+              - button "D5 配色风格 4 分 问题 0" [ref=e152] [cursor=pointer]:
+                - strong [ref=e153]: D5 配色风格
+                - generic [ref=e154]:
+                  - generic [ref=e155]: 4 分
+                  - generic [ref=e156]: 问题 0
+          - generic [ref=e157]:
+            - heading "交互" [level=3] [ref=e158]
+            - generic [ref=e159]:
+              - button "D6 操作前线索 4 分 问题 0" [ref=e160] [cursor=pointer]:
+                - strong [ref=e161]: D6 操作前线索
+                - generic [ref=e162]:
+                  - generic [ref=e163]: 4 分
+                  - generic [ref=e164]: 问题 0
+              - button "D7 操作中执行 2 分 问题 2" [ref=e165] [cursor=pointer]:
+                - strong [ref=e166]: D7 操作中执行
+                - generic [ref=e167]:
+                  - generic [ref=e168]: 2 分
+                  - generic [ref=e169]: 问题 2
+              - button "D8 操作后反馈 2 分 问题 2" [ref=e170] [cursor=pointer]:
+                - strong [ref=e171]: D8 操作后反馈
+                - generic [ref=e172]:
+                  - generic [ref=e173]: 2 分
+                  - generic [ref=e174]: 问题 2
+              - button "D9 跨页面接续 2 分 问题 1" [ref=e175] [cursor=pointer]:
+                - strong [ref=e176]: D9 跨页面接续
+                - generic [ref=e177]:
+                  - generic [ref=e178]: 2 分
+                  - generic [ref=e179]: 问题 1
+              - button "D10 动画效果 4 分 问题 0" [ref=e180] [cursor=pointer]:
+                - strong [ref=e181]: D10 动画效果
+                - generic [ref=e182]:
+                  - generic [ref=e183]: 4 分
+                  - generic [ref=e184]: 问题 0
+        - group [ref=e185]:
+          - generic "查看 1–5 分标准及严重度说明" [ref=e186] [cursor=pointer]
+      - generic [ref=e187]:
+        - generic [ref=e188]:
+          - generic [ref=e189]:
+            - strong [ref=e190]: 生活选物商店 · 模型操作过程
+            - generic [ref=e191]: 现场运行已结束
+            - status [ref=e192]: gpt-6.1-sol · 32 个已记录动作 · 模型自主操作 · 自定义浏览器工具
+          - button "导出操作记录" [ref=e194] [cursor=pointer]
+        - generic [ref=e195]:
+          - paragraph [ref=e196]: 本次覆盖：2/6 项有已验证结果，其余为未验证。
+          - generic [ref=e197]:
+            - generic [ref=e198]:
+              - strong [ref=e199]: 未验证 · 探索商品信息、数量选择与加入购物袋操作及反馈
+              - paragraph [ref=e200]: 尝试数量加号和加入购物袋；记录中的后续截图分别仍显示数量1和购物袋计数0，未得到可确认的业务结果。
+            - generic [ref=e201]:
+              - strong [ref=e202]: 未验证 · 测试空邮箱订阅及提交反馈
+              - paragraph [ref=e203]: 执行空邮箱提交；记录未显示可读错误反馈。
+            - generic [ref=e204]:
+              - strong [ref=e205]: 未验证 · 输入可复认标记并检查订阅状态
+              - paragraph [ref=e206]: 输入ui-review+marker@example.invalid后点击订阅；后续记录仍显示该值，没有成功或失败确认。
+            - generic [ref=e207]:
+              - strong [ref=e208]: 未验证 · 切换到另一页面或逻辑视图再返回以检查任务接续
+              - paragraph [ref=e209]: 尝试购物袋、关于我们及配送与退换入口；记录未显示可检查的不同内容视图，无法验证跨视图状态接续。
+            - generic [ref=e210]:
+              - strong [ref=e211]: 已验证 · 评估内容变化时的过渡效果
+              - paragraph [ref=e212]: sequence-2提供数量加号操作后的连续帧；各帧均显示数量1，因此没有可据以评估过渡的已发生内容变化。
+            - generic [ref=e213]:
+              - strong [ref=e214]: 已验证 · 桌面与手机布局检查
+              - paragraph [ref=e215]: 依据桌面与手机截图评估布局；没有对手机端进行独立操作测试。
+        - group [ref=e216]:
+          - generic "查看操作步骤与评审范围" [ref=e217] [cursor=pointer]
+          - generic [ref=e218]:
+            - paragraph [ref=e219]: 复用原任务32条动作与已保存截图，续接阶段未执行新浏览器操作。
+            - paragraph [ref=e220]: 本报告保留既有32步操作和原有证据；未新增浏览器操作或测试。
+            - paragraph [ref=e221]: 仅直接核对本轮附上的截图；未声称重新查看未附的历史截图。对其余证据的判断依据为既有评审记录和动作记录。
+            - paragraph [ref=e222]: 没有使用商店有效邮箱提交，也未测试真实订阅服务端结果；测试邮箱使用example.invalid域名。
+            - paragraph [ref=e223]: D10基于sequence-2评估；连续帧未显示数量变化，不能据此认定动画本身存在缺陷。
+          - generic [ref=e225]:
+            - strong [ref=e226]: 连续帧证据 sequence-2 · 操作第2步
+            - generic [ref=e227]:
+              - button [ref=e228] [cursor=pointer]:
+                - img "sequence-2 第1帧" [ref=e229]
+                - text: 114 ms
+              - button [ref=e230] [cursor=pointer]:
+                - img "sequence-2 第2帧" [ref=e231]
+                - text: 315 ms
+              - button [ref=e232] [cursor=pointer]:
+                - img "sequence-2 第3帧" [ref=e233]
+                - text: 522 ms
+              - button [ref=e234] [cursor=pointer]:
+                - img "sequence-2 第4帧" [ref=e235]
+                - text: 759 ms
+              - button [ref=e236] [cursor=pointer]:
+                - img "sequence-2 第5帧" [ref=e237]
+                - text: 993 ms
+              - button [ref=e238] [cursor=pointer]:
+                - img "sequence-2 第6帧" [ref=e239]
+                - text: 1209 ms
+              - button [ref=e240] [cursor=pointer]:
+                - img "sequence-2 第7帧" [ref=e241]
+                - text: 1360 ms
+              - button [ref=e242] [cursor=pointer]:
+                - img "sequence-2 第8帧" [ref=e243]
+                - text: 1568 ms
+          - generic [ref=e244]:
+            - generic [ref=e245]:
+              - generic [ref=e246]:
+                - generic [ref=e247]: "01"
+                - strong [ref=e248]: 记录当前商品页可见内容和操作入口
+                - generic [ref=e249]: 已执行
+                - button "查看截图 ↗" [ref=e250] [cursor=pointer]
+              - group [ref=e251]:
+                - generic "操作详情" [ref=e252] [cursor=pointer]
+            - generic [ref=e253]:
+              - generic [ref=e254]:
+                - generic [ref=e255]: "02"
+                - strong [ref=e256]: 点击数量加号，观察数量状态变化
+                - generic [ref=e257]: 已执行
+                - button "查看截图 ↗" [ref=e258] [cursor=pointer]
+              - group [ref=e259]:
+                - generic "操作详情" [ref=e260] [cursor=pointer]
+            - generic [ref=e261]:
+              - generic [ref=e262]:
+                - generic [ref=e263]: "03"
+                - strong [ref=e264]: 点击加入购物袋，检查加入反馈
+                - generic [ref=e265]: 已执行
+                - button "查看截图 ↗" [ref=e266] [cursor=pointer]
+              - group [ref=e267]:
+                - generic "操作详情" [ref=e268] [cursor=pointer]
+            - generic [ref=e269]:
+              - generic [ref=e270]:
+                - generic [ref=e271]: "04"
+                - strong [ref=e272]: 点击购物袋导航，查看购物袋逻辑视图
+                - generic [ref=e273]: 已执行
+                - button "查看截图 ↗" [ref=e274] [cursor=pointer]
+              - group [ref=e275]:
+                - generic "操作详情" [ref=e276] [cursor=pointer]
+            - generic [ref=e277]:
+              - generic [ref=e278]:
+                - generic [ref=e279]: "05"
+                - strong [ref=e280]: 等待购物袋视图稳定以检查数量和商品
+                - generic [ref=e281]: 已执行
+                - button "查看截图 ↗" [ref=e282] [cursor=pointer]
+              - group [ref=e283]:
+                - generic "操作详情" [ref=e284] [cursor=pointer]
+            - generic [ref=e285]:
+              - generic [ref=e286]:
+                - generic [ref=e287]: "06"
+                - strong [ref=e288]: 返回商品页检查购物任务信息是否接续
+                - generic [ref=e289]: 未完成
+                - button "查看截图 ↗" [ref=e290] [cursor=pointer]
+              - group [ref=e291]:
+                - generic "操作详情" [ref=e292] [cursor=pointer]
+            - generic [ref=e293]:
+              - generic [ref=e294]:
+                - generic [ref=e295]: "07"
+                - strong [ref=e296]: 点击数量加号并检查数量是否增加
+                - generic [ref=e297]: 已执行
+                - button "查看截图 ↗" [ref=e298] [cursor=pointer]
+              - group [ref=e299]:
+                - generic "操作详情" [ref=e300] [cursor=pointer]
+            - generic [ref=e301]:
+              - generic [ref=e302]:
+                - generic [ref=e303]: "08"
+                - strong [ref=e304]: 查看数量加号操作后的商品页
+                - generic [ref=e305]: 已执行
+                - button "查看截图 ↗" [ref=e306] [cursor=pointer]
+              - group [ref=e307]:
+                - generic "操作详情" [ref=e308] [cursor=pointer]
+            - generic [ref=e309]:
+              - generic [ref=e310]:
+                - generic [ref=e311]: "09"
+                - strong [ref=e312]: 点击加入购物袋查看页面内反馈
+                - generic [ref=e313]: 已执行
+                - button "查看截图 ↗" [ref=e314] [cursor=pointer]
+              - group [ref=e315]:
+                - generic "操作详情" [ref=e316] [cursor=pointer]
+            - generic [ref=e317]:
+              - generic [ref=e318]:
+                - generic [ref=e319]: "10"
+                - strong [ref=e320]: 查看加入购物袋后的反馈及购物袋计数
+                - generic [ref=e321]: 已执行
+                - button "查看截图 ↗" [ref=e322] [cursor=pointer]
+              - group [ref=e323]:
+                - generic "操作详情" [ref=e324] [cursor=pointer]
+            - generic [ref=e325]:
+              - generic [ref=e326]:
+                - generic [ref=e327]: "11"
+                - strong [ref=e328]: 点击购物袋导航查看购物袋状态
+                - generic [ref=e329]: 已执行
+                - button "查看截图 ↗" [ref=e330] [cursor=pointer]
+              - group [ref=e331]:
+                - generic "操作详情" [ref=e332] [cursor=pointer]
+            - generic [ref=e333]:
+              - generic [ref=e334]:
+                - generic [ref=e335]: "12"
+                - strong [ref=e336]: 查看购物袋导航后的页面内容
+                - generic [ref=e337]: 已执行
+                - button "查看截图 ↗" [ref=e338] [cursor=pointer]
+              - group [ref=e339]:
+                - generic "操作详情" [ref=e340] [cursor=pointer]
+            - generic [ref=e341]:
+              - generic [ref=e342]:
+                - generic [ref=e343]: "13"
+                - strong [ref=e344]: 点击关于我们导航查看另一逻辑页面
+                - generic [ref=e345]: 已执行
+                - button "查看截图 ↗" [ref=e346] [cursor=pointer]
+              - group [ref=e347]:
+                - generic "操作详情" [ref=e348] [cursor=pointer]
+            - generic [ref=e349]:
+              - generic [ref=e350]:
+                - generic [ref=e351]: "14"
+                - strong [ref=e352]: 记录关于我们逻辑页面的可见状态
+                - generic [ref=e353]: 已执行
+                - button "查看截图 ↗" [ref=e354] [cursor=pointer]
+              - group [ref=e355]:
+                - generic "操作详情" [ref=e356] [cursor=pointer]
+            - generic [ref=e357]:
+              - generic [ref=e358]:
+                - generic [ref=e359]: "15"
+                - strong [ref=e360]: 点击邮箱输入框测试空输入订阅反馈
+                - generic [ref=e361]: 已执行
+                - button "查看截图 ↗" [ref=e362] [cursor=pointer]
+              - group [ref=e363]:
+                - generic "操作详情" [ref=e364] [cursor=pointer]
+            - generic [ref=e365]:
+              - generic [ref=e366]:
+                - generic [ref=e367]: "16"
+                - strong [ref=e368]: 提交空邮箱以检查校验反馈
+                - generic [ref=e369]: 已执行
+                - button "查看截图 ↗" [ref=e370] [cursor=pointer]
+              - group [ref=e371]:
+                - generic "操作详情" [ref=e372] [cursor=pointer]
+            - generic [ref=e373]:
+              - generic [ref=e374]:
+                - generic [ref=e375]: "17"
+                - strong [ref=e376]: 记录空邮箱提交后的页面状态
+                - generic [ref=e377]: 已执行
+                - button "查看截图 ↗" [ref=e378] [cursor=pointer]
+              - group [ref=e379]:
+                - generic "操作详情" [ref=e380] [cursor=pointer]
+            - generic [ref=e381]:
+              - generic [ref=e382]:
+                - generic [ref=e383]: "18"
+                - strong [ref=e384]: 点击配送与退换页脚链接查看逻辑视图
+                - generic [ref=e385]: 已执行
+                - button "查看截图 ↗" [ref=e386] [cursor=pointer]
+              - group [ref=e387]:
+                - generic "操作详情" [ref=e388] [cursor=pointer]
+            - generic [ref=e389]:
+              - generic [ref=e390]:
+                - generic [ref=e391]: "19"
+                - strong [ref=e392]: 检查配送与退换视图是否打开及内容
+                - generic [ref=e393]: 已执行
+                - button "查看截图 ↗" [ref=e394] [cursor=pointer]
+              - group [ref=e395]:
+                - generic "操作详情" [ref=e396] [cursor=pointer]
+            - generic [ref=e397]:
+              - generic [ref=e398]:
+                - generic [ref=e399]: "20"
+                - strong [ref=e400]: 点击每日器物导航返回商品页面
+                - generic [ref=e401]: 已执行
+                - button "查看截图 ↗" [ref=e402] [cursor=pointer]
+              - group [ref=e403]:
+                - generic "操作详情" [ref=e404] [cursor=pointer]
+            - generic [ref=e405]:
+              - generic [ref=e406]:
+                - generic [ref=e407]: "21"
+                - strong [ref=e408]: 检查返回商品页面后的任务状态接续
+                - generic [ref=e409]: 已执行
+                - button "查看截图 ↗" [ref=e410] [cursor=pointer]
+              - group [ref=e411]:
+                - generic "操作详情" [ref=e412] [cursor=pointer]
+            - generic [ref=e413]:
+              - generic [ref=e414]:
+                - generic [ref=e415]: "22"
+                - strong [ref=e416]: 向下查看页面下部内容和订阅区域状态
+                - generic [ref=e417]: 已执行
+                - button "查看截图 ↗" [ref=e418] [cursor=pointer]
+              - group [ref=e419]:
+                - generic "操作详情" [ref=e420] [cursor=pointer]
+            - generic [ref=e421]:
+              - generic [ref=e422]:
+                - generic [ref=e423]: "23"
+                - strong [ref=e424]: 将光标放入可见邮箱输入框
+                - generic [ref=e425]: 已执行
+                - button "查看截图 ↗" [ref=e426] [cursor=pointer]
+              - group [ref=e427]:
+                - generic "操作详情" [ref=e428] [cursor=pointer]
+            - generic [ref=e429]:
+              - generic [ref=e430]:
+                - generic [ref=e431]: "24"
+                - strong [ref=e432]: 输入可识别测试邮箱标记以检查状态接续
+                - generic [ref=e433]: 已执行
+                - button "查看截图 ↗" [ref=e434] [cursor=pointer]
+              - group [ref=e435]:
+                - generic "操作详情" [ref=e436] [cursor=pointer]
+            - generic [ref=e437]:
+              - generic [ref=e438]:
+                - generic [ref=e439]: "25"
+                - strong [ref=e440]: 记录输入测试标记后的邮箱字段状态
+                - generic [ref=e441]: 已执行
+                - button "查看截图 ↗" [ref=e442] [cursor=pointer]
+              - group [ref=e443]:
+                - generic "操作详情" [ref=e444] [cursor=pointer]
+            - generic [ref=e445]:
+              - generic [ref=e446]:
+                - generic [ref=e447]: "26"
+                - strong [ref=e448]: 点击订阅按钮检查输入后的提交反馈
+                - generic [ref=e449]: 已执行
+                - button "查看截图 ↗" [ref=e450] [cursor=pointer]
+              - group [ref=e451]:
+                - generic "操作详情" [ref=e452] [cursor=pointer]
+            - generic [ref=e453]:
+              - generic [ref=e454]:
+                - generic [ref=e455]: "27"
+                - strong [ref=e456]: 检查订阅提交后的页面反馈和字段状态
+                - generic [ref=e457]: 已执行
+                - button "查看截图 ↗" [ref=e458] [cursor=pointer]
+              - group [ref=e459]:
+                - generic "操作详情" [ref=e460] [cursor=pointer]
+            - generic [ref=e461]:
+              - generic [ref=e462]:
+                - generic [ref=e463]: "28"
+                - strong [ref=e464]: 使用Tab从邮箱字段移动焦点检查订阅按钮焦点提示
+                - generic [ref=e465]: 已执行
+                - button "查看截图 ↗" [ref=e466] [cursor=pointer]
+              - group [ref=e467]:
+                - generic "操作详情" [ref=e468] [cursor=pointer]
+            - generic [ref=e469]:
+              - generic [ref=e470]:
+                - generic [ref=e471]: "29"
+                - strong [ref=e472]: 查看键盘焦点是否在订阅操作上有可见线索
+                - generic [ref=e473]: 已执行
+                - button "查看截图 ↗" [ref=e474] [cursor=pointer]
+              - group [ref=e475]:
+                - generic "操作详情" [ref=e476] [cursor=pointer]
+            - generic [ref=e477]:
+              - generic [ref=e478]:
+                - generic [ref=e479]: "30"
+                - strong [ref=e480]: 点击关于我们链接尝试切换逻辑页面
+                - generic [ref=e481]: 已执行
+                - button "查看截图 ↗" [ref=e482] [cursor=pointer]
+              - group [ref=e483]:
+                - generic "操作详情" [ref=e484] [cursor=pointer]
+            - generic [ref=e485]:
+              - generic [ref=e486]:
+                - generic [ref=e487]: "31"
+                - strong [ref=e488]: 检查关于我们导航切换后的可见页面
+                - generic [ref=e489]: 已执行
+                - button "查看截图 ↗" [ref=e490] [cursor=pointer]
+              - group [ref=e491]:
+                - generic "操作详情" [ref=e492] [cursor=pointer]
+            - generic [ref=e493]:
+              - generic [ref=e494]:
+                - generic [ref=e495]: "32"
+                - strong [ref=e496]: 返回前一逻辑视图检查任务状态接续
+                - generic [ref=e497]: 已执行
+                - button "查看截图 ↗" [ref=e498] [cursor=pointer]
+              - group [ref=e499]:
+                - generic "操作详情" [ref=e500] [cursor=pointer]
+      - generic [ref=e501]:
+        - generic [ref=e502]:
+          - generic [ref=e503]:
+            - generic [ref=e504]: 页面预览 桌面 · 900 px
+            - generic [ref=e506]:
+              - button "页面" [ref=e507] [cursor=pointer]
+              - button "操作截图" [ref=e508] [cursor=pointer]
+              - button "▧ 画框标注" [ref=e509] [cursor=pointer]
+              - combobox "预览宽度" [ref=e510] [cursor=pointer]:
+                - option "桌面 900" [selected]
+                - option "移动端 390"
+          - status [ref=e511]: "当前问题 #01 · 加号操作没有更新购买数量 · 已展示操作证据，尚无精确框选"
+          - generic [ref=e513]:
+            - paragraph [ref=e514]: 问题证据 · 第2步操作截图
+            - img "模型真实操作后的页面截图" [ref=e515]
+            - paragraph [ref=e516]: 独立浏览器运行截图 · 与左侧原始页面预览分别展示
+          - generic [ref=e517]:
+            - generic [ref=e518]: 点击问题卡片，自动定位对应元素
+            - generic [ref=e519]: 证据驱动评审
+        - generic [ref=e520]:
+          - generic [ref=e521]:
+            - strong [ref=e522]:
+              - text: 评审发现
+              - generic "当前筛选 7 条；本次全部 7 条" [ref=e523]: "7"
+            - generic [ref=e524]:
+              - combobox "筛选问题" [ref=e525] [cursor=pointer]:
+                - option "全部 Critic" [selected]
+                - option "交互"
+                - option "非交互"
+              - combobox "筛选二级维度" [ref=e526] [cursor=pointer]:
+                - option "全部二级维度" [selected]
+                - option "D1 内容功能需求"
+                - option "D2 元素语义"
+                - option "D3 元素样式"
+                - option "D4 页面布局"
+                - option "D5 配色风格"
+                - option "D6 操作前线索"
+                - option "D7 操作中执行"
+                - option "D8 操作后反馈"
+                - option "D9 跨页面接续"
+                - option "D10 动画效果"
+          - generic [ref=e527]:
+            - generic [ref=e528]: 全部 Critic（不分交互／非交互）：当前显示 7 条 / 全部 7 条
+            - button "显示全部 Critic" [ref=e529] [cursor=pointer]
+          - generic [ref=e530]:
+            - button "加号操作没有更新购买数量" [ref=e531] [cursor=pointer]:
+              - generic [ref=e532]:
+                - generic [ref=e533]: 待复核
+                - generic [ref=e534]: "#01"
+                - generic [ref=e535]:
+                  - generic [ref=e536]: 非交互
+                  - text: D1 内容功能需求
+              - generic [ref=e537]: 严重 · 阻碍完成任务
+              - generic [ref=e538]: 模型初稿
+              - heading "加号操作没有更新购买数量" [level=3] [ref=e539]
+              - generic [ref=e540]:
+                - text: 本条 Critic 评分：2 分
+                - paragraph [ref=e541]: 数量控制对应购买流程的必要功能；点击后仍显示1，说明该功能未体现预期结果，且可能导致用户按错误数量继续购买。
+              - paragraph [ref=e542]: 本条严重度理由：购买数量是购买操作的核心参数；操作不能改变数量会阻碍按目标数量完成购买。
+              - group [ref=e543]:
+                - generic "查看模型原始评论" [ref=e544]
+              - button "复核本条评分、严重度与评论" [ref=e545]
+              - generic [ref=e546]: 看到了什么
+              - paragraph [ref=e547]: runtime-7记录点击数量加号，runtime-8的后续截图仍显示数量1；sequence-2的连续帧也保持数量1。
+              - generic [ref=e548]: 可能有什么影响
+              - paragraph [ref=e549]: 用户无法将购买数量调整到预期值，也无法确认所选数量。
+              - generic [ref=e550]: 建议怎么改
+              - paragraph [ref=e551]: 确保加号操作更新数量状态，并使显示值与加入购物袋时采用的数量一致。
+              - group [ref=e552]:
+                - generic "技术依据（可选）" [ref=e553]
+              - button "✓ 标记已处理" [ref=e554]
+            - button "加入购物袋后的商品状态未能确认" [ref=e555] [cursor=pointer]:
+              - generic [ref=e556]:
+                - generic [ref=e557]: 待复核
+                - generic [ref=e558]: "#02"
+                - generic [ref=e559]:
+                  - generic [ref=e560]: 非交互
+                  - text: D1 内容功能需求
+              - generic [ref=e561]: 严重 · 阻碍完成任务
+              - generic [ref=e562]: 模型初稿
+              - heading "加入购物袋后的商品状态未能确认" [level=3] [ref=e563]
+              - paragraph [ref=e564]: runtime-9记录点击加入购物袋，runtime-10的后续截图仍显示购物袋计数0，且没有可确认的加入结果。
+            - button "数量加号操作后数值保持不变" [ref=e565] [cursor=pointer]:
+              - generic [ref=e566]:
+                - generic [ref=e567]: 待复核
+                - generic [ref=e568]: "#03"
+                - generic [ref=e569]:
+                  - generic [ref=e570]: 交互
+                  - text: D7 操作中执行
+              - generic [ref=e571]: 严重 · 阻碍完成任务
+              - generic [ref=e572]: 模型初稿
+              - heading "数量加号操作后数值保持不变" [level=3] [ref=e573]
+              - paragraph [ref=e574]: runtime-2的sequence-2从114ms到1568ms均显示数量1；runtime-7点击加号后，runtime-8仍显示数量1。
+            - button "加入购物袋后没有可确认的购物袋变化" [ref=e575] [cursor=pointer]:
+              - generic [ref=e576]:
+                - generic [ref=e577]: 待复核
+                - generic [ref=e578]: "#04"
+                - generic [ref=e579]:
+                  - generic [ref=e580]: 交互
+                  - text: D7 操作中执行
+              - generic [ref=e581]: 严重 · 阻碍完成任务
+              - generic [ref=e582]: 模型初稿
+              - heading "加入购物袋后没有可确认的购物袋变化" [level=3] [ref=e583]
+              - paragraph [ref=e584]: runtime-9记录点击加入购物袋，runtime-10截图仍显示购物袋计数0。
+            - button "空邮箱提交后缺少可读校验反馈" [ref=e585] [cursor=pointer]:
+              - generic [ref=e586]:
+                - generic [ref=e587]: 待复核
+                - generic [ref=e588]: "#05"
+                - generic [ref=e589]:
+                  - generic [ref=e590]: 交互
+                  - text: D8 操作后反馈
+              - generic [ref=e591]: 中等 · 增加理解或操作成本
+              - generic [ref=e592]: 模型初稿
+              - heading "空邮箱提交后缺少可读校验反馈" [level=3] [ref=e593]
+              - paragraph [ref=e594]: runtime-15点击邮箱字段，runtime-16按Enter提交空值，runtime-17记录提交后的页面；记录未显示可读错误文案或弹窗。
+            - button "订阅提交后没有可确认的成功或失败反馈" [ref=e595] [cursor=pointer]:
+              - generic [ref=e596]:
+                - generic [ref=e597]: 待复核
+                - generic [ref=e598]: "#06"
+                - generic [ref=e599]:
+                  - generic [ref=e600]: 交互
+                  - text: D8 操作后反馈
+              - generic [ref=e601]: 中等 · 增加理解或操作成本
+              - generic [ref=e602]: 模型初稿
+              - heading "订阅提交后没有可确认的成功或失败反馈" [level=3] [ref=e603]
+              - paragraph [ref=e604]: runtime-24记录输入测试标记，runtime-26记录点击订阅，runtime-27显示字段仍保留该值且没有可确认的结果说明。
+            - button "导航操作没有切换到对应内容视图" [ref=e605] [cursor=pointer]:
+              - generic [ref=e606]:
+                - generic [ref=e607]: 待复核
+                - generic [ref=e608]: "#07"
+                - generic [ref=e609]:
+                  - generic [ref=e610]: 交互
+                  - text: D9 跨页面接续
+              - generic [ref=e611]: 严重 · 阻碍完成任务
+              - generic [ref=e612]: 模型初稿
+              - heading "导航操作没有切换到对应内容视图" [level=3] [ref=e613]
+              - paragraph [ref=e614]: runtime-11至runtime-14记录购物袋和关于我们点击后仍为商品页；runtime-18至runtime-21记录配送与退换点击后只有同页井号地址，随后每日器物操作…
+      - group [ref=e615]:
+        - generic "按 D1–D10 维度查看发现 展开维度概览" [ref=e616] [cursor=pointer]:
+          - text: 按 D1–D10 维度查看发现
+          - generic [ref=e617]: 展开维度概览
+    - generic [ref=e618]:
+      - generic [ref=e619]: CRITIC DEMO / 非交互 D1–D5 · 交互 D6–D10
+      - generic [ref=e620]: 刷新或切换输入前，请导出评审记录
+    - paragraph [ref=e621]: 规则发现、模型初稿和人工标注均需复核。未提供操作证据的交互维度保持待评估，未发现问题不代表完整任务已通过验证。
+  - status [ref=e622]: 模型初稿已载入；请复核评分、评论和严重度

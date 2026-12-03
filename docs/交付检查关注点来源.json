@@ -1,0 +1,9 @@
+{
+  "methodVersion": "delivery-visual-20261116-v1",
+  "source": "ui-annotations-ui_samples_1112_20-2026-11-16.json",
+  "sourceSha256": "d12d5051a101147ba32999260d194feaf636fc8a8e3c37dd92249837cac77da2",
+  "humanCritics": 92,
+  "themesOnlyProvidedToModel": true,
+  "currentCaseHumanScoresOrCriticsProvided": false,
+  "purpose": "开发对照，不作为独立盲测或泛化能力证明"
+}

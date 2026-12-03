@@ -1,0 +1,807 @@
+{
+  "source": "ui-annotations-ui_samples_1112_20-2026-11-16.json",
+  "sourceSha256": "d12d5051a101147ba32999260d194feaf636fc8a8e3c37dd92249837cac77da2",
+  "rubricVersion": "20261022-l2-image-transcription",
+  "annotatorBackground": "本导出文件未注明打标者背景",
+  "comparisonNote": "人工原文和原始维度标签原样保留；模型使用最新详细标准与交付视觉复查。通用关注点由这批人工Critic归纳，因此本页面为开发对照，不作为独立盲测或泛化能力证明。同维度不等于同一问题，跨维度也可能讨论同一现象。",
+  "cases": [
+    {
+      "key": "human-course",
+      "id": "M4_S1-D1_gpt-6.1-sol",
+      "name": "大学选课 · 交付对照",
+      "title": "大学选课",
+      "file": "M4_S1-D1_gpt-6.1-sol.html",
+      "reason": "搜索筛选、课程卡片、详情和选课清单",
+      "originalPath": "/Users/muj666/Documents/AI-UI/reports/交付视觉检查改进_20261116/原始材料/打标11.11/ui/M4/S1-D1/gpt-6.1-sol.html",
+      "sha256": "0d0bd9723d2e4e1f4e449873e47104fb1fd1194d001c96e05a499009e3b815a7",
+      "normalizedSha256": "e0ea9e4e015126dde5ef252dfc1188ec041293c983fc4f64aa9e5dba0238c0de",
+      "requirement": "# 大学选课\r\n\r\n## 背景\r\n学生需要为本学期选课,但不清楚有哪些课程、哪些课程适合自己。\r\n\r\n## 目标\r\n让学生从可选课程中找到想选的那些课。\r\n\r\n## 功能\r\n1. 按课程名称或教师姓名搜索课程,搜索词至少2个字才生效,课程名和教师名中与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式:推荐、评分最高、余量最多\r\n4. 按课程类型筛选:必修、选修、通识,可多选\r\n5. 按开课时间筛选:周几、上午/下午/晚上,可多选\r\n6. 按学分筛选:1学分、2学分、3学分、4学分及以上\r\n7. 一键清空全部筛选\r\n8. 查看某门课程的详细信息\r\n9. 将课程加入选课清单\r\n\r\n## 内容\r\n1. 当前学期、已选学分、选课清单中的课程数量\r\n2. 当前结果中的课程数量\r\n3. 每门课程:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型\r\n4. 课程详细信息:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型、课程简介、教学大纲、考核方式、评分分布(5星到1星各占多少)、学生评价\r\n5. 选课清单中的课程:课程名称、授课教师、学分、上课时间\r\n\r\n## 用户任务\r\n### 任务:搜索筛选课程并加入选课清单\r\n学生想找一门周三下午的通识选修课。他先输入感兴趣的关键词搜索,然后设置开课时间为周三下午、课程类型为通识和选修,接着切换排序方式为评分最高来对比不同排序下的结果,再从筛选后的列表里选中一门课程查看它的详细信息、教学大纲和学生评价,最后将这门课加入选课清单。\r\n\r\n- D6·简单：搜索输入框、筛选选项、排序切换按钮、课程查看入口、加入清单按钮的可见性与可用状态\r\n- D7·简单：搜索生效规则（至少2个字）、筛选多选规则、排序切换规则、加入清单规则\r\n- D8·简单：搜索后突出显示效果、筛选后列表更新、排序后列表重排、加入清单后的反馈\r\n- D9·简单：从课程列表查看详情时，课程信息的完整传递",
+      "task": "### 任务:搜索筛选课程并加入选课清单\r\n学生想找一门周三下午的通识选修课。他先输入感兴趣的关键词搜索,然后设置开课时间为周三下午、课程类型为通识和选修,接着切换排序方式为评分最高来对比不同排序下的结果,再从筛选后的列表里选中一门课程查看它的详细信息、教学大纲和学生评价,最后将这门课加入选课清单。\r\n\r\n- D6·简单：搜索输入框、筛选选项、排序切换按钮、课程查看入口、加入清单按钮的可见性与可用状态\r\n- D7·简单：搜索生效规则（至少2个字）、筛选多选规则、排序切换规则、加入清单规则\r\n- D8·简单：搜索后突出显示效果、筛选后列表更新、排序后列表重排、加入清单后的反馈\r\n- D9·简单：从课程列表查看详情时，课程信息的完整传递\n检查桌面与手机当前表现，操作反馈与真实连续帧；不删除原有数据。",
+      "annotationStatus": "available",
+      "humanScores": [
+        {
+          "dimension": "n_l2_1",
+          "code": "N-L2-1",
+          "label": "内容与需求一致性",
+          "taxonomy": "non_interactive",
+          "score": 4,
+          "dimensionId": "D1"
+        },
+        {
+          "dimension": "n_l2_2",
+          "code": "N-L2-2",
+          "label": "元素语义准确性",
+          "taxonomy": "non_interactive",
+          "score": 4,
+          "dimensionId": "D2"
+        },
+        {
+          "dimension": "n_l2_3",
+          "code": "N-L2-3",
+          "label": "元素样式适宜性",
+          "taxonomy": "non_interactive",
+          "score": 4,
+          "dimensionId": "D3"
+        },
+        {
+          "dimension": "n_l2_4_20261022",
+          "code": "N-L2-4",
+          "label": "信息层级与布局组织",
+          "taxonomy": "non_interactive",
+          "score": 3,
+          "dimensionId": "D4"
+        },
+        {
+          "dimension": "n_l2_5_20261022",
+          "code": "N-L2-5",
+          "label": "配色表现与风格契合",
+          "taxonomy": "non_interactive",
+          "score": 4,
+          "dimensionId": "D5"
+        },
+        {
+          "dimension": "i_l2_1",
+          "code": "I-L2-1",
+          "label": "交互线索与状态清晰性",
+          "taxonomy": "interactive",
+          "score": 3,
+          "dimensionId": "D6"
+        },
+        {
+          "dimension": "i_l2_2",
+          "code": "I-L2-2",
+          "label": "操作设计与执行有效性",
+          "taxonomy": "interactive",
+          "score": 4,
+          "dimensionId": "D7"
+        },
+        {
+          "dimension": "i_l2_3",
+          "code": "I-L2-3",
+          "label": "操作结果反馈明确性",
+          "taxonomy": "interactive",
+          "score": 4,
+          "dimensionId": "D8"
+        },
+        {
+          "dimension": "i_l2_4",
+          "code": "I-L2-4",
+          "label": "跨页面任务完成性",
+          "taxonomy": "interactive",
+          "score": 4,
+          "dimensionId": "D9"
+        },
+        {
+          "dimension": "i_l2_5",
+          "code": "I-L2-5",
+          "label": "动效表现适宜性",
+          "taxonomy": "interactive",
+          "score": 4,
+          "dimensionId": "D10"
+        }
+      ],
+      "humanCritics": [
+        {
+          "sourceDimension": "n_l2_4_20261022",
+          "sourceCode": "N-L2-4",
+          "sourceLabel": "信息层级与布局组织",
+          "sourceScore": 3,
+          "severity": "minor",
+          "element": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > span:nth-of-type(1)",
+            "html": "<span class=\"search-icon\">⌕</span>",
+            "truncated": false
+          },
+          "text": "具体观察：搜索图标很小\n\n对任务的影响：不美观\n\n改善建议：放大放大镜图标",
+          "dimensionId": "D4",
+          "annotationId": "annotation-2026-11-16T05:57:40.307Z-5b6d3653-2236-4b27-99b6-aaa9c07d6d14"
+        },
+        {
+          "sourceDimension": "n_l2_4_20261022",
+          "sourceCode": "N-L2-4",
+          "sourceLabel": "信息层级与布局组织",
+          "sourceScore": 3,
+          "severity": "minor",
+          "element": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
+            "html": "<select class=\"sort-select\" id=\"sortSelect\"><option value=\"recommended\">推荐</option><option value=\"rating\">评分最高</option><option value=\"seats\">余量最多</option></select>",
+            "truncated": false
+          },
+          "text": "具体观察：下拉肩头太靠右\n\n对任务的影响：不美观\n\n改善建议：箭头图标右边留安全边距10px",
+          "dimensionId": "D4",
+          "annotationId": "annotation-2026-11-16T05:58:16.065Z-d2e78a32-4a4f-44f1-9d1b-33d326ea2f2f"
+        },
+        {
+          "sourceDimension": "n_l2_4_20261022",
+          "sourceCode": "N-L2-4",
+          "sourceLabel": "信息层级与布局组织",
+          "sourceScore": 3,
+          "severity": "moderate",
+          "element": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1)",
+            "html": "<div class=\"stat-label\">选课清单</div>",
+            "truncated": false
+          },
+          "text": "具体观察：已加入清单位子在筛选这个大板块一起\n\n对任务的影响：找不到入口\n\n改善建议：移动端已加入清单入口放在在标题右边；网页端入口放在选课清单信息展示块右边",
+          "dimensionId": "D4",
+          "annotationId": "annotation-2026-11-16T06:01:23.434Z-f4848079-4833-4070-bf66-c4b32316babc"
+        },
+        {
+          "sourceDimension": "n_l2_4_20261022",
+          "sourceCode": "N-L2-4",
+          "sourceLabel": "信息层级与布局组织",
+          "sourceScore": 3,
+          "severity": "minor",
+          "element": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+            "html": "<label class=\"searchbox\"><span class=\"search-icon\">⌕</span><input id=\"searchInput\" type=\"search\" placeholder=\"搜索课程名称或教师姓名，至少输入2个字\" autocomplete=\"off\"><button class=\"clear-search\" id=\"clearSearch\" title=\"清空搜索\" aria-label=\"清空搜索\" style=\"display: none;\">×</button></label>",
+            "truncated": false
+          },
+          "text": "具体观察：移动端搜索框在页面中间\n\n对任务的影响：找不到搜索框\n\n改善建议：搜索和排序方式整体背后加一个白色背景，做成内容块的形式",
+          "dimensionId": "D4",
+          "annotationId": "annotation-2026-11-16T06:03:19.179Z-631eb5ab-b02f-4dae-b43d-c233bbc5aa90"
+        },
+        {
+          "sourceDimension": "i_l2_1",
+          "sourceCode": "I-L2-1",
+          "sourceLabel": "交互线索与状态清晰性",
+          "sourceScore": 3,
+          "severity": "moderate",
+          "element": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+            "html": "<button class=\"add-btn\" id=\"openList\" title=\"查看选课清单\">清单 <span id=\"toolbarCount\">0</span></button>",
+            "truncated": false
+          },
+          "text": "具体观察：清单颜色和位子较弱\n\n对任务的影响：找不到清单入口\n\n改善建议：文字改成深色背景浅色字",
+          "dimensionId": "D6",
+          "annotationId": "annotation-2026-11-16T06:04:14.073Z-c46cd010-0863-44e1-ac15-ce6b8ae600f6"
+        }
+      ],
+      "rawRating": {
+        "id": "annotation-2026-11-16T05:56:28.145Z-8276f98c-e2f7-47eb-9719-7ace18ed14c3",
+        "createdAt": "2026-11-16T05:56:28.145Z",
+        "dataset": "ui_samples_1112_20",
+        "type": "rating",
+        "items": [
+          {
+            "slot": "A",
+            "id": "M4_S1-D1_gpt-6.1-sol",
+            "title": "大学选课",
+            "filename": "M4_S1-D1_gpt-6.1-sol.html",
+            "relativePath": "M4_S1-D1_gpt-6.1-sol.html",
+            "prompt": "# 大学选课\r\n\r\n## 背景\r\n学生需要为本学期选课,但不清楚有哪些课程、哪些课程适合自己。\r\n\r\n## 目标\r\n让学生从可选课程中找到想选的那些课。\r\n\r\n## 功能\r\n1. 按课程名称或教师姓名搜索课程,搜索词至少2个字才生效,课程名和教师名中与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式:推荐、评分最高、余量最多\r\n4. 按课程类型筛选:必修、选修、通识,可多选\r\n5. 按开课时间筛选:周几、上午/下午/晚上,可多选\r\n6. 按学分筛选:1学分、2学分、3学分、4学分及以上\r\n7. 一键清空全部筛选\r\n8. 查看某门课程的详细信息\r\n9. 将课程加入选课清单\r\n\r\n## 内容\r\n1. 当前学期、已选学分、选课清单中的课程数量\r\n2. 当前结果中的课程数量\r\n3. 每门课程:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型\r\n4. 课程详细信息:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型、课程简介、教学大纲、考核方式、评分分布(5星到1星各占多少)、学生评价\r\n5. 选课清单中的课程:课程名称、授课教师、学分、上课时间\r\n\r\n## 用户任务\r\n### 任务:搜索筛选课程并加入选课清单\r\n学生想找一门周三下午的通识选修课。他先输入感兴趣的关键词搜索,然后设置开课时间为周三下午、课程类型为通识和选修,接着切换排序方式为评分最高来对比不同排序下的结果,再从筛选后的列表里选中一门课程查看它的详细信息、教学大纲和学生评价,最后将这门课加入选课清单。\r\n\r\n- D6·简单：搜索输入框、筛选选项、排序切换按钮、课程查看入口、加入清单按钮的可见性与可用状态\r\n- D7·简单：搜索生效规则（至少2个字）、筛选多选规则、排序切换规则、加入清单规则\r\n- D8·简单：搜索后突出显示效果、筛选后列表更新、排序后列表重排、加入清单后的反馈\r\n- D9·简单：从课程列表查看详情时，课程信息的完整传递"
+          }
+        ],
+        "rating": {
+          "rubricVersion": "20261022-l2-image-transcription",
+          "scores": [
+            {
+              "dimension": "n_l2_1",
+              "code": "N-L2-1",
+              "label": "内容与需求一致性",
+              "taxonomy": "non_interactive",
+              "score": 4
+            },
+            {
+              "dimension": "n_l2_2",
+              "code": "N-L2-2",
+              "label": "元素语义准确性",
+              "taxonomy": "non_interactive",
+              "score": 4
+            },
+            {
+              "dimension": "n_l2_3",
+              "code": "N-L2-3",
+              "label": "元素样式适宜性",
+              "taxonomy": "non_interactive",
+              "score": 4
+            },
+            {
+              "dimension": "n_l2_4_20261022",
+              "code": "N-L2-4",
+              "label": "信息层级与布局组织",
+              "taxonomy": "non_interactive",
+              "score": 3
+            },
+            {
+              "dimension": "n_l2_5_20261022",
+              "code": "N-L2-5",
+              "label": "配色表现与风格契合",
+              "taxonomy": "non_interactive",
+              "score": 4
+            },
+            {
+              "dimension": "i_l2_1",
+              "code": "I-L2-1",
+              "label": "交互线索与状态清晰性",
+              "taxonomy": "interactive",
+              "score": 3
+            },
+            {
+              "dimension": "i_l2_2",
+              "code": "I-L2-2",
+              "label": "操作设计与执行有效性",
+              "taxonomy": "interactive",
+              "score": 4
+            },
+            {
+              "dimension": "i_l2_3",
+              "code": "I-L2-3",
+              "label": "操作结果反馈明确性",
+              "taxonomy": "interactive",
+              "score": 4
+            },
+            {
+              "dimension": "i_l2_4",
+              "code": "I-L2-4",
+              "label": "跨页面任务完成性",
+              "taxonomy": "interactive",
+              "score": 4
+            },
+            {
+              "dimension": "i_l2_5",
+              "code": "I-L2-5",
+              "label": "动效表现适宜性",
+              "taxonomy": "interactive",
+              "score": 4
+            }
+          ]
+        }
+      },
+      "rawCritics": [
+        {
+          "id": "annotation-2026-11-16T05:57:40.307Z-5b6d3653-2236-4b27-99b6-aaa9c07d6d14",
+          "createdAt": "2026-11-16T05:57:40.307Z",
+          "dataset": "ui_samples_1112_20",
+          "type": "critic",
+          "items": [
+            {
+              "slot": "A",
+              "id": "M4_S1-D1_gpt-6.1-sol",
+              "title": "大学选课",
+              "filename": "M4_S1-D1_gpt-6.1-sol.html",
+              "relativePath": "M4_S1-D1_gpt-6.1-sol.html",
+              "prompt": "# 大学选课\r\n\r\n## 背景\r\n学生需要为本学期选课,但不清楚有哪些课程、哪些课程适合自己。\r\n\r\n## 目标\r\n让学生从可选课程中找到想选的那些课。\r\n\r\n## 功能\r\n1. 按课程名称或教师姓名搜索课程,搜索词至少2个字才生效,课程名和教师名中与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式:推荐、评分最高、余量最多\r\n4. 按课程类型筛选:必修、选修、通识,可多选\r\n5. 按开课时间筛选:周几、上午/下午/晚上,可多选\r\n6. 按学分筛选:1学分、2学分、3学分、4学分及以上\r\n7. 一键清空全部筛选\r\n8. 查看某门课程的详细信息\r\n9. 将课程加入选课清单\r\n\r\n## 内容\r\n1. 当前学期、已选学分、选课清单中的课程数量\r\n2. 当前结果中的课程数量\r\n3. 每门课程:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型\r\n4. 课程详细信息:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型、课程简介、教学大纲、考核方式、评分分布(5星到1星各占多少)、学生评价\r\n5. 选课清单中的课程:课程名称、授课教师、学分、上课时间\r\n\r\n## 用户任务\r\n### 任务:搜索筛选课程并加入选课清单\r\n学生想找一门周三下午的通识选修课。他先输入感兴趣的关键词搜索,然后设置开课时间为周三下午、课程类型为通识和选修,接着切换排序方式为评分最高来对比不同排序下的结果,再从筛选后的列表里选中一门课程查看它的详细信息、教学大纲和学生评价,最后将这门课加入选课清单。\r\n\r\n- D6·简单：搜索输入框、筛选选项、排序切换按钮、课程查看入口、加入清单按钮的可见性与可用状态\r\n- D7·简单：搜索生效规则（至少2个字）、筛选多选规则、排序切换规则、加入清单规则\r\n- D8·简单：搜索后突出显示效果、筛选后列表更新、排序后列表重排、加入清单后的反馈\r\n- D9·简单：从课程列表查看详情时，课程信息的完整传递"
+            }
+          ],
+          "critic": {
+            "sourceDimension": "n_l2_4_20261022",
+            "sourceCode": "N-L2-4",
+            "sourceLabel": "信息层级与布局组织",
+            "sourceScore": 3,
+            "severity": "minor",
+            "element": {
+              "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1) > span:nth-of-type(1)",
+              "html": "<span class=\"search-icon\">⌕</span>",
+              "truncated": false
+            },
+            "text": "具体观察：搜索图标很小\n\n对任务的影响：不美观\n\n改善建议：放大放大镜图标"
+          }
+        },
+        {
+          "id": "annotation-2026-11-16T05:58:16.065Z-d2e78a32-4a4f-44f1-9d1b-33d326ea2f2f",
+          "createdAt": "2026-11-16T05:58:16.065Z",
+          "dataset": "ui_samples_1112_20",
+          "type": "critic",
+          "items": [
+            {
+              "slot": "A",
+              "id": "M4_S1-D1_gpt-6.1-sol",
+              "title": "大学选课",
+              "filename": "M4_S1-D1_gpt-6.1-sol.html",
+              "relativePath": "M4_S1-D1_gpt-6.1-sol.html",
+              "prompt": "# 大学选课\r\n\r\n## 背景\r\n学生需要为本学期选课,但不清楚有哪些课程、哪些课程适合自己。\r\n\r\n## 目标\r\n让学生从可选课程中找到想选的那些课。\r\n\r\n## 功能\r\n1. 按课程名称或教师姓名搜索课程,搜索词至少2个字才生效,课程名和教师名中与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式:推荐、评分最高、余量最多\r\n4. 按课程类型筛选:必修、选修、通识,可多选\r\n5. 按开课时间筛选:周几、上午/下午/晚上,可多选\r\n6. 按学分筛选:1学分、2学分、3学分、4学分及以上\r\n7. 一键清空全部筛选\r\n8. 查看某门课程的详细信息\r\n9. 将课程加入选课清单\r\n\r\n## 内容\r\n1. 当前学期、已选学分、选课清单中的课程数量\r\n2. 当前结果中的课程数量\r\n3. 每门课程:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型\r\n4. 课程详细信息:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型、课程简介、教学大纲、考核方式、评分分布(5星到1星各占多少)、学生评价\r\n5. 选课清单中的课程:课程名称、授课教师、学分、上课时间\r\n\r\n## 用户任务\r\n### 任务:搜索筛选课程并加入选课清单\r\n学生想找一门周三下午的通识选修课。他先输入感兴趣的关键词搜索,然后设置开课时间为周三下午、课程类型为通识和选修,接着切换排序方式为评分最高来对比不同排序下的结果,再从筛选后的列表里选中一门课程查看它的详细信息、教学大纲和学生评价,最后将这门课加入选课清单。\r\n\r\n- D6·简单：搜索输入框、筛选选项、排序切换按钮、课程查看入口、加入清单按钮的可见性与可用状态\r\n- D7·简单：搜索生效规则（至少2个字）、筛选多选规则、排序切换规则、加入清单规则\r\n- D8·简单：搜索后突出显示效果、筛选后列表更新、排序后列表重排、加入清单后的反馈\r\n- D9·简单：从课程列表查看详情时，课程信息的完整传递"
+            }
+          ],
+          "critic": {
+            "sourceDimension": "n_l2_4_20261022",
+            "sourceCode": "N-L2-4",
+            "sourceLabel": "信息层级与布局组织",
+            "sourceScore": 3,
+            "severity": "minor",
+            "element": {
+              "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > select:nth-of-type(1)",
+              "html": "<select class=\"sort-select\" id=\"sortSelect\"><option value=\"recommended\">推荐</option><option value=\"rating\">评分最高</option><option value=\"seats\">余量最多</option></select>",
+              "truncated": false
+            },
+            "text": "具体观察：下拉肩头太靠右\n\n对任务的影响：不美观\n\n改善建议：箭头图标右边留安全边距10px"
+          }
+        },
+        {
+          "id": "annotation-2026-11-16T06:01:23.434Z-f4848079-4833-4070-bf66-c4b32316babc",
+          "createdAt": "2026-11-16T06:01:23.434Z",
+          "dataset": "ui_samples_1112_20",
+          "type": "critic",
+          "items": [
+            {
+              "slot": "A",
+              "id": "M4_S1-D1_gpt-6.1-sol",
+              "title": "大学选课",
+              "filename": "M4_S1-D1_gpt-6.1-sol.html",
+              "relativePath": "M4_S1-D1_gpt-6.1-sol.html",
+              "prompt": "# 大学选课\r\n\r\n## 背景\r\n学生需要为本学期选课,但不清楚有哪些课程、哪些课程适合自己。\r\n\r\n## 目标\r\n让学生从可选课程中找到想选的那些课。\r\n\r\n## 功能\r\n1. 按课程名称或教师姓名搜索课程,搜索词至少2个字才生效,课程名和教师名中与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式:推荐、评分最高、余量最多\r\n4. 按课程类型筛选:必修、选修、通识,可多选\r\n5. 按开课时间筛选:周几、上午/下午/晚上,可多选\r\n6. 按学分筛选:1学分、2学分、3学分、4学分及以上\r\n7. 一键清空全部筛选\r\n8. 查看某门课程的详细信息\r\n9. 将课程加入选课清单\r\n\r\n## 内容\r\n1. 当前学期、已选学分、选课清单中的课程数量\r\n2. 当前结果中的课程数量\r\n3. 每门课程:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型\r\n4. 课程详细信息:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型、课程简介、教学大纲、考核方式、评分分布(5星到1星各占多少)、学生评价\r\n5. 选课清单中的课程:课程名称、授课教师、学分、上课时间\r\n\r\n## 用户任务\r\n### 任务:搜索筛选课程并加入选课清单\r\n学生想找一门周三下午的通识选修课。他先输入感兴趣的关键词搜索,然后设置开课时间为周三下午、课程类型为通识和选修,接着切换排序方式为评分最高来对比不同排序下的结果,再从筛选后的列表里选中一门课程查看它的详细信息、教学大纲和学生评价,最后将这门课加入选课清单。\r\n\r\n- D6·简单：搜索输入框、筛选选项、排序切换按钮、课程查看入口、加入清单按钮的可见性与可用状态\r\n- D7·简单：搜索生效规则（至少2个字）、筛选多选规则、排序切换规则、加入清单规则\r\n- D8·简单：搜索后突出显示效果、筛选后列表更新、排序后列表重排、加入清单后的反馈\r\n- D9·简单：从课程列表查看详情时，课程信息的完整传递"
+            }
+          ],
+          "critic": {
+            "sourceDimension": "n_l2_4_20261022",
+            "sourceCode": "N-L2-4",
+            "sourceLabel": "信息层级与布局组织",
+            "sourceScore": 3,
+            "severity": "moderate",
+            "element": {
+              "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1)",
+              "html": "<div class=\"stat-label\">选课清单</div>",
+              "truncated": false
+            },
+            "text": "具体观察：已加入清单位子在筛选这个大板块一起\n\n对任务的影响：找不到入口\n\n改善建议：移动端已加入清单入口放在在标题右边；网页端入口放在选课清单信息展示块右边"
+          }
+        },
+        {
+          "id": "annotation-2026-11-16T06:03:19.179Z-631eb5ab-b02f-4dae-b43d-c233bbc5aa90",
+          "createdAt": "2026-11-16T06:03:19.179Z",
+          "dataset": "ui_samples_1112_20",
+          "type": "critic",
+          "items": [
+            {
+              "slot": "A",
+              "id": "M4_S1-D1_gpt-6.1-sol",
+              "title": "大学选课",
+              "filename": "M4_S1-D1_gpt-6.1-sol.html",
+              "relativePath": "M4_S1-D1_gpt-6.1-sol.html",
+              "prompt": "# 大学选课\r\n\r\n## 背景\r\n学生需要为本学期选课,但不清楚有哪些课程、哪些课程适合自己。\r\n\r\n## 目标\r\n让学生从可选课程中找到想选的那些课。\r\n\r\n## 功能\r\n1. 按课程名称或教师姓名搜索课程,搜索词至少2个字才生效,课程名和教师名中与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式:推荐、评分最高、余量最多\r\n4. 按课程类型筛选:必修、选修、通识,可多选\r\n5. 按开课时间筛选:周几、上午/下午/晚上,可多选\r\n6. 按学分筛选:1学分、2学分、3学分、4学分及以上\r\n7. 一键清空全部筛选\r\n8. 查看某门课程的详细信息\r\n9. 将课程加入选课清单\r\n\r\n## 内容\r\n1. 当前学期、已选学分、选课清单中的课程数量\r\n2. 当前结果中的课程数量\r\n3. 每门课程:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型\r\n4. 课程详细信息:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型、课程简介、教学大纲、考核方式、评分分布(5星到1星各占多少)、学生评价\r\n5. 选课清单中的课程:课程名称、授课教师、学分、上课时间\r\n\r\n## 用户任务\r\n### 任务:搜索筛选课程并加入选课清单\r\n学生想找一门周三下午的通识选修课。他先输入感兴趣的关键词搜索,然后设置开课时间为周三下午、课程类型为通识和选修,接着切换排序方式为评分最高来对比不同排序下的结果,再从筛选后的列表里选中一门课程查看它的详细信息、教学大纲和学生评价,最后将这门课加入选课清单。\r\n\r\n- D6·简单：搜索输入框、筛选选项、排序切换按钮、课程查看入口、加入清单按钮的可见性与可用状态\r\n- D7·简单：搜索生效规则（至少2个字）、筛选多选规则、排序切换规则、加入清单规则\r\n- D8·简单：搜索后突出显示效果、筛选后列表更新、排序后列表重排、加入清单后的反馈\r\n- D9·简单：从课程列表查看详情时，课程信息的完整传递"
+            }
+          ],
+          "critic": {
+            "sourceDimension": "n_l2_4_20261022",
+            "sourceCode": "N-L2-4",
+            "sourceLabel": "信息层级与布局组织",
+            "sourceScore": 3,
+            "severity": "minor",
+            "element": {
+              "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > label:nth-of-type(1)",
+              "html": "<label class=\"searchbox\"><span class=\"search-icon\">⌕</span><input id=\"searchInput\" type=\"search\" placeholder=\"搜索课程名称或教师姓名，至少输入2个字\" autocomplete=\"off\"><button class=\"clear-search\" id=\"clearSearch\" title=\"清空搜索\" aria-label=\"清空搜索\" style=\"display: none;\">×</button></label>",
+              "truncated": false
+            },
+            "text": "具体观察：移动端搜索框在页面中间\n\n对任务的影响：找不到搜索框\n\n改善建议：搜索和排序方式整体背后加一个白色背景，做成内容块的形式"
+          }
+        },
+        {
+          "id": "annotation-2026-11-16T06:04:14.073Z-c46cd010-0863-44e1-ac15-ce6b8ae600f6",
+          "createdAt": "2026-11-16T06:04:14.073Z",
+          "dataset": "ui_samples_1112_20",
+          "type": "critic",
+          "items": [
+            {
+              "slot": "A",
+              "id": "M4_S1-D1_gpt-6.1-sol",
+              "title": "大学选课",
+              "filename": "M4_S1-D1_gpt-6.1-sol.html",
+              "relativePath": "M4_S1-D1_gpt-6.1-sol.html",
+              "prompt": "# 大学选课\r\n\r\n## 背景\r\n学生需要为本学期选课,但不清楚有哪些课程、哪些课程适合自己。\r\n\r\n## 目标\r\n让学生从可选课程中找到想选的那些课。\r\n\r\n## 功能\r\n1. 按课程名称或教师姓名搜索课程,搜索词至少2个字才生效,课程名和教师名中与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式:推荐、评分最高、余量最多\r\n4. 按课程类型筛选:必修、选修、通识,可多选\r\n5. 按开课时间筛选:周几、上午/下午/晚上,可多选\r\n6. 按学分筛选:1学分、2学分、3学分、4学分及以上\r\n7. 一键清空全部筛选\r\n8. 查看某门课程的详细信息\r\n9. 将课程加入选课清单\r\n\r\n## 内容\r\n1. 当前学期、已选学分、选课清单中的课程数量\r\n2. 当前结果中的课程数量\r\n3. 每门课程:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型\r\n4. 课程详细信息:课程名称、授课教师、学分、上课时间、上课地点、选课余量、评分、课程类型、课程简介、教学大纲、考核方式、评分分布(5星到1星各占多少)、学生评价\r\n5. 选课清单中的课程:课程名称、授课教师、学分、上课时间\r\n\r\n## 用户任务\r\n### 任务:搜索筛选课程并加入选课清单\r\n学生想找一门周三下午的通识选修课。他先输入感兴趣的关键词搜索,然后设置开课时间为周三下午、课程类型为通识和选修,接着切换排序方式为评分最高来对比不同排序下的结果,再从筛选后的列表里选中一门课程查看它的详细信息、教学大纲和学生评价,最后将这门课加入选课清单。\r\n\r\n- D6·简单：搜索输入框、筛选选项、排序切换按钮、课程查看入口、加入清单按钮的可见性与可用状态\r\n- D7·简单：搜索生效规则（至少2个字）、筛选多选规则、排序切换规则、加入清单规则\r\n- D8·简单：搜索后突出显示效果、筛选后列表更新、排序后列表重排、加入清单后的反馈\r\n- D9·简单：从课程列表查看详情时，课程信息的完整传递"
+            }
+          ],
+          "critic": {
+            "sourceDimension": "i_l2_1",
+            "sourceCode": "I-L2-1",
+            "sourceLabel": "交互线索与状态清晰性",
+            "sourceScore": 3,
+            "severity": "moderate",
+            "element": {
+              "selector": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "html": "<button class=\"add-btn\" id=\"openList\" title=\"查看选课清单\">清单 <span id=\"toolbarCount\">0</span></button>",
+              "truncated": false
+            },
+            "text": "具体观察：清单颜色和位子较弱\n\n对任务的影响：找不到清单入口\n\n改善建议：文字改成深色背景浅色字"
+          }
+        }
+      ],
+      "alignmentRunId": "9c418bc7aead47f0b77823d7d815ee01",
+      "alignmentNotes": [
+        {
+          "humanAnnotationId": "annotation-2026-11-16T05:57:40.307Z-5b6d3653-2236-4b27-99b6-aaa9c07d6d14",
+          "modelIssueIds": [],
+          "relation": "未找到明确对应",
+          "note": "本轮未找到同一对象、同一现象的明确对应模型条目，保留为待核对遗漏。"
+        },
+        {
+          "humanAnnotationId": "annotation-2026-11-16T05:58:16.065Z-d2e78a32-4a4f-44f1-9d1b-33d326ea2f2f",
+          "modelIssueIds": [],
+          "relation": "未找到明确对应",
+          "note": "本轮未找到同一对象、同一现象的明确对应模型条目，保留为待核对遗漏。"
+        },
+        {
+          "humanAnnotationId": "annotation-2026-11-16T06:01:23.434Z-f4848079-4833-4070-bf66-c4b32316babc",
+          "modelIssueIds": [],
+          "relation": "未找到明确对应",
+          "note": "本轮未找到同一对象、同一现象的明确对应模型条目，保留为待核对遗漏。"
+        },
+        {
+          "humanAnnotationId": "annotation-2026-11-16T06:03:19.179Z-631eb5ab-b02f-4dae-b43d-c233bbc5aa90",
+          "modelIssueIds": [
+            "issue-2"
+          ],
+          "relation": "候选相关，待人工确认",
+          "note": "与手机筛选区位于搜索前、搜索入口偏后的发现部分相关；具体建议和范围不同。"
+        },
+        {
+          "humanAnnotationId": "annotation-2026-11-16T06:04:14.073Z-c46cd010-0863-44e1-ac15-ce6b8ae600f6",
+          "modelIssueIds": [],
+          "relation": "未找到明确对应",
+          "note": "本轮未找到同一对象、同一现象的明确对应模型条目，保留为待核对遗漏。"
+        }
+      ],
+      "latestRunId": "9c418bc7aead47f0b77823d7d815ee01"
+    },
+    {
+      "key": "human-takeout",
+      "id": "M1_S1-D1_claude-opus-5.5",
+      "name": "附近外卖 · 交付对照",
+      "title": "附近外卖",
+      "file": "M1_S1-D1_claude-opus-5.5.html",
+      "reason": "商家卡片、筛选、详情和收藏状态",
+      "originalPath": "/Users/muj666/Documents/AI-UI/reports/交付视觉检查改进_20261116/原始材料/打标11.11/ui/M1/S1-D1/claude-opus-5.5.html",
+      "sha256": "106c324aa7041f835dd32d67b1af295891acc0ec9271fcb5d6490cf200f737f5",
+      "normalizedSha256": "9b0bd2f8ccb25611615f5ddcab6dba5a711684b58a866934cb7e9ac81de92ff6",
+      "requirement": "## 背景\r\n用户想点外卖，但不清楚附近有哪些餐馆、哪家合适。\r\n\r\n## 目标\r\n让用户从附近餐馆中找到想点的那家店。\r\n\r\n## 功能\r\n1. 按店名搜索餐馆，搜索词至少 2 个字才生效，店名里与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式：综合、距离最近、评分最高\r\n4. 按菜系筛选，可多选\r\n5. 按配送距离筛选：1km、3km、5km、不限\r\n6. 一键清空全部筛选\r\n7. 收藏餐馆\r\n8. 查看收藏列表\r\n9. 从收藏列表移除餐馆\r\n10. 查看某家餐馆的详细信息\r\n11. 在餐馆详细信息里按分类查看菜单\r\n\r\n## 内容\r\n1. 当前定位地址\r\n2. 当前结果中的餐馆数量\r\n3. 每家餐馆：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系、收藏状态\r\n4. 收藏列表中的餐馆数量\r\n5. 收藏列表中每家餐馆的信息：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系\r\n6. 餐馆详细信息：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系、按分类排列的菜单（菜名、价格）、评分分布（5 星到 1 星各占多少）、商家公告\r\n\r\n## 用户任务\r\n### 任务：搜索并收藏餐馆，再查看收藏\r\n用户想找一家川菜馆点外卖，先输入店名关键词搜索，再选择川菜筛选条件缩小范围，中途切换几次排序方式对比一下；从结果中挑一家店收藏起来方便之后下单；然后打开收藏列表，从列表里找到刚才收藏的这家店，进入查看它的详细信息和完整菜单。\r\n\r\n- D6·简单：搜索框入口、川菜筛选入口、排序切换入口、收藏操作入口、收藏列表入口、餐馆详情入口\r\n- D7·简单：搜索词生效规则、筛选多选规则、排序切换规则、收藏操作规则\r\n- D8·简单：搜索结果反馈、筛选结果反馈、排序结果反馈、收藏操作反馈\r\n- D9·简单：从主列表进入收藏列表、从收藏列表进入餐馆详情",
+      "task": "### 任务：搜索并收藏餐馆，再查看收藏\r\n用户想找一家川菜馆点外卖，先输入店名关键词搜索，再选择川菜筛选条件缩小范围，中途切换几次排序方式对比一下；从结果中挑一家店收藏起来方便之后下单；然后打开收藏列表，从列表里找到刚才收藏的这家店，进入查看它的详细信息和完整菜单。\r\n\r\n- D6·简单：搜索框入口、川菜筛选入口、排序切换入口、收藏操作入口、收藏列表入口、餐馆详情入口\r\n- D7·简单：搜索词生效规则、筛选多选规则、排序切换规则、收藏操作规则\r\n- D8·简单：搜索结果反馈、筛选结果反馈、排序结果反馈、收藏操作反馈\r\n- D9·简单：从主列表进入收藏列表、从收藏列表进入餐馆详情\n检查桌面与手机当前表现，操作反馈与真实连续帧；不删除原有数据。",
+      "annotationStatus": "available",
+      "humanScores": [
+        {
+          "dimension": "n_l2_1",
+          "code": "N-L2-1",
+          "label": "内容与需求一致性",
+          "taxonomy": "non_interactive",
+          "score": 4,
+          "dimensionId": "D1"
+        },
+        {
+          "dimension": "n_l2_2",
+          "code": "N-L2-2",
+          "label": "元素语义准确性",
+          "taxonomy": "non_interactive",
+          "score": 4,
+          "dimensionId": "D2"
+        },
+        {
+          "dimension": "n_l2_3",
+          "code": "N-L2-3",
+          "label": "元素样式适宜性",
+          "taxonomy": "non_interactive",
+          "score": 4,
+          "dimensionId": "D3"
+        },
+        {
+          "dimension": "n_l2_4_20261022",
+          "code": "N-L2-4",
+          "label": "信息层级与布局组织",
+          "taxonomy": "non_interactive",
+          "score": 3,
+          "dimensionId": "D4"
+        },
+        {
+          "dimension": "n_l2_5_20261022",
+          "code": "N-L2-5",
+          "label": "配色表现与风格契合",
+          "taxonomy": "non_interactive",
+          "score": 4,
+          "dimensionId": "D5"
+        },
+        {
+          "dimension": "i_l2_1",
+          "code": "I-L2-1",
+          "label": "交互线索与状态清晰性",
+          "taxonomy": "interactive",
+          "score": 4,
+          "dimensionId": "D6"
+        },
+        {
+          "dimension": "i_l2_2",
+          "code": "I-L2-2",
+          "label": "操作设计与执行有效性",
+          "taxonomy": "interactive",
+          "score": 4,
+          "dimensionId": "D7"
+        },
+        {
+          "dimension": "i_l2_3",
+          "code": "I-L2-3",
+          "label": "操作结果反馈明确性",
+          "taxonomy": "interactive",
+          "score": 3,
+          "dimensionId": "D8"
+        },
+        {
+          "dimension": "i_l2_4",
+          "code": "I-L2-4",
+          "label": "跨页面任务完成性",
+          "taxonomy": "interactive",
+          "score": 4,
+          "dimensionId": "D9"
+        },
+        {
+          "dimension": "i_l2_5",
+          "code": "I-L2-5",
+          "label": "动效表现适宜性",
+          "taxonomy": "interactive",
+          "score": 3,
+          "dimensionId": "D10"
+        }
+      ],
+      "humanCritics": [
+        {
+          "sourceDimension": "n_l2_4_20261022",
+          "sourceCode": "N-L2-4",
+          "sourceLabel": "信息层级与布局组织",
+          "sourceScore": 3,
+          "severity": "moderate",
+          "element": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3)",
+            "html": "<div class=\"filter-row\">\n                    <div class=\"filter-label\">配送距离</div>\n                    <div class=\"filter-options\">\n                        <button class=\"filter-btn\" data-distance=\"1\">1km</button>\n                        <button class=\"filter-btn\" data-distance=\"3\">3km</button>\n                        <button class=\"filter-btn\" data-distance=\"5\">5km</button>\n                        <button class=\"filter-btn\" data-distance=\"unlimited\">不限</button>\n                    </div>\n                    <button class=\"clear-filters\" id=\"clear-all-btn\">清空全部</button>\n                </div>",
+            "truncated": false
+          },
+          "text": "具体观察：移动端尺寸下，配送距离后面的选项卡对齐错乱。\n\n对任务的影响：用户无法直观判断选项属于哪个分类\n\n改善建议：选项卡超过2行往下扩展，和标题顶部对齐",
+          "dimensionId": "D4",
+          "annotationId": "annotation-2026-11-16T03:02:05.542Z-829673a1-5eb4-4ce7-b6bc-d98b655d9dd5"
+        },
+        {
+          "sourceDimension": "i_l2_3",
+          "sourceCode": "I-L2-3",
+          "sourceLabel": "操作结果反馈明确性",
+          "sourceScore": 3,
+          "severity": "moderate",
+          "element": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(1)",
+            "html": "<button class=\"favorite-btn  \" onclick=\"event.stopPropagation(); toggleFavorite(38)\">\n                        ♡\n                    </button>",
+            "truncated": false
+          },
+          "text": "具体观察：点了收藏，过几秒才变色\n\n对任务的影响：点了没有及时反馈点亮状态，用户以为收藏失败\n\n改善建议：交互响应速度快一点，样式不要变化",
+          "dimensionId": "D8",
+          "annotationId": "annotation-2026-11-16T03:06:58.196Z-49ee414a-6972-4000-a09a-d7271c4ba743"
+        },
+        {
+          "sourceDimension": "i_l2_5",
+          "sourceCode": "I-L2-5",
+          "sourceLabel": "动效表现适宜性",
+          "sourceScore": 3,
+          "severity": "severe",
+          "element": {
+            "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(1)",
+            "html": "<button class=\"favorite-btn favorited \" onclick=\"event.stopPropagation(); removeFavorite(9)\">\n                        ❤\n                    </button>",
+            "truncated": false
+          },
+          "text": "具体观察：收藏爱心点了反应很慢\n\n对任务的影响：以为操作没有生效\n\n改善建议：点击后立即做出对应交互反应",
+          "dimensionId": "D10",
+          "annotationId": "annotation-2026-11-16T03:08:19.254Z-852edaa5-fdc4-4744-9d89-3b2c5f2563d9"
+        }
+      ],
+      "rawRating": {
+        "id": "annotation-2026-11-16T02:57:39.083Z-b8c3e630-07b0-4bf9-9e50-5e70591781cb",
+        "createdAt": "2026-11-16T02:57:39.083Z",
+        "dataset": "ui_samples_1112_20",
+        "type": "rating",
+        "items": [
+          {
+            "slot": "A",
+            "id": "M1_S1-D1_claude-opus-5.5",
+            "title": "附近外卖",
+            "filename": "M1_S1-D1_claude-opus-5.5.html",
+            "relativePath": "M1_S1-D1_claude-opus-5.5.html",
+            "prompt": "## 背景\r\n用户想点外卖，但不清楚附近有哪些餐馆、哪家合适。\r\n\r\n## 目标\r\n让用户从附近餐馆中找到想点的那家店。\r\n\r\n## 功能\r\n1. 按店名搜索餐馆，搜索词至少 2 个字才生效，店名里与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式：综合、距离最近、评分最高\r\n4. 按菜系筛选，可多选\r\n5. 按配送距离筛选：1km、3km、5km、不限\r\n6. 一键清空全部筛选\r\n7. 收藏餐馆\r\n8. 查看收藏列表\r\n9. 从收藏列表移除餐馆\r\n10. 查看某家餐馆的详细信息\r\n11. 在餐馆详细信息里按分类查看菜单\r\n\r\n## 内容\r\n1. 当前定位地址\r\n2. 当前结果中的餐馆数量\r\n3. 每家餐馆：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系、收藏状态\r\n4. 收藏列表中的餐馆数量\r\n5. 收藏列表中每家餐馆的信息：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系\r\n6. 餐馆详细信息：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系、按分类排列的菜单（菜名、价格）、评分分布（5 星到 1 星各占多少）、商家公告\r\n\r\n## 用户任务\r\n### 任务：搜索并收藏餐馆，再查看收藏\r\n用户想找一家川菜馆点外卖，先输入店名关键词搜索，再选择川菜筛选条件缩小范围，中途切换几次排序方式对比一下；从结果中挑一家店收藏起来方便之后下单；然后打开收藏列表，从列表里找到刚才收藏的这家店，进入查看它的详细信息和完整菜单。\r\n\r\n- D6·简单：搜索框入口、川菜筛选入口、排序切换入口、收藏操作入口、收藏列表入口、餐馆详情入口\r\n- D7·简单：搜索词生效规则、筛选多选规则、排序切换规则、收藏操作规则\r\n- D8·简单：搜索结果反馈、筛选结果反馈、排序结果反馈、收藏操作反馈\r\n- D9·简单：从主列表进入收藏列表、从收藏列表进入餐馆详情"
+          }
+        ],
+        "rating": {
+          "rubricVersion": "20261022-l2-image-transcription",
+          "scores": [
+            {
+              "dimension": "n_l2_1",
+              "code": "N-L2-1",
+              "label": "内容与需求一致性",
+              "taxonomy": "non_interactive",
+              "score": 4
+            },
+            {
+              "dimension": "n_l2_2",
+              "code": "N-L2-2",
+              "label": "元素语义准确性",
+              "taxonomy": "non_interactive",
+              "score": 4
+            },
+            {
+              "dimension": "n_l2_3",
+              "code": "N-L2-3",
+              "label": "元素样式适宜性",
+              "taxonomy": "non_interactive",
+              "score": 4
+            },
+            {
+              "dimension": "n_l2_4_20261022",
+              "code": "N-L2-4",
+              "label": "信息层级与布局组织",
+              "taxonomy": "non_interactive",
+              "score": 3
+            },
+            {
+              "dimension": "n_l2_5_20261022",
+              "code": "N-L2-5",
+              "label": "配色表现与风格契合",
+              "taxonomy": "non_interactive",
+              "score": 4
+            },
+            {
+              "dimension": "i_l2_1",
+              "code": "I-L2-1",
+              "label": "交互线索与状态清晰性",
+              "taxonomy": "interactive",
+              "score": 4
+            },
+            {
+              "dimension": "i_l2_2",
+              "code": "I-L2-2",
+              "label": "操作设计与执行有效性",
+              "taxonomy": "interactive",
+              "score": 4
+            },
+            {
+              "dimension": "i_l2_3",
+              "code": "I-L2-3",
+              "label": "操作结果反馈明确性",
+              "taxonomy": "interactive",
+              "score": 3
+            },
+            {
+              "dimension": "i_l2_4",
+              "code": "I-L2-4",
+              "label": "跨页面任务完成性",
+              "taxonomy": "interactive",
+              "score": 4
+            },
+            {
+              "dimension": "i_l2_5",
+              "code": "I-L2-5",
+              "label": "动效表现适宜性",
+              "taxonomy": "interactive",
+              "score": 3
+            }
+          ]
+        }
+      },
+      "rawCritics": [
+        {
+          "id": "annotation-2026-11-16T03:02:05.542Z-829673a1-5eb4-4ce7-b6bc-d98b655d9dd5",
+          "createdAt": "2026-11-16T03:02:05.542Z",
+          "dataset": "ui_samples_1112_20",
+          "type": "critic",
+          "items": [
+            {
+              "slot": "A",
+              "id": "M1_S1-D1_claude-opus-5.5",
+              "title": "附近外卖",
+              "filename": "M1_S1-D1_claude-opus-5.5.html",
+              "relativePath": "M1_S1-D1_claude-opus-5.5.html",
+              "prompt": "## 背景\r\n用户想点外卖，但不清楚附近有哪些餐馆、哪家合适。\r\n\r\n## 目标\r\n让用户从附近餐馆中找到想点的那家店。\r\n\r\n## 功能\r\n1. 按店名搜索餐馆，搜索词至少 2 个字才生效，店名里与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式：综合、距离最近、评分最高\r\n4. 按菜系筛选，可多选\r\n5. 按配送距离筛选：1km、3km、5km、不限\r\n6. 一键清空全部筛选\r\n7. 收藏餐馆\r\n8. 查看收藏列表\r\n9. 从收藏列表移除餐馆\r\n10. 查看某家餐馆的详细信息\r\n11. 在餐馆详细信息里按分类查看菜单\r\n\r\n## 内容\r\n1. 当前定位地址\r\n2. 当前结果中的餐馆数量\r\n3. 每家餐馆：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系、收藏状态\r\n4. 收藏列表中的餐馆数量\r\n5. 收藏列表中每家餐馆的信息：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系\r\n6. 餐馆详细信息：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系、按分类排列的菜单（菜名、价格）、评分分布（5 星到 1 星各占多少）、商家公告\r\n\r\n## 用户任务\r\n### 任务：搜索并收藏餐馆，再查看收藏\r\n用户想找一家川菜馆点外卖，先输入店名关键词搜索，再选择川菜筛选条件缩小范围，中途切换几次排序方式对比一下；从结果中挑一家店收藏起来方便之后下单；然后打开收藏列表，从列表里找到刚才收藏的这家店，进入查看它的详细信息和完整菜单。\r\n\r\n- D6·简单：搜索框入口、川菜筛选入口、排序切换入口、收藏操作入口、收藏列表入口、餐馆详情入口\r\n- D7·简单：搜索词生效规则、筛选多选规则、排序切换规则、收藏操作规则\r\n- D8·简单：搜索结果反馈、筛选结果反馈、排序结果反馈、收藏操作反馈\r\n- D9·简单：从主列表进入收藏列表、从收藏列表进入餐馆详情"
+            }
+          ],
+          "critic": {
+            "sourceDimension": "n_l2_4_20261022",
+            "sourceCode": "N-L2-4",
+            "sourceLabel": "信息层级与布局组织",
+            "sourceScore": 3,
+            "severity": "moderate",
+            "element": {
+              "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3)",
+              "html": "<div class=\"filter-row\">\n                    <div class=\"filter-label\">配送距离</div>\n                    <div class=\"filter-options\">\n                        <button class=\"filter-btn\" data-distance=\"1\">1km</button>\n                        <button class=\"filter-btn\" data-distance=\"3\">3km</button>\n                        <button class=\"filter-btn\" data-distance=\"5\">5km</button>\n                        <button class=\"filter-btn\" data-distance=\"unlimited\">不限</button>\n                    </div>\n                    <button class=\"clear-filters\" id=\"clear-all-btn\">清空全部</button>\n                </div>",
+              "truncated": false
+            },
+            "text": "具体观察：移动端尺寸下，配送距离后面的选项卡对齐错乱。\n\n对任务的影响：用户无法直观判断选项属于哪个分类\n\n改善建议：选项卡超过2行往下扩展，和标题顶部对齐"
+          }
+        },
+        {
+          "id": "annotation-2026-11-16T03:06:58.196Z-49ee414a-6972-4000-a09a-d7271c4ba743",
+          "createdAt": "2026-11-16T03:06:58.196Z",
+          "dataset": "ui_samples_1112_20",
+          "type": "critic",
+          "items": [
+            {
+              "slot": "A",
+              "id": "M1_S1-D1_claude-opus-5.5",
+              "title": "附近外卖",
+              "filename": "M1_S1-D1_claude-opus-5.5.html",
+              "relativePath": "M1_S1-D1_claude-opus-5.5.html",
+              "prompt": "## 背景\r\n用户想点外卖，但不清楚附近有哪些餐馆、哪家合适。\r\n\r\n## 目标\r\n让用户从附近餐馆中找到想点的那家店。\r\n\r\n## 功能\r\n1. 按店名搜索餐馆，搜索词至少 2 个字才生效，店名里与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式：综合、距离最近、评分最高\r\n4. 按菜系筛选，可多选\r\n5. 按配送距离筛选：1km、3km、5km、不限\r\n6. 一键清空全部筛选\r\n7. 收藏餐馆\r\n8. 查看收藏列表\r\n9. 从收藏列表移除餐馆\r\n10. 查看某家餐馆的详细信息\r\n11. 在餐馆详细信息里按分类查看菜单\r\n\r\n## 内容\r\n1. 当前定位地址\r\n2. 当前结果中的餐馆数量\r\n3. 每家餐馆：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系、收藏状态\r\n4. 收藏列表中的餐馆数量\r\n5. 收藏列表中每家餐馆的信息：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系\r\n6. 餐馆详细信息：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系、按分类排列的菜单（菜名、价格）、评分分布（5 星到 1 星各占多少）、商家公告\r\n\r\n## 用户任务\r\n### 任务：搜索并收藏餐馆，再查看收藏\r\n用户想找一家川菜馆点外卖，先输入店名关键词搜索，再选择川菜筛选条件缩小范围，中途切换几次排序方式对比一下；从结果中挑一家店收藏起来方便之后下单；然后打开收藏列表，从列表里找到刚才收藏的这家店，进入查看它的详细信息和完整菜单。\r\n\r\n- D6·简单：搜索框入口、川菜筛选入口、排序切换入口、收藏操作入口、收藏列表入口、餐馆详情入口\r\n- D7·简单：搜索词生效规则、筛选多选规则、排序切换规则、收藏操作规则\r\n- D8·简单：搜索结果反馈、筛选结果反馈、排序结果反馈、收藏操作反馈\r\n- D9·简单：从主列表进入收藏列表、从收藏列表进入餐馆详情"
+            }
+          ],
+          "critic": {
+            "sourceDimension": "i_l2_3",
+            "sourceCode": "I-L2-3",
+            "sourceLabel": "操作结果反馈明确性",
+            "sourceScore": 3,
+            "severity": "moderate",
+            "element": {
+              "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "html": "<button class=\"favorite-btn  \" onclick=\"event.stopPropagation(); toggleFavorite(38)\">\n                        ♡\n                    </button>",
+              "truncated": false
+            },
+            "text": "具体观察：点了收藏，过几秒才变色\n\n对任务的影响：点了没有及时反馈点亮状态，用户以为收藏失败\n\n改善建议：交互响应速度快一点，样式不要变化"
+          }
+        },
+        {
+          "id": "annotation-2026-11-16T03:08:19.254Z-852edaa5-fdc4-4744-9d89-3b2c5f2563d9",
+          "createdAt": "2026-11-16T03:08:19.254Z",
+          "dataset": "ui_samples_1112_20",
+          "type": "critic",
+          "items": [
+            {
+              "slot": "A",
+              "id": "M1_S1-D1_claude-opus-5.5",
+              "title": "附近外卖",
+              "filename": "M1_S1-D1_claude-opus-5.5.html",
+              "relativePath": "M1_S1-D1_claude-opus-5.5.html",
+              "prompt": "## 背景\r\n用户想点外卖，但不清楚附近有哪些餐馆、哪家合适。\r\n\r\n## 目标\r\n让用户从附近餐馆中找到想点的那家店。\r\n\r\n## 功能\r\n1. 按店名搜索餐馆，搜索词至少 2 个字才生效，店名里与搜索词相同的字突出显示\r\n2. 清空搜索词\r\n3. 切换排序方式：综合、距离最近、评分最高\r\n4. 按菜系筛选，可多选\r\n5. 按配送距离筛选：1km、3km、5km、不限\r\n6. 一键清空全部筛选\r\n7. 收藏餐馆\r\n8. 查看收藏列表\r\n9. 从收藏列表移除餐馆\r\n10. 查看某家餐馆的详细信息\r\n11. 在餐馆详细信息里按分类查看菜单\r\n\r\n## 内容\r\n1. 当前定位地址\r\n2. 当前结果中的餐馆数量\r\n3. 每家餐馆：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系、收藏状态\r\n4. 收藏列表中的餐馆数量\r\n5. 收藏列表中每家餐馆的信息：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系\r\n6. 餐馆详细信息：店名、主图、评分、月售、距离、配送费、预计送达时间、菜系、按分类排列的菜单（菜名、价格）、评分分布（5 星到 1 星各占多少）、商家公告\r\n\r\n## 用户任务\r\n### 任务：搜索并收藏餐馆，再查看收藏\r\n用户想找一家川菜馆点外卖，先输入店名关键词搜索，再选择川菜筛选条件缩小范围，中途切换几次排序方式对比一下；从结果中挑一家店收藏起来方便之后下单；然后打开收藏列表，从列表里找到刚才收藏的这家店，进入查看它的详细信息和完整菜单。\r\n\r\n- D6·简单：搜索框入口、川菜筛选入口、排序切换入口、收藏操作入口、收藏列表入口、餐馆详情入口\r\n- D7·简单：搜索词生效规则、筛选多选规则、排序切换规则、收藏操作规则\r\n- D8·简单：搜索结果反馈、筛选结果反馈、排序结果反馈、收藏操作反馈\r\n- D9·简单：从主列表进入收藏列表、从收藏列表进入餐馆详情"
+            }
+          ],
+          "critic": {
+            "sourceDimension": "i_l2_5",
+            "sourceCode": "I-L2-5",
+            "sourceLabel": "动效表现适宜性",
+            "sourceScore": 3,
+            "severity": "severe",
+            "element": {
+              "selector": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > button:nth-of-type(1)",
+              "html": "<button class=\"favorite-btn favorited \" onclick=\"event.stopPropagation(); removeFavorite(9)\">\n                        ❤\n                    </button>",
+              "truncated": false
+            },
+            "text": "具体观察：收藏爱心点了反应很慢\n\n对任务的影响：以为操作没有生效\n\n改善建议：点击后立即做出对应交互反应"
+          }
+        }
+      ],
+      "alignmentRunId": "47b63e64ef084cb8804fae6905bb62e8",
+      "alignmentNotes": [
+        {
+          "humanAnnotationId": "annotation-2026-11-16T03:02:05.542Z-829673a1-5eb4-4ce7-b6bc-d98b655d9dd5",
+          "modelIssueIds": [
+            "issue-4"
+          ],
+          "relation": "候选相关，待人工确认",
+          "note": "均关注手机筛选区换行与对齐分组，需核对是否覆盖配送距离这一具体对象。"
+        },
+        {
+          "humanAnnotationId": "annotation-2026-11-16T03:06:58.196Z-49ee414a-6972-4000-a09a-d7271c4ba743",
+          "modelIssueIds": [
+            "issue-6"
+          ],
+          "relation": "候选相关，待人工确认",
+          "note": "均关注收藏后的状态变化；人工称响应慢，模型称首次点击未完成。应核对连续帧与点击位置，不能直接判为同一结论。"
+        },
+        {
+          "humanAnnotationId": "annotation-2026-11-16T03:08:19.254Z-852edaa5-fdc4-4744-9d89-3b2c5f2563d9",
+          "modelIssueIds": [
+            "issue-6"
+          ],
+          "relation": "候选相关，待人工确认",
+          "note": "均关注收藏后的状态变化；人工称响应慢，模型称首次点击未完成。应核对连续帧与点击位置，不能直接判为同一结论。"
+        }
+      ],
+      "latestRunId": "47b63e64ef084cb8804fae6905bb62e8"
+    }
+  ]
+}

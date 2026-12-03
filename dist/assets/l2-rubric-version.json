@@ -1,0 +1,6 @@
+{
+  "version": "20261116-l2-user-detailed-v1",
+  "source": "用户2026-11-16提供的两张详细维度截图",
+  "dimensionsFile": "l2-taxonomy.json",
+  "notes": "名称与核心判断对象按用户截图转录；保持1–5评分规则及严重度规则不变。未追加最低Critic数量或新边界定义。"
+}

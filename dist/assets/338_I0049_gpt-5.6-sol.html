@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ff">
+  <title>知语 · AI倾诉伴侣</title>
+  <style>
+    :root {
+      --primary: #7566d9;
+      --primary-dark: #5d4fc2;
+      --primary-soft: #ece9ff;
+      --accent: #ff9c87;
+      --accent-soft: #fff0ec;
+      --mint: #65bca6;
+      --text: #29263a;
+      --text-soft: #716d82;
+      --line: #e9e6f1;
+      --surface: rgba(255, 255, 255, 0.92);
+      --background: #f7f6fb;
+      --shadow: 0 12px 32px rgba(79, 65, 139, 0.10);
+      --radius: 22px;
+      --nav-height: 74px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 8% 3%, rgba(180, 169, 255, 0.27), transparent 28%),
+        radial-gradient(circle at 92% 18%, rgba(255, 194, 178, 0.24), transparent 24%),
+        linear-gradient(180deg, #faf9ff 0%, #f7f6fb 45%, #f5f4f9 100%);
+    }
+
+    .app::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.3;
+      background-image:
+        radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 1.5px),
+        radial-gradient(circle at 70% 70%, #fff 0 1px, transparent 1.5px);
+      background-size: 28px 28px, 34px 34px;
+    }
+
+    .topbar {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      height: calc(70px + env(safe-area-inset-top));
+      padding: calc(12px + env(safe-area-inset-top)) 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(249, 248, 253, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(233, 230, 241, 0.68);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(117, 102, 217, 0.25);
+      background: linear-gradient(145deg, #9186eb, #6b5bd1);
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--text-soft);
+      font-size: 11px;
+    }
+
+    .online {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      padding: 8px 10px;
+      border: 1px solid rgba(101, 188, 166, 0.18);
+      border-radius: 999px;
+      color: #4d9785;
+      background: rgba(231, 248, 243, 0.8);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .online i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #58b59e;
+      box-shadow: 0 0 0 4px rgba(88, 181, 158, 0.12);
+    }
+
+    .main {
+      position: relative;
+      width: 100%;
+    }
+
+    .page {
+      display: none;
+      min-height: calc(100dvh - 70px);
+      padding: 16px 16px calc(var(--nav-height) + 26px + env(safe-area-inset-bottom));
+      animation: pageIn 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .greeting {
+      margin: 2px 2px 15px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .greeting h2 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .greeting p {
+      margin: 5px 0 0;
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+
+    .date-tag {
+      flex: 0 0 auto;
+      padding-bottom: 2px;
+      color: var(--text-soft);
+      font-size: 12px;
+    }
+
+    .mood-card {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 15px;
+      padding: 17px;
+      border: 1px solid rgba(225, 220, 248, 0.78);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.93), rgba(242, 239, 255, 0.94));
+      box-shadow: var(--shadow);
+    }
+
+    .mood-card::after {
+      content: "";
+      position: absolute;
+      top: -33px;
+      right: -24px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(162, 148, 239, 0.18), transparent 68%);
+    }
+
+    .mood-card-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mood-card-head strong {
+      font-size: 15px;
+    }
+
+    .mood-label {
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .mood-options {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .mood-btn {
+      min-width: 48px;
+      min-height: 61px;
+      flex: 1;
+      padding: 7px 3px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .mood-btn span {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 23px;
+      transition: transform 0.2s ease;
+    }
+
+    .mood-btn small {
+      display: block;
+      color: var(--text-soft);
+      font-size: 10px;
+    }
+
+    .mood-btn.active {
+      border-color: rgba(117, 102, 217, 0.28);
+      color: var(--primary-dark);
+      background: #fff;
+      box-shadow: 0 6px 15px rgba(88, 73, 157, 0.11);
+    }
+
+    .mood-btn.active span {
+      transform: scale(1.14);
+    }
+
+    .chat-panel {
+      overflow: hidden;
+      border: 1px solid rgba(230, 226, 240, 0.86);
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow);
+    }
+
+    .chat-head {
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .companion {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(145deg, #a197ee, #7465d8);
+      font-size: 18px;
+      box-shadow: 0 5px 13px rgba(117, 102, 217, 0.22);
+    }
+
+    .avatar::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: #63bda6;
+    }
+
+    .companion strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .companion small {
+      color: var(--text-soft);
+      font-size: 10px;
+    }
+
+    .private-tip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-soft);
+      font-size: 10px;
+    }
+
+    .private-tip svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .messages {
+      min-height: 260px;
+      max-height: 42dvh;
+      overflow-y: auto;
+      padding: 17px 14px 8px;
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+    }
+
+    .message-row {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      animation: messageIn 0.25s ease;
+    }
+
+    .message-row.user {
+      justify-content: flex-end;
+    }
+
+    @keyframes messageIn {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .mini-avatar {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: #fff;
+      background: linear-gradient(145deg, #a69cf1, #7667da);
+      font-size: 13px;
+    }
+
+    .bubble-wrap {
+      max-width: 79%;
+    }
+
+    .bubble {
+      padding: 11px 13px;
+      border-radius: 7px 17px 17px 17px;
+      color: #3c3850;
+      background: #f1effa;
+      font-size: 14px;
+      line-height: 1.65;
+      word-break: break-word;
+    }
+
+    .message-row.user .bubble {
+      color: #fff;
+      border-radius: 17px 7px 17px 17px;
+      background: linear-gradient(135deg, #8374df, #6d5ed0);
+      box-shadow: 0 6px 15px rgba(103, 87, 195, 0.18);
+    }
+
+    .time {
+      display: block;
+      margin-top: 4px;
+      padding: 0 3px;
+      color: #aaa5b5;
+      font-size: 9px;
+    }
+
+    .message-row.user .time {
+      text-align: right;
+    }
+
+    .suggestion-card {
+      margin-top: 8px;
+      padding: 11px;
+      border: 1px solid #eee9ff;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .suggestion-card strong {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--primary-dark);
+      font-size: 12px;
+    }
+
+    .suggestion-card p {
+      margin: 5px 0 0;
+      color: var(--text-soft);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .typing {
+      display: none;
+      margin: 0 0 10px 36px;
+      width: fit-content;
+      padding: 11px 14px;
+      border-radius: 7px 17px 17px 17px;
+      background: #f1effa;
+    }
+
+    .typing.show {
+      display: flex;
+      gap: 4px;
+    }
+
+    .typing i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #9b94b8;
+      animation: typing 1s infinite ease-in-out;
+    }
+
+    .typing i:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .typing i:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes typing {
+      0%, 70%, 100% {
+        transform: translateY(0);
+        opacity: 0.45;
+      }
+      35% {
+        transform: translateY(-4px);
+        opacity: 1;
+      }
+    }
+
+    .quick-prompts {
+      overflow-x: auto;
+      display: flex;
+      gap: 8px;
+      padding: 8px 13px 10px;
+      scrollbar-width: none;
+    }
+
+    .quick-prompts::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-btn {
+      min-height: 36px;
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border: 1px solid #e8e3fa;
+      border-radius: 999px;
+      color: #625796;
+      background: #faf9ff;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .composer {
+      padding: 9px 11px 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .composer textarea {
+      width: 100%;
+      min-height: 44px;
+      max-height: 100px;
+      resize: none;
+      padding: 11px 13px;
+      border: 1px solid #e7e3ef;
+      border-radius: 16px;
+      outline: none;
+      color: var(--text);
+      background: #f8f7fb;
+      font-size: 14px;
+      line-height: 20px;
+      transition: 0.2s;
+    }
+
+    .composer textarea:focus {
+      border-color: rgba(117, 102, 217, 0.5);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(117, 102, 217, 0.09);
+    }
+
+    .composer textarea::placeholder {
+      color: #a29dab;
+    }
+
+    .send-btn {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(145deg, #897be4, #6959cd);
+      box-shadow: 0 7px 16px rgba(105, 89, 205, 0.24);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+      box-shadow: none;
+    }
+
+    .send-btn:active,
+    .quick-btn:active,
+    .mood-btn:active {
+      transform: scale(0.96);
+    }
+
+    .send-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .section-head {
+      margin: 4px 2px 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+
+    .summary-card {
+      margin-bottom: 17px;
+      padding: 18px;
+      border-radius: 23px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(255,255,255,.18), transparent 32%),
+        linear-gradient(135deg, #8071dc, #6556c5);
+      box-shadow: 0 13px 28px rgba(91, 75, 178, 0.22);
+    }
+
+    .summary-card small {
+      opacity: 0.78;
+      font-size: 11px;
+    }
+
+    .summary-card h3 {
+      margin: 8px 0 5px;
+      font-size: 19px;
+    }
+
+    .summary-card p {
+      margin: 0;
+      opacity: 0.86;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .summary-stats {
+      margin-top: 17px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .summary-stat {
+      flex: 1;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .summary-stat b {
+      display: block;
+      font-size: 18px;
+    }
+
+    .summary-stat span {
+      opacity: 0.74;
+      font-size: 9px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .filter-btn {
+      min-height: 38px;
+      padding: 7px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.75);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      border-color: var(--primary);
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .history-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .history-item {
+      width: 100%;
+      min-height: 91px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      border: 1px solid rgba(230, 226, 240, 0.9);
+      border-radius: 19px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 7px 20px rgba(76, 63, 124, 0.06);
+      cursor: pointer;
+    }
+
+    .history-emoji {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: #f3f0ff;
+      font-size: 25px;
+    }
+
+    .history-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .history-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: #9a95a5;
+      font-size: 10px;
+    }
+
+    .history-content strong {
+      display: block;
+      margin: 5px 0 4px;
+      overflow: hidden;
+      font-size: 13px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .history-content p {
+      margin: 0;
+      overflow: hidden;
+      color: var(--text-soft);
+      font-size: 11px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .history-arrow {
+      color: #aaa5b5;
+      font-size: 20px;
+    }
+
+    .trend-tabs {
+      display: flex;
+      padding: 4px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: #eceaf2;
+    }
+
+    .trend-tab {
+      min-height: 38px;
+      flex: 1;
+      border: 0;
+      border-radius: 11px;
+      color: var(--text-soft);
+      background: transparent;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .trend-tab.active {
+      color: var(--primary-dark);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(65, 55, 102, 0.08);
+      font-weight: 650;
+    }
+
+    .chart-card,
+    .insight-card,
+    .emotion-card {
+      margin-bottom: 14px;
+      padding: 17px;
+      border: 1px solid rgba(230, 226, 240, 0.88);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 23px rgba(76, 63, 124, 0.07);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title strong {
+      font-size: 15px;
+    }
+
+    .change-up {
+      padding: 5px 8px;
+      border-radius: 999px;
+      color: #499982;
+      background: #e8f7f2;
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    .chart {
+      position: relative;
+      height: 184px;
+      margin-top: 13px;
+      padding: 8px 2px 24px;
+    }
+
+    .chart-grid {
+      position: absolute;
+      inset: 10px 4px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-grid i {
+      height: 1px;
+      background: #eeebf3;
+    }
+
+    .chart svg {
+      position: absolute;
+      z-index: 2;
+      inset: 8px 2px 22px;
+      width: calc(100% - 4px);
+      height: calc(100% - 30px);
+      overflow: visible;
+    }
+
+    .chart-labels {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      justify-content: space-between;
+      color: #aaa5b5;
+      font-size: 9px;
+    }
+
+    .insight-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border-color: rgba(255, 213, 201, 0.78);
+      background: linear-gradient(135deg, #fff, #fff6f2);
+    }
+
+    .insight-icon {
+      width: 41px;
+      height: 41px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      font-size: 20px;
+    }
+
+    .insight-card strong {
+      font-size: 14px;
+    }
+
+    .insight-card p {
+      margin: 6px 0 0;
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .emotion-bars {
+      margin-top: 16px;
+      display: grid;
+      gap: 13px;
+    }
+
+    .emotion-row {
+      display: grid;
+      grid-template-columns: 54px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .emotion-row span:last-child {
+      color: var(--text-soft);
+      text-align: right;
+    }
+
+    .bar {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #efedf4;
+    }
+
+    .bar i {
+      display: block;
+      width: var(--value);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--color);
+      animation: grow 0.8s ease;
+      transform-origin: left;
+    }
+
+    @keyframes grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .empty {
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--text-soft);
+      border: 1px dashed #dcd7e9;
+      border-radius: 20px;
+      background: rgba(255,255,255,.55);
+      font-size: 13px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 50;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+      padding: 7px max(12px, calc((100vw - 760px) / 2)) env(safe-area-inset-bottom);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-around;
+      border-top: 1px solid rgba(226, 222, 236, 0.8);
+      background: rgba(255, 255, 255, 0.91);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 -8px 25px rgba(60, 49, 98, 0.06);
+    }
+
+    .nav-btn {
+      position: relative;
+      min-width: 70px;
+      min-height: 57px;
+      padding: 6px 12px 4px;
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      border: 0;
+      border-radius: 16px;
+      color: #9691a3;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .nav-btn svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .nav-btn span {
+      font-size: 10px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 650;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      left: 50%;
+      bottom: calc(var(--nav-height) + 20px + env(safe-area-inset-bottom));
+      max-width: calc(100% - 40px);
+      padding: 11px 17px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(42, 38, 58, 0.9);
+      box-shadow: 0 8px 25px rgba(0,0,0,.16);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: .25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 600px) {
+      .app {
+        max-width: 760px;
+      }
+
+      .topbar {
+        padding-right: 26px;
+        padding-left: 26px;
+      }
+
+      .page {
+        padding-right: 28px;
+        padding-left: 28px;
+      }
+
+      .home-layout {
+        display: grid;
+        grid-template-columns: minmax(210px, 0.72fr) minmax(330px, 1.28fr);
+        align-items: start;
+        gap: 15px;
+      }
+
+      .home-side .mood-card {
+        position: sticky;
+        top: 86px;
+      }
+
+      .mood-options {
+        flex-wrap: wrap;
+      }
+
+      .mood-btn {
+        min-width: 30%;
+      }
+
+      .messages {
+        min-height: 420px;
+        max-height: 55dvh;
+      }
+
+      .history-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .trend-grid {
+        display: grid;
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 14px;
+      }
+
+      .trend-grid .insight-card {
+        grid-column: 1 / -1;
+      }
+
+      .bottom-nav {
+        right: 50%;
+        left: auto;
+        width: 760px;
+        transform: translateX(50%);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .app {
+        margin-top: 18px;
+        margin-bottom: 18px;
+        min-height: calc(100dvh - 36px);
+        overflow: hidden;
+        border: 1px solid #e7e3ef;
+        border-radius: 28px;
+        box-shadow: 0 20px 60px rgba(61, 48, 115, 0.13);
+      }
+
+      .topbar {
+        border-radius: 28px 28px 0 0;
+      }
+
+      .bottom-nav {
+        bottom: 18px;
+        border-radius: 0 0 28px 28px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .page {
+        padding-right: 11px;
+        padding-left: 11px;
+      }
+
+      .topbar {
+        padding-right: 13px;
+        padding-left: 13px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand h1 {
+        font-size: 16px;
+      }
+
+      .online {
+        padding: 7px 8px;
+      }
+
+      .mood-btn {
+        min-width: 43px;
+      }
+
+      .mood-btn small {
+        font-size: 9px;
+      }
+
+      .bubble-wrap {
+        max-width: 83%;
+      }
+
+      .nav-btn {
+        min-width: 62px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 6.8A3.8 3.8 0 0 1 8.8 3h6.4A3.8 3.8 0 0 1 19 6.8v4.6a3.8 3.8 0 0 1-3.8 3.8h-3.6L7.2 19v-3.9A3.8 3.8 0 0 1 5 11.4V6.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M8.6 9.3h.01M12 9.3h.01M15.4 9.3h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>知语</h1>
+          <p>你的 AI 倾诉伴侣</p>
+        </div>
+      </div>
+      <div class="online"><i></i>陪伴中</div>
+    </header>
+
+    <main class="main">
+      <section class="page active" id="chatPage" aria-label="倾诉对话">
+        <div class="greeting">
+          <div>
+            <h2 id="greetingTitle">晚上好，慢慢说</h2>
+            <p>这里没有评判，只有认真倾听</p>
+          </div>
+          <span class="date-tag" id="todayText"></span>
+        </div>
+
+        <div class="home-layout">
+          <div class="home-side">
+            <div class="mood-card">
+              <div class="mood-card-head">
+                <strong>此刻感觉怎么样？</strong>
+                <span class="mood-label" id="selectedMoodLabel">平静</span>
+              </div>
+              <div class="mood-options" role="group" aria-label="选择当前心情">
+                <button class="mood-btn" data-mood="低落" data-emoji="😔"><span>😔</span><small>低落</small></button>
+                <button class="mood-btn" data-mood="焦虑" data-emoji="😟"><span>😟</span><small>焦虑</small></button>
+                <button class="mood-btn active" data-mood="平静" data-emoji="😌"><span>😌</span><small>平静</small></button>
+                <button class="mood-btn" data-mood="开心" data-emoji="😊"><span>😊</span><small>开心</small></button>
+                <button class="mood-btn" data-mood="疲惫" data-emoji="😮‍💨"><span>😮‍💨</span><small>疲惫</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-panel">
+            <div class="chat-head">
+              <div class="companion">
+                <div class="avatar">知</div>
+                <div>
+                  <strong>小知</strong>
+                  <small>正在认真听你说</small>
+                </div>
+              </div>
+              <div class="private-tip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="10" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                隐私保护
+              </div>
+            </div>
+
+            <div class="messages" id="messages" aria-live="polite"></div>
+            <div class="typing" id="typing" aria-label="小知正在输入">
+              <i></i><i></i><i></i>
+            </div>
+
+            <div class="quick-prompts" id="quickPrompts">
+              <button class="quick-btn">最近总是睡不好</button>
+              <button class="quick-btn">工作让我很焦虑</button>
+              <button class="quick-btn">想说一件心事</button>
+              <button class="quick-btn">陪我做个呼吸练习</button>
+            </div>
+
+            <div class="composer">
+              <textarea id="messageInput" rows="1" maxlength="500" aria-label="输入想说的话" placeholder="把心里的话说出来吧…"></textarea>
+              <button class="send-btn" id="sendButton" aria-label="发送消息">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="m4 4 16 8-16 8 2.6-6.4L14 12 6.6 10.4 4 4Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="historyPage" aria-label="倾诉记录">
+        <div class="section-head">
+          <h2>倾诉记录</h2>
+          <p>每一次表达，都在帮你更了解自己</p>
+        </div>
+
+        <div class="summary-card">
+          <small>本月陪伴小结</small>
+          <h3>你已经很认真地照顾自己了</h3>
+          <p>最近你更愿意表达真实感受，焦虑情绪也在缓慢舒展。</p>
+          <div class="summary-stats">
+            <div class="summary-stat"><b id="sessionCount">6</b><span>次倾诉</span></div>
+            <div class="summary-stat"><b>42<small>分</small></b><span>陪伴时长</span></div>
+            <div class="summary-stat"><b>+18%</b><span>平静感</span></div>
+          </div>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="记录筛选">
+          <button class="filter-btn active" data-filter="all">全部</button>
+          <button class="filter-btn" data-filter="week">本周</button>
+          <button class="filter-btn" data-filter="month">本月</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <section class="page" id="trendPage" aria-label="情绪走向">
+        <div class="section-head">
+          <h2>情绪走向</h2>
+          <p>看见情绪变化，也看见自己的力量</p>
+        </div>
+
+        <div class="trend-tabs">
+          <button class="trend-tab active" data-period="week">近 7 天</button>
+          <button class="trend-tab" data-period="month">近 30 天</button>
+          <button class="trend-tab" data-period="quarter">近 3 月</button>
+        </div>
+
+        <div class="trend-grid">
+          <div class="chart-card">
+            <div class="card-title">
+              <strong>情绪能量</strong>
+              <span class="change-up" id="changeText">较上周 +12%</span>
+            </div>
+            <div class="chart">
+              <div class="chart-grid"><i></i><i></i><i></i><i></i></div>
+              <svg id="trendSvg" viewBox="0 0 320 140" preserveAspectRatio="none" aria-label="情绪能量趋势图">
+                <defs>
+                  <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8172dd" stop-opacity=".28"/>
+                    <stop offset="100%" stop-color="#8172dd" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path id="areaPath" fill="url(#areaGradient)"></path>
+                <path id="linePath" fill="none" stroke="#7566d9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <g id="chartDots"></g>
+              </svg>
+              <div class="chart-labels" id="chartLabels"></div>
+            </div>
+          </div>
+
+          <div class="emotion-card">
+            <div class="card-title">
+              <strong>近期情绪组成</strong>
+            </div>
+            <div class="emotion-bars" id="emotionBars"></div>
+          </div>
+
+          <div class="insight-card">
+            <div class="insight-icon">🌿</div>
+            <div>
+              <strong>小知的情绪洞察</strong>
+              <p id="insightText">你的情绪在周中有些紧绷，但周末逐渐恢复平稳。睡前减少信息输入，并保持几分钟的深呼吸，可能会让你更容易放松。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-btn active" data-page="chatPage" aria-label="倾诉">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M5 5.8A3.8 3.8 0 0 1 8.8 2h6.4A3.8 3.8 0 0 1 19 5.8v5.4a3.8 3.8 0 0 1-3.8 3.8h-3.7L7 19v-4.1a3.8 3.8 0 0 1-2-3.4V5.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M8.5 8.6h7M8.5 11.6h4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>倾诉</span>
+      </button>
+      <button class="nav-btn" data-page="historyPage" aria-label="记录">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 18.5v-13Z" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M4 6h12M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>记录</span>
+      </button>
+      <button class="nav-btn" data-page="trendPage" aria-label="趋势">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="m7 15 3.2-4 3 2.4L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 7h3v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>趋势</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <script>
+    (() => {
+      const moodInfo = {
+        "低落": { emoji: "😔", score: 35 },
+        "焦虑": { emoji: "😟", score: 42 },
+        "平静": { emoji: "😌", score: 70 },
+        "开心": { emoji: "😊", score: 88 },
+        "疲惫": { emoji: "😮‍💨", score: 48 }
+      };
+
+      const defaultHistory = [
+        { date: "今天 21:18", age: 0, mood: "焦虑", title: "最近总是担心工作做不好", preview: "先不用急着解决所有问题，我们一起理一理…", type: "week" },
+        { date: "昨天 23:06", age: 1, mood: "疲惫", title: "明明很累，却一直睡不着", preview: "辛苦了一天，大脑可能还没有从紧绷中退出来…", type: "week" },
+        { date: "周一 19:42", age: 3, mood: "平静", title: "今天终于完成了一件重要的事", preview: "这份轻松是你努力之后应得的，值得好好感受。", type: "week" },
+        { date: "5月18日", age: 9, mood: "低落", title: "和朋友之间好像有了一些距离", preview: "在意一段关系时，细微的变化确实会让人难过。", type: "month" },
+        { date: "5月12日", age: 15, mood: "开心", title: "分享一个今天发生的小惊喜", preview: "听起来是很温柔的一刻，谢谢你愿意与我分享。", type: "month" }
+      ];
+
+      let selectedMood = localStorage.getItem("zhiyuMood") || "平静";
+      let isReplying = false;
+      let chatMessages = loadMessages();
+      let userHistory = loadHistory();
+
+      const messages = document.getElementById("messages");
+      const input = document.getElementById("messageInput");
+      const sendButton = document.getElementById("sendButton");
+      const typing = document.getElementById("typing");
+      const toast = document.getElementById("toast");
+
+      function loadMessages() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("zhiyuMessages"));
+          if (Array.isArray(saved) && saved.length) return saved;
+        } catch (e) {}
+        return [{
+          role: "ai",
+          text: "嗨，我是小知。无论今天发生了什么，你都可以在这里慢慢说。我会认真听着，不催你，也不评判你。",
+          time: currentTime()
+        }];
+      }
+
+      function loadHistory() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("zhiyuHistory"));
+          return Array.isArray(saved) ? saved : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function currentTime() {
+        return new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false });
+      }
+
+      function escapeHTML(value) {
+        const div = document.createElement("div");
+        div.textContent = value;
+        return div.innerHTML;
+      }
+
+      function setGreeting() {
+        const hour = new Date().getHours();
+        const word = hour < 6 ? "夜深了" : hour < 11 ? "早上好" : hour < 14 ? "中午好" : hour < 18 ? "下午好" : "晚上好";
+        document.getElementById("greetingTitle").textContent = word + "，慢慢说";
+        document.getElementById("todayText").textContent =
+          new Date().toLocaleDateString("zh-CN", { month: "long", day: "numeric", weekday: "short" });
+      }
+
+      function renderMood() {
+        document.querySelectorAll(".mood-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.mood === selectedMood);
+        });
+        document.getElementById("selectedMoodLabel").textContent = selectedMood;
+      }
+
+      function renderMessages() {
+        messages.innerHTML = chatMessages.map(message => {
+          const suggestion = message.suggestion
+            ? `<div class="suggestion-card"><strong>✦ 给你一个小建议</strong><p>${escapeHTML(message.suggestion)}</p></div>`
+            : "";
+          if (message.role === "user") {
+            return `<div class="message-row user">
+              <div class="bubble-wrap">
+                <div class="bubble">${escapeHTML(message.text)}</div>
+                <span class="time">${escapeHTML(message.time)}</span>
+              </div>
+            </div>`;
+          }
+          return `<div class="message-row ai">
+            <div class="mini-avatar">知</div>
+            <div class="bubble-wrap">
+              <div class="bubble">${escapeHTML(message.text)}${suggestion}</div>
+              <span class="time">${escapeHTML(message.time)}</span>
+            </div>
+          </div>`;
+        }).join("");
+        requestAnimationFrame(() => {
+          messages.scrollTop = messages.scrollHeight;
+        });
+      }
+
+      function getReply(text) {
+        const value = text.toLowerCase();
+
+        if (/自杀|不想活|结束生命|伤害自己|轻生/.test(value)) {
+          return {
+            text: "谢谢你把这么重要的感受告诉我。你现在的安全是第一位的，请先远离可能伤害自己的物品，并尽快联系一个你信任的人陪在身边。如果危险迫近，请立即拨打 120、110 或当地心理危机干预热线。你不需要独自撑过这一刻。",
+            suggestion: "先做一件最小的安全行动：给信任的人发一句“我现在很难受，需要你陪我”。"
+          };
+        }
+        if (/焦虑|担心|紧张|害怕|压力|工作|考试/.test(value)) {
+          return {
+            text: "听起来你已经在这种紧绷里待了一阵子。越是在意结果，脑海里越容易反复预演最坏的情况，这确实很消耗。此刻不用一次解决全部，我们可以先分清：哪些是今天能做的，哪些可以暂时放下。",
+            suggestion: "试试“4-6 呼吸”：吸气 4 秒、呼气 6 秒，重复 5 轮。呼气更长，能帮助身体慢慢退出警觉状态。"
+          };
+        }
+        if (/睡不着|失眠|睡不好|半夜|做梦/.test(value)) {
+          return {
+            text: "明明很累却无法入睡，会让人既无力又着急。很多时候不是你不够努力，而是身体休息了，大脑还在值班。先允许自己“只是躺着休息”，不用逼迫睡意马上出现。",
+            suggestion: "把屏幕亮度调低，写下脑中最放不下的三件事，再告诉自己：它们明天再处理。"
+          };
+        }
+        if (/难过|低落|委屈|哭|孤独|没人懂/.test(value)) {
+          return {
+            text: "我能感受到这份难过并不轻。也许你已经忍了很久，才终于愿意说出来。你的委屈值得被看见，你不需要马上振作；现在这样真实地感受，也是一种照顾自己。",
+            suggestion: "如果愿意，可以补完这句话：“我最希望有人理解的是……”"
+          };
+        }
+        if (/朋友|恋爱|分手|关系|家人|吵架|同事/.test(value)) {
+          return {
+            text: "关系里的变化往往特别牵动情绪，因为背后装着在意、期待和安全感。你会反复想这件事，并不是太敏感，而是这段关系对你很重要。",
+            suggestion: "先分别写下“我感受到的”和“我确认发生的”，能帮助你从猜测里找回一点确定感。"
+          };
+        }
+        if (/累|疲惫|没力气|不想动|撑不住/.test(value)) {
+          return {
+            text: "听上去你真的消耗了很多。累并不代表你不够坚强，它更像是身体在提醒：你已经努力太久了。现在不必证明什么，哪怕只允许自己停下来几分钟，也很重要。",
+            suggestion: "今天把目标缩小一点：喝杯温水、放松肩膀，再只完成一件最必要的小事。"
+          };
+        }
+        if (/开心|高兴|顺利|惊喜|完成|做到了/.test(value)) {
+          return {
+            text: "听到这个消息，我也替你开心！这份轻松和喜悦不是偶然，它也来自你的投入与坚持。别急着奔向下一件事，可以让这个好时刻多停留一会儿。",
+            suggestion: "记下今天最值得珍藏的一个细节，让快乐变成以后可以回看的小小证据。"
+          };
+        }
+        if (/呼吸|练习|放松/.test(value)) {
+          return {
+            text: "好，我陪着你。先找一个舒服的姿势，轻轻放松肩膀。慢慢吸气，感受空气进入身体；再更缓慢地呼气。我们不追求完全放空，只需要把注意力带回此刻。",
+            suggestion: "吸气 4 秒，停留 2 秒，呼气 6 秒。重复 5 次，过程中只数节拍就好。"
+          };
+        }
+        return {
+          text: `我听见了。你此刻的“${selectedMood}”背后，可能藏着一些还没来得及被理解的感受。谢谢你愿意把它说出来。你不需要组织得很完整，想到哪里就说到哪里，我会陪你一起梳理。`,
+          suggestion: "可以从“这件事最让我不好受的地方是……”继续说下去。"
+        };
+      }
+
+      function sendMessage(text) {
+        const clean = text.trim();
+        if (!clean || isReplying) return;
+
+        chatMessages.push({ role: "user", text: clean, time: currentTime() });
+        localStorage.setItem("zhiyuMessages", JSON.stringify(chatMessages));
+        renderMessages();
+
+        input.value = "";
+        resizeInput();
+        isReplying = true;
+        sendButton.disabled = true;
+        typing.classList.add("show");
+        messages.scrollTop = messages.scrollHeight;
+
+        const reply = getReply(clean);
+        const wait = Math.min(1600, 700 + clean.length * 18);
+
+        setTimeout(() => {
+          typing.classList.remove("show");
+          chatMessages.push({
+            role: "ai",
+            text: reply.text,
+            suggestion: reply.suggestion,
+            time: currentTime()
+          });
+          localStorage.setItem("zhiyuMessages", JSON.stringify(chatMessages));
+          saveConversation(clean, reply.text);
+          renderMessages();
+          renderHistory("all");
+          isReplying = false;
+          sendButton.disabled = false;
+          input.focus();
+        }, wait);
+      }
+
+      function saveConversation(title, preview) {
+        const existingIndex = userHistory.findIndex(item => item.date === "刚刚");
+        const record = {
+          date: "刚刚",
+          age: 0,
+          mood: selectedMood,
+          title: title.slice(0, 28),
+          preview: preview.slice(0, 45),
+          type: "week"
+        };
+        if (existingIndex >= 0) userHistory[existingIndex] = record;
+        else userHistory.unshift(record);
+        userHistory = userHistory.slice(0, 10);
+        localStorage.setItem("zhiyuHistory", JSON.stringify(userHistory));
+      }
+
+      function resizeInput() {
+        input.style.height = "44px";
+        input.style.height = Math.min(input.scrollHeight, 100) + "px";
+      }
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("show");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+      }
+
+      function renderHistory(filter) {
+        const allItems = [...userHistory, ...defaultHistory];
+        let list = allItems;
+        if (filter === "week") list = allItems.filter(item => item.age <= 7);
+        if (filter === "month") list = allItems.filter(item => item.age <= 30);
+
+        document.getElementById("sessionCount").textContent = Math.max(6, allItems.length);
+        const container = document.getElementById("historyList");
+
+        if (!list.length) {
+          container.innerHTML = '<div class="empty">这个时间段还没有倾诉记录</div>';
+          return;
+        }
+
+        container.innerHTML = list.map((item, index) => {
+          const info = moodInfo[item.mood] || moodInfo["平静"];
+          return `<button class="history-item" data-index="${index}">
+            <span class="history-emoji">${info.emoji}</span>
+            <span class="history-content">
+              <span class="history-meta"><span>${escapeHTML(item.date)}</span><span>${escapeHTML(item.mood)}</span></span>
+              <strong>${escapeHTML(item.title)}</strong>
+              <p>${escapeHTML(item.preview)}</p>
+            </span>
+            <span class="history-arrow">›</span>
+          </button>`;
+        }).join("");
+
+        container.querySelectorAll(".history-item").forEach(item => {
+          item.addEventListener("click", () => {
+            switchPage("chatPage");
+            showToast("已回到倾诉空间，可以继续聊聊");
+          });
+        });
+      }
+
+      const chartData = {
+        week: {
+          values: [48, 55, 43, 51, 62, 68, 74],
+          labels: ["周一", "周二", "周三", "周四", "周五", "周六", "今天"],
+          change: "较上周 +12%",
+          insight: "你的情绪在周中有些紧绷，但周末逐渐恢复平稳。睡前减少信息输入，并保持几分钟的深呼吸，可能会让你更容易放松。",
+          emotions: [["平静", 68, "#7566d9"], ["焦虑", 46, "#ff9c87"], ["开心", 38, "#65bca6"], ["疲惫", 31, "#e3ad58"]]
+        },
+        month: {
+          values: [42, 48, 45, 56, 51, 63, 60, 69],
+          labels: ["1日", "5日", "9日", "13日", "17日", "21日", "25日", "今天"],
+          change: "较上月 +9%",
+          insight: "这个月你的整体状态在缓慢向上。虽然中间有反复，但你恢复平静所需的时间正在变短，这说明你对情绪的识别和调节更熟练了。",
+          emotions: [["平静", 62, "#7566d9"], ["焦虑", 41, "#ff9c87"], ["开心", 44, "#65bca6"], ["低落", 27, "#94a3c7"]]
+        },
+        quarter: {
+          values: [38, 44, 40, 49, 53, 58, 65],
+          labels: ["3月", "", "4月", "", "5月", "", "现在"],
+          change: "近三月 +18%",
+          insight: "三个月里，你的情绪能量呈现温和上升。你开始更主动地表达压力，也更能注意到生活中的积极片刻，这是很有力量的变化。",
+          emotions: [["平静", 57, "#7566d9"], ["焦虑", 38, "#ff9c87"], ["开心", 48, "#65bca6"], ["疲惫", 34, "#e3ad58"]]
+        }
+      };
+
+      function renderChart(period) {
+        const data = chartData[period];
+        const width = 320;
+        const height = 140;
+        const min = 25;
+        const max = 90;
+        const step = width / (data.values.length - 1);
+        const points = data.values.map((value, index) => {
+          const x = index * step;
+          const y = height - ((value - min) / (max - min)) * height;
+          return { x, y };
+        });
+
+        let line = `M ${points[0].x} ${points[0].y}`;
+        for (let i = 1; i < points.length; i++) {
+          const prev = points[i - 1];
+          const point = points[i];
+          const midX = (prev.x + point.x) / 2;
+          line += ` C ${midX} ${prev.y}, ${midX} ${point.y}, ${point.x} ${point.y}`;
+        }
+
+        document.getElementById("linePath").setAttribute("d", line);
+        document.getElementById("areaPath").setAttribute("d", line + ` L ${width} ${height} L 0 ${height} Z`);
+        document.getElementById("chartDots").innerHTML = points.map((point, index) =>
+          `<circle cx="${point.x}" cy="${point.y}" r="${index === points.length - 1 ? 5 : 3.5}" fill="#fff" stroke="#7566d9" stroke-width="2.5"></circle>`
+        ).join("");
+        document.getElementById("chartLabels").innerHTML = data.labels.map(label => `<span>${label}</span>`).join("");
+        document.getElementById("changeText").textContent = data.change;
+        document.getElementById("insightText").textContent = data.insight;
+        document.getElementById("emotionBars").innerHTML = data.emotions.map(item =>
+          `<div class="emotion-row">
+            <span>${item[0]}</span>
+            <div class="bar"><i style="--value:${item[1]}%;--color:${item[2]}"></i></div>
+            <span>${item[1]}%</span>
+          </div>`
+        ).join("");
+      }
+
+      function switchPage(pageId) {
+        document.querySelectorAll(".page").forEach(page => page.classList.toggle("active", page.id === pageId));
+        document.querySelectorAll(".nav-btn").forEach(button => button.classList.toggle("active", button.dataset.page === pageId));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (pageId === "historyPage") renderHistory(document.querySelector(".filter-btn.active").dataset.filter);
+        if (pageId === "trendPage") renderChart(document.querySelector(".trend-tab.active").dataset.period);
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(button => {
+        button.addEventListener("click", () => switchPage(button.dataset.page));
+      });
+
+      document.querySelectorAll(".mood-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          selectedMood = button.dataset.mood;
+          localStorage.setItem("zhiyuMood", selectedMood);
+          renderMood();
+          showToast(`已记录此刻心情：${selectedMood}`);
+        });
+      });
+
+      document.querySelectorAll(".quick-btn").forEach(button => {
+        button.addEventListener("click", () => sendMessage(button.textContent));
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
+          button.classList.add("active");
+          renderHistory(button.dataset.filter);
+        });
+      });
+
+      document.querySelectorAll(".trend-tab").forEach(button => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".trend-tab").forEach(item => item.classList.remove("active"));
+          button.classList.add("active");
+          renderChart(button.dataset.period);
+        });
+      });
+
+      input.addEventListener("input", resizeInput);
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          sendMessage(input.value);
+        }
+      });
+      sendButton.addEventListener("click", () => sendMessage(input.value));
+
+      setGreeting();
+      renderMood();
+      renderMessages();
+      renderHistory("all");
+      renderChart("week");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "schema": "critic-runtime/0.1",
+  "note": "构造的运行态证据示例，仅演示导入格式，不代表真实执行结果",
+  "checks": [
+    {
+      "name": "保存后出现明确反馈",
+      "passed": false,
+      "dimension": "D8",
+      "selector": "#save-btn",
+      "actual": "用户操作后无可感知状态变化（格式示例）",
+      "expected": "显示保存成功反馈，并保留可查阅的记录",
+      "suggestion": "添加明确成功反馈，并在记录列表中显示新条目；保存后复查结果。"
+    },
+    {
+      "name": "页面可打开",
+      "passed": true
+    }
+  ]
+}

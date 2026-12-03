@@ -1,0 +1,4 @@
+interface:
+  display_name: "设计师 UI Critic 第二版"
+  short_description: "先描述页面并独立评价，再依据页面特征选经验，筛选两轮判断后合并输出"
+  default_prompt: "使用 $designer-ui-critic-v2 评价这个界面，先描述页面并独立给出 critic，再依据页面描述选经验，筛选两轮判断后合并输出。"

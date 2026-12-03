@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Critic model response (before gateway envelope)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "scores",
+    "issues"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "critic-review/1.0"
+    },
+    "scores": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "dimensionId",
+          "score",
+          "rationale",
+          "evidenceIds"
+        ],
+        "properties": {
+          "dimensionId": {
+            "enum": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5"
+            ]
+          },
+          "score": {
+            "enum": [
+              null,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "highlight": {
+            "type": "string"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assessmentBasis": {
+            "enum": [
+              "inferred",
+              "provided"
+            ]
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "score": {
+                  "const": 5
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "highlight"
+              ],
+              "properties": {
+                "highlight": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "issues": {
+      "type": "array",
+      "maxItems": 80,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "dimensionId",
+          "title",
+          "evidence",
+          "impact",
+          "fix",
+          "impactSeverity",
+          "severityRationale",
+          "evidenceIds",
+          "score",
+          "scoreRationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fix": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severityRationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dimensionId": {
+            "enum": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5"
+            ]
+          },
+          "impactSeverity": {
+            "enum": [
+              "轻微",
+              "中等",
+              "严重"
+            ]
+          },
+          "selector": {
+            "type": "string"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "score": {
+            "enum": [
+              null,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "scoreRationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "region": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              },
+              "imageWidth": {
+                "type": "number"
+              },
+              "imageHeight": {
+                "type": "number"
+              },
+              "evidenceId": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "evidenceId",
+              "x",
+              "y",
+              "width",
+              "height",
+              "imageWidth",
+              "imageHeight",
+              "label"
+            ]
+          },
+          "regionReason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "description": "score维度唯一、1–3分关联评论及证据条件由review_contract.validate_review补充校验。"
+}

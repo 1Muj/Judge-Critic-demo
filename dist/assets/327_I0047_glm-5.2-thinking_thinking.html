@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f4e8d0">
+<title>诗韵闯关 · 古诗词背诵挑战</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+
+:root {
+  --ink: #1a1612;
+  --ink-soft: #4a3f35;
+  --ink-light: #7a6f63;
+  --paper: #f4e8d0;
+  --paper-light: #faf2dc;
+  --paper-dark: #e8d9b5;
+  --vermilion: #b8332a;
+  --vermilion-deep: #8b1e1a;
+  --vermilion-light: #d4483a;
+  --jade: #4a7c59;
+  --jade-deep: #2d5a3d;
+  --gold: #b8860b;
+  --shadow: rgba(60, 40, 20, 0.15);
+}
+
+html, body {
+  font-family: 'Noto Serif SC', serif;
+  color: var(--ink);
+  overflow-x: hidden;
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(184, 51, 42, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(74, 124, 89, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 60%, rgba(184, 134, 11, 0.04) 0%, transparent 70%),
+    linear-gradient(180deg, #f6ebd3 0%, #f0e2c2 100%);
+  background-attachment: fixed;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(120, 80, 40, 0.015) 2px, rgba(120, 80, 40, 0.015) 3px),
+    repeating-linear-gradient(-45deg, transparent, transparent 2px, rgba(120, 80, 40, 0.015) 2px, rgba(120, 80, 40, 0.015) 3px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  padding: 0 16px;
+}
+
+.top-decor {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--vermilion) 30%, var(--vermilion) 70%, transparent);
+  z-index: 100;
+}
+
+.view {
+  display: none;
+  animation: viewIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  padding-bottom: 40px;
+}
+.view.active { display: block; }
+
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px 16px;
+  position: sticky;
+  top: 0;
+  background: linear-gradient(180deg, var(--paper) 80%, transparent);
+  z-index: 10;
+  margin: 0 -16px;
+  backdrop-filter: blur(8px);
+}
+
+.back {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-soft);
+  background: var(--paper-light);
+  color: var(--ink);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  font-family: serif;
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.back:active {
+  transform: scale(0.92);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nav h2 {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+/* 首页 */
+.home-hero {
+  position: relative;
+  padding: 30px 0 10px;
+}
+
+.mountain-bg {
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 100px;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.home-header {
+  text-align: center;
+  padding: 30px 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.seal {
+  display: inline-block;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), transparent 60%),
+    linear-gradient(135deg, #c5392d, #9a2418);
+  color: var(--paper-light);
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 26px;
+  width: 54px;
+  height: 54px;
+  line-height: 54px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  box-shadow: 
+    inset 0 0 0 2px rgba(255,255,255,0.2),
+    inset 0 0 0 4px var(--vermilion-deep),
+    0 4px 12px rgba(184, 51, 42, 0.4);
+  transform: rotate(-6deg);
+  position: relative;
+  animation: sealStamp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.seal::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+@keyframes sealStamp {
+  0% { transform: rotate(-6deg) scale(2.5); opacity: 0; filter: blur(4px); }
+  60% { transform: rotate(-6deg) scale(0.92); opacity: 1; filter: blur(0); }
+  100% { transform: rotate(-6deg) scale(1); opacity: 1; }
+}
+
+.title {
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 56px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 8px;
+  line-height: 1;
+  margin-bottom: 14px;
+  text-shadow: 3px 3px 0 rgba(184, 51, 42, 0.12);
+  animation: titleIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+@keyframes titleIn {
+  from { opacity: 0; transform: translateY(20px); letter-spacing: 20px; }
+  to { opacity: 1; transform: translateY(0); letter-spacing: 8px; }
+}
+
+.subtitle {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 15px;
+  color: var(--ink-light);
+  letter-spacing: 4px;
+  position: relative;
+  display: inline-block;
+}
+
+.subtitle::before, .subtitle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 1px;
+  background: var(--ink-light);
+  opacity: 0.5;
+}
+.subtitle::before { right: 100%; margin-right: 10px; }
+.subtitle::after { left: 100%; margin-left: 10px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--paper-light);
+  border: 1px solid var(--paper-dark);
+  border-radius: 12px;
+  padding: 16px 8px;
+  text-align: center;
+  box-shadow: 0 2px 12px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--vermilion), var(--gold));
+}
+
+.stat-value {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 28px;
+  color: var(--vermilion);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: none;
+  border-radius: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-btn.primary {
+  background: linear-gradient(135deg, #2a221c, #1a1612);
+  color: var(--paper-light);
+  box-shadow: 0 6px 20px rgba(26, 22, 18, 0.3);
+}
+
+.menu-btn.primary::after {
+  content: '';
+  position: absolute;
+  top: -50%; right: -20%;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(184, 51, 42, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.menu-btn.primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 12px rgba(26, 22, 18, 0.3);
+}
+
+.menu-btn.secondary {
+  background: var(--paper-light);
+  color: var(--ink);
+  border: 1.5px solid var(--ink-soft);
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.menu-btn.secondary:active {
+  transform: scale(0.97);
+}
+
+.menu-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--vermilion), var(--vermilion-deep));
+  color: var(--paper-light);
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.15), 0 2px 8px rgba(184, 51, 42, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.menu-btn.secondary .menu-icon {
+  background: linear-gradient(135deg, var(--jade), var(--jade-deep));
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.15), 0 2px 8px rgba(74, 124, 89, 0.3);
+}
+
+.menu-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-title {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.menu-desc {
+  font-size: 12px;
+  opacity: 0.7;
+  letter-spacing: 1px;
+}
+
+.menu-arrow {
+  font-size: 24px;
+  opacity: 0.5;
+  font-family: serif;
+  position: relative;
+  z-index: 1;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px 0 10px;
+  color: var(--ink-light);
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-family: 'ZCOOL XiaoWei', serif;
+  opacity: 0.7;
+}
+
+.footer-verse {
+  margin-top: 12px;
+  font-size: 12px;
+  opacity: 0.5;
+  font-style: italic;
+}
+
+/* 分类选择 */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.category-card {
+  background: var(--paper-light);
+  border: 1.5px solid var(--paper-dark);
+  border-radius: 16px;
+  padding: 28px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.category-card:active {
+  transform: scale(0.96);
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 51, 42, 0.1), transparent 70%);
+}
+
+.category-card::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74, 124, 89, 0.08), transparent 70%);
+}
+
+.cat-name {
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 38px;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.cat-info {
+  font-size: 12px;
+  color: var(--ink-light);
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+.cat-info b {
+  color: var(--vermilion);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* 关卡列表 */
+.level-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.level-item {
+  background: var(--paper-light);
+  border: 1px solid var(--paper-dark);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.level-item:active {
+  transform: scale(0.98);
+}
+
+.level-item.passed {
+  background: linear-gradient(135deg, #f4ecd6, #ebdfc0);
+  border-color: var(--jade);
+}
+
+.level-item.passed::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: var(--jade);
+  border-radius: 0 4px 4px 0;
+}
+
+.level-num {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--paper-dark);
+  color: var(--ink-soft);
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--ink-soft);
+  font-weight: 700;
+}
+
+.level-item.passed .level-num {
+  background: var(--jade);
+  color: var(--paper-light);
+  border-color: var(--jade-deep);
+}
+
+.level-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.level-title {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 18px;
+  color: var(--ink);
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+
+.level-meta {
+  font-size: 12px;
+  color: var(--ink-light);
+}
+
+.level-stars {
+  display: flex;
+  gap: 2px;
+  margin-top: 5px;
+}
+
+.star {
+  font-size: 13px;
+  color: var(--paper-dark);
+}
+
+.star.filled {
+  color: var(--gold);
+}
+
+.level-status {
+  font-size: 11px;
+  padding: 5px 11px;
+  border-radius: 12px;
+  background: var(--paper-dark);
+  color: var(--ink-soft);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.level-item.passed .level-status {
+  background: var(--jade);
+  color: var(--paper-light);
+}
+
+/* 闯关页面 */
+.game-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  background: var(--paper-dark);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  background: transparent;
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 15px;
+  color: var(--ink-soft);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s;
+  letter-spacing: 3px;
+}
+
+.tab-btn.active {
+  background: var(--ink);
+  color: var(--paper-light);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.poem-info {
+  text-align: center;
+  margin-bottom: 22px;
+  padding: 18px;
+  background: var(--paper-light);
+  border-radius: 12px;
+  border: 1px solid var(--paper-dark);
+  position: relative;
+}
+
+.poem-info::before, .poem-info::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 1px;
+  background: var(--vermilion);
+  opacity: 0.4;
+}
+.poem-info::before { left: 16px; }
+.poem-info::after { right: 16px; }
+
+.poem-title {
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 30px;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: 4px;
+}
+
+.poem-author {
+  font-size: 13px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+}
+
+.poem-display {
+  background: var(--paper-light);
+  border-radius: 16px;
+  padding: 30px 20px 24px;
+  margin-bottom: 20px;
+  border: 1px solid var(--paper-dark);
+  box-shadow: 0 4px 16px var(--shadow);
+  position: relative;
+}
+
+.poem-display::before {
+  content: '“';
+  position: absolute;
+  top: 4px;
+  left: 14px;
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 56px;
+  color: var(--vermilion);
+  opacity: 0.25;
+  line-height: 1;
+}
+
+.poem-display::after {
+  content: '”';
+  position: absolute;
+  bottom: -16px;
+  right: 14px;
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 56px;
+  color: var(--vermilion);
+  opacity: 0.25;
+  line-height: 1;
+}
+
+.poem-line {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 22px;
+  text-align: center;
+  letter-spacing: 4px;
+  margin-bottom: 6px;
+  line-height: 2.2;
+  color: var(--ink);
+}
+
+.blank {
+  display: inline-block;
+  min-width: 30px;
+  height: 32px;
+  border-bottom: 2px solid var(--vermilion);
+  margin: 0 3px;
+  vertical-align: middle;
+  color: var(--vermilion);
+  font-weight: 700;
+  position: relative;
+  text-align: center;
+  line-height: 32px;
+  transition: all 0.2s;
+}
+
+.blank.empty::after {
+  content: '？';
+  color: var(--paper-dark);
+  font-size: 18px;
+  font-family: 'ZCOOL XiaoWei', serif;
+}
+
+.blank.filled {
+  background: rgba(184, 51, 42, 0.08);
+  border-radius: 4px;
+  border-bottom: 2px solid var(--vermilion);
+  animation: blankFill 0.3s ease;
+}
+
+@keyframes blankFill {
+  from { transform: scale(0.7); opacity: 0.5; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.blank.correct {
+  color: var(--jade);
+  border-color: var(--jade);
+  background: rgba(74, 124, 89, 0.12);
+}
+
+.blank.wrong {
+  color: var(--vermilion);
+  border-color: var(--vermilion);
+  background: rgba(184, 51, 42, 0.12);
+  text-decoration: line-through;
+}
+
+.candidates-section {
+  margin-bottom: 20px;
+}
+
+.section-label {
+  font-size: 13px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.candidates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.candidate {
+  width: 48px;
+  height: 48px;
+  background: var(--paper-light);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 10px;
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 24px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px var(--shadow), inset 0 -2px 0 rgba(0,0,0,0.05);
+}
+
+.candidate:active {
+  transform: scale(0.9);
+  background: var(--vermilion);
+  color: var(--paper-light);
+}
+
+.candidate.used {
+  opacity: 0.25;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+.write-area {
+  background: var(--paper-light);
+  border: 1px solid var(--paper-dark);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px var(--shadow);
+  position: relative;
+}
+
+.write-input {
+  width: 100%;
+  min-height: 220px;
+  border: none;
+  background: transparent;
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 20px;
+  line-height: 2;
+  color: var(--ink);
+  resize: none;
+  outline: none;
+  letter-spacing: 2px;
+}
+
+.write-input::placeholder {
+  color: var(--ink-light);
+  opacity: 0.4;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.write-hint {
+  font-size: 12px;
+  color: var(--ink-light);
+  text-align: center;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+.action-row {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 16px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--vermilion), var(--vermilion-deep));
+  color: var(--paper-light);
+  box-shadow: 0 4px 14px rgba(184, 51, 42, 0.4);
+}
+
+.btn-secondary {
+  background: var(--paper-light);
+  color: var(--ink);
+  border: 1.5px solid var(--ink-soft);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--ink-soft);
+}
+
+/* 结果页 */
+.result-content {
+  padding: 30px 16px 40px;
+  text-align: center;
+}
+
+.result-icon {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 50px;
+  position: relative;
+}
+
+.result-icon.success {
+  background: linear-gradient(135deg, var(--jade), var(--jade-deep));
+  color: var(--paper-light);
+  box-shadow: 0 8px 30px rgba(74, 124, 89, 0.4), inset 0 0 0 3px rgba(255,255,255,0.2);
+  animation: successPulse 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.result-icon.fail {
+  background: linear-gradient(135deg, var(--vermilion), var(--vermilion-deep));
+  color: var(--paper-light);
+  box-shadow: 0 8px 30px rgba(184, 51, 42, 0.4), inset 0 0 0 3px rgba(255,255,255,0.2);
+  animation: failShake 0.5s ease;
+}
+
+@keyframes successPulse {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes failShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.result-title {
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 38px;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: 6px;
+}
+
+.result-subtitle {
+  font-size: 13px;
+  color: var(--ink-light);
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+  font-family: 'ZCOOL XiaoWei', serif;
+}
+
+.result-stats {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: var(--paper-light);
+  border-radius: 14px;
+  border: 1px solid var(--paper-dark);
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.result-stat {
+  text-align: center;
+}
+
+.result-stat-value {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 32px;
+  color: var(--vermilion);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.result-stat-label {
+  font-size: 11px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+.result-poem {
+  background: var(--paper-light);
+  border: 1px solid var(--paper-dark);
+  border-radius: 14px;
+  padding: 22px 18px;
+  margin-bottom: 24px;
+  text-align: left;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.result-poem-title {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 14px;
+  letter-spacing: 2px;
+  color: var(--ink-soft);
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--paper-dark);
+}
+
+.result-poem-line {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 19px;
+  text-align: center;
+  letter-spacing: 3px;
+  line-height: 2.1;
+  color: var(--ink);
+}
+
+.result-poem-line .wrong-char {
+  color: var(--vermilion);
+  text-decoration: line-through;
+  font-weight: 700;
+}
+
+.result-poem-line .miss-char {
+  color: var(--vermilion);
+  border-bottom: 2px solid var(--vermilion);
+  font-weight: 700;
+}
+
+.result-poem-line .correct-char {
+  color: var(--jade);
+  font-weight: 700;
+}
+
+.result-poem-line .hint {
+  font-size: 12px;
+  color: var(--jade);
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* 记录页 */
+.records-summary {
+  background: linear-gradient(135deg, #2a221c, #1a1612);
+  color: var(--paper-light);
+  border-radius: 16px;
+  padding: 26px 22px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.records-summary::before {
+  content: '錄';
+  position: absolute;
+  top: -16px;
+  right: 8px;
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 120px;
+  color: rgba(184, 51, 42, 0.18);
+  line-height: 1;
+}
+
+.records-title {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 16px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+  opacity: 0.8;
+  position: relative;
+  z-index: 1;
+}
+
+.records-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.records-stat-value {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 30px;
+  color: var(--vermilion-light);
+  line-height: 1;
+  font-weight: 700;
+}
+
+.records-stat-label {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.records-section-title {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 15px;
+  color: var(--ink-soft);
+  letter-spacing: 3px;
+  margin: 18px 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--vermilion);
+}
+
+.record-item {
+  background: var(--paper-light);
+  border: 1px solid var(--paper-dark);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.record-rank {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--paper-dark);
+  color: var(--ink-soft);
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.record-rank.gold { background: linear-gradient(135deg, #d4a017, #b8860b); color: var(--paper-light); }
+.record-rank.jade { background: var(--jade); color: var(--paper-light); }
+
+.record-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-poem {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 16px;
+  color: var(--ink);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.record-meta {
+  font-size: 11px;
+  color: var(--ink-light);
+  margin-top: 3px;
+}
+
+.record-acc {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 20px;
+  color: var(--vermilion);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-light);
+}
+
+.empty-state-icon {
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: 80px;
+  color: var(--paper-dark);
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.empty-state-text {
+  font-size: 14px;
+  letter-spacing: 3px;
+  font-family: 'ZCOOL XiaoWei', serif;
+}
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--ink);
+  color: var(--paper-light);
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  pointer-events: none;
+  font-family: 'ZCOOL XiaoWei', serif;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+@media (min-width: 600px) {
+  .app { padding: 0 24px; }
+  .title { font-size: 64px; }
+  .stats { gap: 14px; }
+  .menu-btn { padding: 24px; }
+  .category-grid { grid-template-columns: repeat(3, 1fr); }
+  .poem-line { font-size: 24px; }
+  .result-title { font-size: 42px; }
+}
+
+@media (min-width: 768px) {
+  .app { padding: 0 32px; }
+  .title { font-size: 72px; }
+  .stat-value { font-size: 32px; }
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--paper-dark); border-radius: 2px; }
+::selection { background: var(--vermilion); color: var(--paper-light); }
+</style>
+</head>
+<body>
+<div class="top-decor"></div>
+<div class="app">
+  <section class="view active" data-view="home">
+    <div class="home-hero">
+      <svg class="mountain-bg" viewBox="0 0 600 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,100 L0,70 Q60,40 120,60 T240,55 Q300,35 360,58 T480,50 Q540,42 600,65 L600,100 Z" fill="rgba(74,124,89,0.1)"/>
+        <path d="M0,100 L0,85 Q80,68 160,78 T320,75 Q400,65 480,80 T600,78 L600,100 Z" fill="rgba(26,22,18,0.12)"/>
+      </svg>
+      <div class="home-header">
+        <div class="seal">詩</div>
+        <h1 class="title">诗韵闯关</h1>
+        <p class="subtitle">古诗词背诵挑战</p>
+      </div>
+    </div>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-passed">0</div>
+        <div class="stat-label">通关数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-accuracy">—</div>
+        <div class="stat-label">正确率</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">挑战数</div>
+      </div>
+    </div>
+    
+    <div class="menu">
+      <button class="menu-btn primary" data-action="select-dynasty">
+        <span class="menu-icon">朝</span>
+        <span class="menu-text">
+          <span class="menu-title">按朝代闯关</span>
+          <span class="menu-desc">唐宋明清 拾级而上</span>
+        </span>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="menu-btn primary" data-action="select-theme">
+        <span class="menu-icon">意</span>
+        <span class="menu-text">
+          <span class="menu-title">按主题闯关</span>
+          <span class="menu-desc">思乡写景 各有意趣</span>
+        </span>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="menu-btn secondary" data-action="view-records">
+        <span class="menu-icon">录</span>
+        <span class="menu-text">
+          <span class="menu-title">通关记录</span>
+          <span class="menu-desc">回望闯关历程</span>
+        </span>
+        <span class="menu-arrow">›</span>
+      </button>
+    </div>
+    
+    <div class="footer">
+      <p>诵千古绝唱 · 品华夏诗韵</p>
+      <p class="footer-verse">腹有诗书气自华</p>
+    </div>
+  </section>
+  
+  <section class="view" data-view="category">
+    <header class="nav">
+      <button class="back" data-action="back-home">‹</button>
+      <h2 id="category-title">选择朝代</h2>
+    </header>
+    <div class="category-grid" id="category-grid"></div>
+  </section>
+  
+  <section class="view" data-view="levels">
+    <header class="nav">
+      <button class="back" data-action="back-category">‹</button>
+      <h2 id="levels-title">关卡</h2>
+    </header>
+    <div class="level-list" id="level-list"></div>
+  </section>
+  
+  <section class="view" data-view="game">
+    <header class="nav">
+      <button class="back" data-action="back-levels">‹</button>
+      <h2 id="game-title">闯关</h2>
+    </header>
+    
+    <div class="game-tabs" id="game-tabs">
+      <button class="tab-btn active" data-mode="fill">填空挑战</button>
+      <button class="tab-btn" data-mode="write">整首默写</button>
+    </div>
+    
+    <div class="poem-info">
+      <div class="poem-title" id="game-poem-title"></div>
+      <div class="poem-author" id="game-poem-author"></div>
+    </div>
+    
+    <div id="game-area"></div>
+  </section>
+  
+  <section class="view" data-view="result">
+    <div class="result-content" id="result-content"></div>
+  </section>
+  
+  <section class="view" data-view="records">
+    <header class="nav">
+      <button class="back" data-action="back-home">‹</button>
+      <h2>通关记录</h2>
+    </header>
+    <div id="records-area"></div>
+  </section>
+  
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+// 诗词数据库
+const POEMS = [
+  { id:1, title:"静夜思", author:"李白", dynasty:"唐", theme:"思乡", difficulty:1,
+    content:"床前明月光，疑是地上霜。举头望明月，低头思故乡。" },
+  { id:2, title:"九月九日忆山东兄弟", author:"王维", dynasty:"唐", theme:"思乡", difficulty:2,
+    content:"独在异乡为异客，每逢佳节倍思亲。遥知兄弟登高处，遍插茱萸少一人。" },
+  { id:3, title:"回乡偶书", author:"贺知章", dynasty:"唐", theme:"思乡", difficulty:2,
+    content:"少小离家老大回，乡音无改鬓毛衰。儿童相见不相识，笑问客从何处来。" },
+  { id:4, title:"春晓", author:"孟浩然", dynasty:"唐", theme:"写景", difficulty:1,
+    content:"春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。" },
+  { id:5, title:"登鹳雀楼", author:"王之涣", dynasty:"唐", theme:"写景", difficulty:1,
+    content:"白日依山尽，黄河入海流。欲穷千里目，更上一层楼。" },
+  { id:6, title:"望庐山瀑布", author:"李白", dynasty:"唐", theme:"写景", difficulty:2,
+    content:"日照香炉生紫烟，遥看瀑布挂前川。飞流直下三千尺，疑是银河落九天。" },
+  { id:7, title:"绝句", author:"杜甫", dynasty:"唐", theme:"写景", difficulty:2,
+    content:"两个黄鹂鸣翠柳，一行白鹭上青天。窗含西岭千秋雪，门泊东吴万里船。" },
+  { id:8, title:"送元二使安西", author:"王维", dynasty:"唐", theme:"送别", difficulty:2,
+    content:"渭城朝雨浥轻尘，客舍青青柳色新。劝君更尽一杯酒，西出阳关无故人。" },
+  { id:9, title:"黄鹤楼送孟浩然之广陵", author:"李白", dynasty:"唐", theme:"送别", difficulty:2,
+    content:"故人西辞黄鹤楼，烟花三月下扬州。孤帆远影碧空尽，唯见长江天际流。" },
+  { id:10, title:"出塞", author:"王昌龄", dynasty:"唐", theme:"爱国", difficulty:2,
+    content:"秦时明月汉时关，万里长征人未还。但使龙城飞将在，不教胡马度阴山。" },
+  { id:11, title:"泊船瓜洲", author:"王安石", dynasty:"宋", theme:"思乡", difficulty:2,
+    content:"京口瓜洲一水间，钟山只隔数重山。春风又绿江南岸，明月何时照我还。" },
+  { id:12, title:"饮湖上初晴后雨", author:"苏轼", dynasty:"宋", theme:"写景", difficulty:2,
+    content:"水光潋滟晴方好，山色空蒙雨亦奇。欲把西湖比西子，淡妆浓抹总相宜。" },
+  { id:13, title:"题西林壁", author:"苏轼", dynasty:"宋", theme:"写景", difficulty:2,
+    content:"横看成岭侧成峰，远近高低各不同。不识庐山真面目，只缘身在此山中。" },
+  { id:14, title:"梅花", author:"王安石", dynasty:"宋", theme:"咏物", difficulty:1,
+    content:"墙角数枝梅，凌寒独自开。遥知不是雪，为有暗香来。" },
+  { id:15, title:"示儿", author:"陆游", dynasty:"宋", theme:"爱国", difficulty:3,
+    content:"死去元知万事空，但悲不见九州同。王师北定中原日，家祭无忘告乃翁。" },
+  { id:16, title:"石灰吟", author:"于谦", dynasty:"明", theme:"咏物", difficulty:2,
+    content:"千锤万凿出深山，烈火焚烧若等闲。粉骨碎身浑不怕，要留清白在人间。" },
+  { id:17, title:"竹石", author:"郑燮", dynasty:"明", theme:"咏物", difficulty:2,
+    content:"咬定青山不放松，立根原在破岩中。千磨万击还坚劲，任尔东西南北风。" },
+];
+
+const DYNASTIES = ['唐', '宋', '明'];
+const THEMES = ['思乡', '写景', '送别', '咏物', '爱国'];
+const DISTRACTORS = '春风秋月山水花鸟云雨雪夜星天地人事情思故乡明红尘绿白青黄红紫寒暖冷热高低远近深浅长短大小新旧来往起落出归东西南北上下中外古今江山河海城关楼台寺塔桥松竹梅兰菊龙凤虎鹤鹿';
+
+const state = {
+  view: 'home',
+  categoryType: null,
+  categoryValue: null,
+  currentPoemId: null,
+  gameMode: 'fill',
+  blanks: [],
+  candidates: [],
+  writeResult: null,
+};
+
+let records = [];
+try {
+  records = JSON.parse(localStorage.getItem('poemRecords') || '[]');
+} catch(e) { records = []; }
+
+function $(s) { return document.querySelector(s); }
+function $$(s) { return document.querySelectorAll(s); }
+
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function saveRecords() {
+  try { localStorage.setItem('poemRecords', JSON.stringify(records)); } catch(e) {}
+}
+
+function getPassedPoemIds() {
+  const passed = new Set();
+  records.forEach(r => { if (r.accuracy >= 60) passed.add(r.poemId); });
+  return passed;
+}
+
+function getBestRecord(poemId) {
+  const pr = records.filter(r => r.poemId === poemId);
+  if (pr.length === 0) return null;
+  return pr.reduce((best, r) => r.accuracy > best.accuracy ? r : best);
+}
+
+function getOverallAccuracy() {
+  if (records.length === 0) return null;
+  return Math.round(records.reduce((s, r) => s + r.accuracy, 0) / records.length);
+}
+
+function switchView(name) {
+  state.view = name;
+  $$('.view').forEach(v => v.classList.toggle('active', v.dataset.view === name));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateHomeStats() {
+  const passed = getPassedPoemIds().size;
+  const acc = getOverallAccuracy();
+  $('#stat-passed').textContent = passed;
+  $('#stat-accuracy').textContent = acc === null ? '—' : acc + '%';
+  $('#stat-total').textContent = records.length;
+}
+
+function showCategory(type) {
+  state.categoryType = type;
+  $('#category-title').textContent = type === 'dynasty' ? '选择朝代' : '选择主题';
+  
+  const grid = $('#category-grid');
+  grid.innerHTML = '';
+  
+  const items = type === 'dynasty' ? DYNASTIES : THEMES;
+  const passed = getPassedPoemIds();
+  
+  items.forEach(item => {
+    const poems = POEMS.filter(p => type === 'dynasty' ? p.dynasty === item : p.theme === item);
+    const passedCount = poems.filter(p => passed.has(p.id)).length;
+    
+    const card = document.createElement('div');
+    card.className = 'category-card';
+    card.innerHTML = `
+      <div class="cat-name">${item}</div>
+      <div class="cat-info"><b>${passedCount}</b> / ${poems.length} 首</div>
+    `;
+    card.addEventListener('click', () => showLevels(item));
+    grid.appendChild(card);
+  });
+  
+  switchView('category');
+}
+
+function showLevels(categoryValue) {
+  state.categoryValue = categoryValue;
+  $('#levels-title').textContent = state.categoryType === 'dynasty' ? categoryValue + '诗' : categoryValue;
+  
+  const list = $('#level-list');
+  list.innerHTML = '';
+  
+  const poems = POEMS.filter(p => 
+    state.categoryType === 'dynasty' ? p.dynasty === categoryValue : p.theme === categoryValue
+  );
+  
+  const passed = getPassedPoemIds();
+  
+  poems.forEach((poem, idx) => {
+    const isPassed = passed.has(poem.id);
+    const best = getBestRecord(poem.id);
+    
+    const item = document.createElement('div');
+    item.className = 'level-item' + (isPassed ? ' passed' : '');
+    
+    const stars = '★'.repeat(poem.difficulty) + '☆'.repeat(3 - poem.difficulty);
+    const bestText = best ? `最佳 ${best.accuracy}%` : '';
+    
+    item.innerHTML = `
+      <div class="level-num">${idx + 1}</div>
+      <div class="level-info">
+        <div class="level-title">${poem.title}</div>
+        <div class="level-meta">〔${poem.dynasty}〕${poem.author} ${bestText}</div>
+        <div class="level-stars">${stars.split('').map(s => `<span class="star ${s==='★'?'filled':''}">${s}</span>`).join('')}</div>
+      </div>
+      <div class="level-status">${isPassed ? '已通关' : '未通关'}</div>
+    `;
+    item.addEventListener('click', () => startGame(poem.id));
+    list.appendChild(item);
+  });
+  
+  switchView('levels');
+}
+
+function startGame(poemId) {
+  state.currentPoemId = poemId;
+  const poem = POEMS.find(p => p.id === poemId);
+  $('#game-title').textContent = poem.title;
+  $('#game-poem-title').textContent = poem.title;
+  $('#game-poem-author').textContent = `${poem.dynasty}·${poem.author}`;
+  
+  $$('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'fill'));
+  state.gameMode = 'fill';
+  
+  setupFillMode();
+  switchView('game');
+}
+
+function setupFillMode() {
+  const poem = POEMS.find(p => p.id === state.currentPoemId);
+  const content = poem.content;
+  
+  const chars = [];
+  for (let i = 0; i < content.length; i++) {
+    if (/[\u4e00-\u9fa5]/.test(content[i])) {
+      chars.push({ char: content[i], index: i });
+    }
+  }
+  
+  const blankCount = poem.difficulty === 1 ? 3 : poem.difficulty === 2 ? 5 : 7;
+  const actualBlankCount = Math.min(blankCount, Math.floor(chars.length / 3));
+  
+  const indices = chars.map((_, i) => i);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  const positions = indices.slice(0, actualBlankCount).sort((a, b) => a - b);
+  
+  const correctChars = positions.map(p => chars[p].char);
+  const distractors = [];
+  const distractCount = Math.max(3, actualBlankCount - 1);
+  while (distractors.length < distractCount) {
+    const c = DISTRACTORS[Math.floor(Math.random() * DISTRACTORS.length)];
+    if (!correctChars.includes(c) && !distractors.includes(c)) {
+      distractors.push(c);
+    }
+  }
+  
+  const allCandidates = [...correctChars, ...distractors];
+  for (let i = allCandidates.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [allCandidates[i], allCandidates[j]] = [allCandidates[j], allCandidates[i]];
+  }
+  
+  state.blanks = positions.map(p => ({ position: p, correct: chars[p].char, answer: null }));
+  state.candidates = allCandidates.map(c => ({ char: c, used: false }));
+  
+  renderFillMode();
+}
+
+function renderFillMode() {
+  const poem = POEMS.find(p => p.id === state.currentPoemId);
+  const content = poem.content;
+  const segments = content.match(/[^，。？！、；：]+[，。？！、；：]?/g) || [];
+  
+  let html = '<div class="poem-display">';
+  let globalCharIdx = 0;
+  
+  segments.forEach(seg => {
+    let lineHtml = '<div class="poem-line">';
+    for (let c of seg) {
+      if (/[\u4e00-\u9fa5]/.test(c)) {
+        const blankIdx = state.blanks.findIndex(b => b.position === globalCharIdx);
+        if (blankIdx >= 0) {
+          const blank = state.blanks[blankIdx];
+          if (blank.answer) {
+            lineHtml += `<span class="blank filled" data-blank-idx="${blankIdx}">${blank.answer}</span>`;
+          } else {
+            lineHtml += `<span class="blank empty" data-blank-idx="${blankIdx}"></span>`;
+          }
+        } else {
+          lineHtml += c;
+        }
+        globalCharIdx++;
+      } else {
+        lineHtml += c;
+      }
+    }
+    lineHtml += '</div>';
+    html += lineHtml;
+  });
+  
+  html += '</div>';
+  
+  html += '<div class="candidates-section">';
+  html += '<div class="section-label">点选候选字填入空格</div>';
+  html += '<div class="candidates">';
+  state.candidates.forEach((c, idx) => {
+    html += `<button class="candidate ${c.used ? 'used' : ''}" data-candidate-idx="${idx}">${c.char}</button>`;
+  });
+  html += '</div></div>';
+  
+  html += '<div class="action-row">';
+  html += '<button class="btn btn-secondary" data-action="clear-fill">重新填空</button>';
+  html += '<button class="btn btn-primary" data-action="submit-fill">提交答案</button>';
+  html += '</div>';
+  
+  const area = $('#game-area');
+  area.innerHTML = html;
+  
+  area.querySelectorAll('.candidate').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.candidateIdx);
+      if (state.candidates[idx].used) return;
+      const blankIdx = state.blanks.findIndex(b => b.answer === null);
+      if (blankIdx < 0) {
+        showToast('空格已填满');
+        return;
+      }
+      state.blanks[blankIdx].answer = state.candidates[idx].char;
+      state.candidates[idx].used = true;
+      renderFillMode();
+    });
+  });
+  
+  area.querySelectorAll('.blank.filled').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.blankIdx);
+      const blank = state.blanks[idx];
+      const candIdx = state.candidates.findIndex(c => c.char === blank.answer && c.used);
+      if (candIdx >= 0) {
+        state.candidates[candIdx].used = false;
+      }
+      blank.answer = null;
+      renderFillMode();
+    });
+  });
+}
+
+function submitFill() {
+  const allFilled = state.blanks.every(b => b.answer !== null);
+  if (!allFilled) {
+    showToast('还有空格未填写');
+    return;
+  }
+  
+  let correct = 0;
+  state.blanks.forEach(b => {
+    if (b.answer === b.correct) correct++;
+  });
+  
+  const accuracy = Math.round((correct / state.blanks.length) * 100);
+  showResult(accuracy, 'fill');
+}
+
+function renderWriteMode() {
+  const area = $('#game-area');
+  area.innerHTML = `
+    <div class="write-area">
+      <textarea class="write-input" id="write-input" placeholder="请在此默写整首诗词..."></textarea>
+    </div>
+    <div class="write-hint">仅评判汉字，标点符号不影响成绩</div>
+    <div class="action-row">
+      <button class="btn btn-secondary" data-action="clear-write">清空重写</button>
+      <button class="btn btn-primary" data-action="submit-write">提交默写</button>
+    </div>
+  `;
+  setTimeout(() => {
+    const input = $('#write-input');
+    if (input) input.focus();
+  }, 200);
+}
+
+function submitWrite() {
+  const input = $('#write-input').value;
+  if (input.replace(/\s/g, '').length === 0) {
+    showToast('请先默写诗词');
+    return;
+  }
+  
+  const poem = POEMS.find(p => p.id === state.currentPoemId);
+  const answer = poem.content.replace(/[^\u4e00-\u9fa5]/g, '');
+  const userInput = input.replace(/[^\u4e00-\u9fa5]/g, '');
+  
+  let correct = 0;
+  const total = answer.length;
+  const len = Math.min(userInput.length, total);
+  
+  for (let i = 0; i < len; i++) {
+    if (userInput[i] === answer[i]) correct++;
+  }
+  
+  const accuracy = Math.round((correct / total) * 100);
+  state.writeResult = { userInput, answer, correct, total };
+  showResult(accuracy, 'write');
+}
+
+function showResult(accuracy, mode) {
+  const poem = POEMS.find(p => p.id === state.currentPoemId);
+  const passed = accuracy >= 60;
+  
+  const record = {
+    poemId: poem.id,
+    poemTitle: poem.title,
+    author: poem.author,
+    dynasty: poem.dynasty,
+    theme: poem.theme,
+    mode: mode,
+    accuracy: accuracy,
+    timestamp: Date.now()
+  };
+  records.unshift(record);
+  saveRecords();
+  
+  const content = $('#result-content');
+  
+  let poemDisplay = '';
+  if (mode === 'fill') {
+    poemDisplay = renderFillResult(poem);
+  } else {
+    poemDisplay = renderWriteResult(poem);
+  }
+  
+  const sameCategoryPoems = POEMS.filter(p => 
+    state.categoryType === 'dynasty' ? p.dynasty === state.categoryValue : p.theme === state.categoryValue
+  );
+  const currentIdx = sameCategoryPoems.findIndex(p => p.id === poem.id);
+  const nextPoem = sameCategoryPoems[currentIdx + 1];
+  
+  let actions = '';
+  if (passed && nextPoem) {
+    actions = `
+      <div class="result-actions">
+        <button class="btn btn-secondary" data-action="back-levels">返回列表</button>
+        <button class="btn btn-primary" data-action="next-level">下一关卡</button>
+      </div>
+    `;
+  } else if (passed && !nextPoem) {
+    actions = `
+      <div class="result-actions">
+        <button class="btn btn-secondary" data-action="back-home">回到首页</button>
+        <button class="btn btn-primary" data-action="back-levels">返回列表</button>
+      </div>
+    `;
+  } else {
+    actions = `
+      <div class="result-actions">
+        <button class="btn btn-secondary" data-action="back-levels">返回列表</button>
+        <button class="btn btn-primary" data-action="retry">再战此关</button>
+      </div>
+    `;
+  }
+  
+  const stars = '★'.repeat(poem.difficulty);
+  
+  content.innerHTML = `
+    <div class="result-icon ${passed ? 'success' : 'fail'}">${passed ? '过' : '惜'}</div>
+    <div class="result-title">${passed ? '闯关成功' : '闯关失败'}</div>
+    <div class="result-subtitle">${passed ? '再接再厉 更上层楼' : '勤能补拙 再来一次'}</div>
+    
+    <div class="result-stats">
+      <div class="result-stat">
+        <div class="result-stat-value">${accuracy}%</div>
+        <div class="result-stat-label">正确率</div>
+      </div>
+      <div class="result-stat">
+        <div class="result-stat-value">${stars}</div>
+        <div class="result-stat-label">难度</div>
+      </div>
+      <div class="result-stat">
+        <div class="result-stat-value">${mode === 'fill' ? '填空' : '默写'}</div>
+        <div class="result-stat-label">模式</div>
+      </div>
+    </div>
+    
+    <div class="result-poem">
+      <div class="result-poem-title">${poem.title} · 〔${poem.dynasty}〕${poem.author}</div>
+      ${poemDisplay}
+    </div>
+    
+    ${actions}
+  `;
+  
+  switchView('result');
+}
+
+function renderFillResult(poem) {
+  const content = poem.content;
+  const segments = content.match(/[^，。？！、；：]+[，。？！、；：]?/g) || [];
+  let html = '';
+  let globalCharIdx = 0;
+  
+  segments.forEach(seg => {
+    html += '<div class="result-poem-line">';
+    for (let c of seg) {
+      if (/[\u4e00-\u9fa5]/.test(c)) {
+        const blankIdx = state.blanks.findIndex(b => b.position === globalCharIdx);
+        if (blankIdx >= 0) {
+          const blank = state.blanks[blankIdx];
+          if (blank.answer === blank.correct) {
+            html += `<span class="blank correct">${blank.answer}</span>`;
+          } else {
+            html += `<span class="blank wrong">${blank.answer || '？'}</span><span class="hint">${blank.correct}</span>`;
+          }
+        } else {
+          html += c;
+        }
+        globalCharIdx++;
+      } else {
+        html += c;
+      }
+    }
+    html += '</div>';
+  });
+  
+  return html;
+}
+
+function renderWriteResult(poem) {
+  const content = poem.content;
+  const userInput = state.writeResult.userInput;
+  const segments = content.match(/[^，。？！、；：]+[，。？！、；：]?/g) || [];
+  let html = '';
+  let charIdx = 0;
+  
+  segments.forEach(seg => {
+    html += '<div class="result-poem-line">';
+    for (let c of seg) {
+      if (/[\u4e00-\u9fa5]/.test(c)) {
+        const userChar = userInput[charIdx];
+        if (userChar === c) {
+          html += `<span class="correct-char">${c}</span>`;
+        } else if (userChar) {
+          html += `<span class="wrong-char">${userChar}</span><span class="hint">${c}</span>`;
+        } else {
+          html += `<span class="miss-char">${c}</span>`;
+        }
+        charIdx++;
+      } else {
+        html += c;
+      }
+    }
+    html += '</div>';
+  });
+  
+  return html;
+}
+
+function showRecords() {
+  const area = $('#records-area');
+  
+  if (records.length === 0) {
+    area.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">墨</div>
+        <div class="empty-state-text">尚无闯关记录</div>
+      </div>
+    `;
+    switchView('records');
+    return;
+  }
+  
+  const totalAttempts = records.length;
+  const passedCount = records.filter(r => r.accuracy >= 60).length;
+  const avgAcc = Math.round(records.reduce((s, r) => s + r.accuracy, 0) / records.length);
+  
+  let html = `
+    <div class="records-summary">
+      <div class="records-title">闯关总览</div>
+      <div class="records-stats">
+        <div>
+          <div class="records-stat-value">${totalAttempts}</div>
+          <div class="records-stat-label">总挑战</div>
+        </div>
+        <div>
+          <div class="records-stat-value">${passedCount}</div>
+          <div class="records-stat-label">已通关</div>
+        </div>
+        <div>
+          <div class="records-stat-value">${avgAcc}%</div>
+          <div class="records-stat-label">平均正确率</div>
+        </div>
+      </div>
+    </div>
+  `;
+  
+  const bestRecords = [];
+  const seen = new Set();
+  records.forEach(r => {
+    if (!seen.has(r.poemId)) {
+      seen.add(r.poemId);
+      bestRecords.push({...r});
+    } else {
+      const existing = bestRecords.find(b => b.poemId === r.poemId);
+      if (r.accuracy > existing.accuracy) {
+        Object.assign(existing, r);
+      }
+    }
+  });
+  bestRecords.sort((a, b) => b.accuracy - a.accuracy);
+  
+  html += '<div class="records-section-title">最佳成绩榜</div>';
+  html += '<div>';
+  bestRecords.forEach((r, idx) => {
+    const rankClass = idx === 0 ? 'gold' : idx < 3 ? 'jade' : '';
+    const date = new Date(r.timestamp);
+    const dateStr = `${date.getMonth()+1}月${date.getDate()}日`;
+    const modeText = r.mode === 'fill' ? '填空' : '默写';
+    
+    html += `
+      <div class="record-item">
+        <div class="record-rank ${rankClass}">${idx + 1}</div>
+        <div class="record-info">
+          <div class="record-poem">${r.poemTitle}</div>
+          <div class="record-meta">〔${r.dynasty}〕${r.author} · ${modeText} · ${dateStr}</div>
+        </div>
+        <div class="record-acc">${r.accuracy}%</div>
+      </div>
+    `;
+  });
+  html += '</div>';
+  
+  html += `
+    <div style="margin-top:28px;text-align:center;">
+      <button class="btn btn-ghost" data-action="clear-records" style="max-width:200px;margin:0 auto;">清除所有记录</button>
+    </div>
+  `;
+  
+  area.innerHTML = html;
+  switchView('records');
+}
+
+function clearAllRecords() {
+  if (records.length === 0) {
+    showToast('暂无记录可清除');
+    return;
+  }
+  records = [];
+  saveRecords();
+  showToast('记录已清除');
+  showRecords();
+}
+
+document.addEventListener('click', (e) => {
+  const target = e.target.closest('[data-action]');
+  if (!target) return;
+  
+  const action = target.dataset.action;
+  
+  switch(action) {
+    case 'select-dynasty': showCategory('dynasty'); break;
+    case 'select-theme': showCategory('theme'); break;
+    case 'view-records': showRecords(); break;
+    case 'back-home': updateHomeStats(); switchView('home'); break;
+    case 'back-category': showCategory(state.categoryType); break;
+    case 'back-levels': showLevels(state.categoryValue); break;
+    case 'clear-fill': setupFillMode(); break;
+    case 'submit-fill': submitFill(); break;
+    case 'clear-write': 
+      const wi = $('#write-input');
+      if (wi) wi.value = '';
+      break;
+    case 'submit-write': submitWrite(); break;
+    case 'retry': startGame(state.currentPoemId); break;
+    case 'next-level': {
+      const poem = POEMS.find(p => p.id === state.currentPoemId);
+      const sameCategoryPoems = POEMS.filter(p => 
+        state.categoryType === 'dynasty' ? p.dynasty === state.categoryValue : p.theme === state.categoryValue
+      );
+      const currentIdx = sameCategoryPoems.findIndex(p => p.id === poem.id);
+      const nextPoem = sameCategoryPoems[currentIdx + 1];
+      if (nextPoem) startGame(nextPoem.id);
+      else { updateHomeStats(); switchView('home'); }
+      break;
+    }
+    case 'clear-records': clearAllRecords(); break;
+  }
+});
+
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.tab-btn');
+  if (!tab) return;
+  
+  $$('.tab-btn').forEach(b => b.classList.remove('active'));
+  tab.classList.add('active');
+  state.gameMode = tab.dataset.mode;
+  
+  if (state.gameMode === 'fill') {
+    setupFillMode();
+  } else {
+    renderWriteMode();
+  }
+});
+
+updateHomeStats();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+- generic [ref=e2]:
+  - heading "📝 错题本" [level=1] [ref=e3]
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: 学科
+      - textbox "学科" [ref=e7]:
+        - /placeholder: 例如：数学、物理、英语
+    - generic [ref=e8]:
+      - generic [ref=e9]: 知识点
+      - textbox "知识点" [ref=e10]:
+        - /placeholder: 例如：二次函数、牛顿定律、时态
+    - generic [ref=e11]:
+      - generic [ref=e12]: 错题内容
+      - textbox "错题内容" [ref=e13]:
+        - /placeholder: 请输入题目内容...
+    - generic [ref=e14]:
+      - generic [ref=e15]: 错误原因
+      - textbox "错误原因" [ref=e16]:
+        - /placeholder: 分析自己为什么会做错...
+    - generic [ref=e17]:
+      - generic [ref=e18]: 正确解法
+      - textbox "正确解法" [ref=e19]:
+        - /placeholder: 写出正确的解题步骤...
+    - button "💾 保存错题" [ref=e20] [cursor=pointer]
+  - generic [ref=e21]:
+    - generic [ref=e22]:
+      - combobox [ref=e23]:
+        - option "全部学科" [selected]
+      - combobox [ref=e24]:
+        - option "全部知识点" [selected]
+    - button "筛选" [ref=e25] [cursor=pointer]
+  - generic [ref=e26]: 暂无错题，快去添加吧！
